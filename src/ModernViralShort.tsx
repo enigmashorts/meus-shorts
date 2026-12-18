@@ -9,67 +9,53 @@ const THEME = {
   accent: "#00FF66",    // Neon Green
 };
 
-// Exemplo de dados (na versão final, isto viria do teu sistema de transcrição)
-const words = [
-  { text: "ESTE", start: 0, end: 15 },
-  { text: "ESTILO", start: 15, end: 30, color: THEME.accent },
-  { text: "É O QUE", start: 30, end: 45 },
-  { text: "DOMINA", start: 45, end: 60, color: THEME.highlight },
-  { text: "O YOUTUBE!", start: 60, end: 90 },
+// Estrutura de cenas baseada no script do "Why Perfect Railroads Don't Work"
+const scenes = [
+  { text: "HE CUT GAPS INTO EVERY RAIL.", start: 0, duration: 3.0, bg: "#1a1a2e" },
+  { text: "HIS FURIOUS BOSS DEMANDED ANSWERS,", start: 3.0, duration: 2.2, bg: "#2e1a1a" },
+  { text: "BUT THE YOUNG ENGINEER REFUSED TO STOP.", start: 5.2, duration: 2.4, bg: "#1a2e1a" },
+  { text: "SUMMER HEAT EXPANDED STEEL.", start: 7.6, duration: 2.6, bg: "#2e2e1a" },
+  { text: "HIS GAPS CLOSED SAFELY WHILE RIVALS BUCKLED.", start: 10.2, duration: 3.0, bg: "#1a1a2e" },
+  { text: "THE TRACKS BUCKLED UNDER HEAT,", start: 13.2, duration: 2.5, bg: "#2e1a1a" },
+  { text: "AND HIS RAILROAD WON.", start: 15.7, duration: 4.0, bg: "#1a2e1a" },
 ];
 
 export const ModernViralShort: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  // Zoom de câmara cinematográfico (lento)
-  const cameraScale = interpolate(frame, [0, 3834], [1, 1.15], { extrapolateRight: "clamp" });
+  // Encontrar cena atual
+  const currentTime = frame / fps;
+  const currentScene = scenes.find(s => currentTime >= s.start && currentTime < s.start + s.duration) || scenes[0];
 
   return (
     <AbsoluteFill style={{ backgroundColor: THEME.bg }}>
       <Audio src={staticFile("narration.mp3")} />
 
-      {/* Background Dinâmico */}
-      <AbsoluteFill style={{ transform: `scale(${cameraScale})` }}>
-        <div style={{
-          position: "absolute",
-          inset: 0,
-          background: "radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%)",
-        }} />
-        {/* Efeito de partículas/luz subtil */}
-        <div style={{ position: "absolute", inset: 0, opacity: 0.2, backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "50px 50px" }} />
+      {/* Cenário de Fundo Dinâmico */}
+      <AbsoluteFill style={{
+        backgroundColor: currentScene.bg,
+        transition: "background-color 0.5s ease"
+      }}>
+         <div style={{ position: "absolute", inset: 0, opacity: 0.1, backgroundImage: "radial-gradient(#ffffff 1px, transparent 1px)", backgroundSize: "50px 50px" }} />
       </AbsoluteFill>
 
-      {/* Legendas estilo "Hormozi" */}
+      {/* Legendas Dinâmicas Estilo Hormozi */}
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
-        {words.map((word, i) => {
-          const isVisible = frame >= word.start && frame < word.end;
-          if (!isVisible) return null;
-
-          const progress = spring({
-            frame: frame - word.start,
-            fps,
-            config: { damping: 10 }
-          });
-
-          return (
-            <div
-              key={i}
-              style={{
-                fontSize: 120,
-                fontWeight: 900,
-                color: word.color || THEME.text,
-                textTransform: "uppercase",
-                textAlign: "center",
-                transform: `scale(${progress})`,
-                textShadow: "0 10px 20px rgba(0,0,0,0.5)",
-                padding: "0 20px"
-              }}
-            >
-              {word.text}
-            </div>
-          );
-        })}
+        <div
+          style={{
+            fontSize: 100,
+            fontWeight: 900,
+            color: THEME.text,
+            textTransform: "uppercase",
+            textAlign: "center",
+            padding: "0 40px",
+            textShadow: "0 10px 20px rgba(0,0,0,0.8)",
+            transform: `scale(${spring({ frame: frame - (currentScene.start * fps), fps, config: { damping: 10 } })})`
+          }}
+        >
+          {currentScene.text}
+        </div>
       </AbsoluteFill>
     </AbsoluteFill>
   );
