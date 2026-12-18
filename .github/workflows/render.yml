@@ -13,8 +13,8 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
-      - run: npx remotion render AutomationShort out/automation-short.mp4
+      - run: npx remotion render ModernViralShort out/modern-viral-short.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: automation-short
-          path: out/automation-short.mp4
+          name: modern-viral-short
+          path: out/modern-viral-short.mp4

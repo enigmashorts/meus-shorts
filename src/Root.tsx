@@ -1,13 +1,12 @@
-import { ViralStickmanShortComposition } from "./ViralStickmanShortComposition";
-import { AutomationShort } from "./AutomationShort";
+import { ModernViralShort } from "./ModernViralShort";
 import { Composition } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Composition
-        id="AutomationShort"
-        component={AutomationShort}
+        id="ModernViralShort"
+        component={ModernViralShort}
         durationInFrames={3834}
         fps={30}
         width={1080}
