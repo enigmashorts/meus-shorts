@@ -1,0 +1,442 @@
+[
+  {
+    "text": "Esses shorts animados de Stickman estão",
+    "start": 0,
+    "duration": 4
+  },
+  {
+    "text": "dominando completamente o YouTube agora.",
+    "start": 2.1,
+    "duration": 3.7
+  },
+  {
+    "text": "A AI Faceless estão puxando milhões de",
+    "start": 4,
+    "duration": 3.7
+  },
+  {
+    "text": "views e fazendo milhares de dólares todo",
+    "start": 5.8,
+    "duration": 3.8
+  },
+  {
+    "text": "santo mês com esse estilo exato. E aí?",
+    "start": 7.7,
+    "duration": 3.7
+  },
+  {
+    "text": "Aqui é o Hendrick, seja bem-vindo.",
+    "start": 9.6,
+    "duration": 3.6
+  },
+  {
+    "text": "Agora, se você pesquisar como fazer",
+    "start": 11.4,
+    "duration": 3.4
+  },
+  {
+    "text": "esses vídeos, todo mundo te manda usar",
+    "start": 13.2,
+    "duration": 3.6
+  },
+  {
+    "text": "Blender, Cloud Code ou Cloud AI,",
+    "start": 14.8,
+    "duration": 3.6
+  },
+  {
+    "text": "principalmente o Cloud. O problema é que",
+    "start": 16.8,
+    "duration": 3.4
+  },
+  {
+    "text": "o plano pago do Cloud é caro e o plano",
+    "start": 18.4,
+    "duration": 3.9
+  },
+  {
+    "text": "grátis é restritivo demais. É por isso",
+    "start": 20.2,
+    "duration": 3.9
+  },
+  {
+    "text": "que hoje eu vou te mostrar como fazer",
+    "start": 22.3,
+    "duration": 3.3
+  },
+  {
+    "text": "isso usando o Gemini. Uma coisa que",
+    "start": 24.1,
+    "duration": 3.4
+  },
+  {
+    "text": "ninguém mais tá ensinando ainda. O",
+    "start": 25.6,
+    "duration": 3.7
+  },
+  {
+    "text": "Google acabou de lançar um modelo novo",
+    "start": 27.5,
+    "duration": 4
+  },
+  {
+    "text": "enorme, o Gemini 3 Neon. E esse vídeo",
+    "start": 29.3,
+    "duration": 3.6
+  },
+  {
+    "text": "que você tá vendo na tela agora foi",
+    "start": 31.5,
+    "duration": 3.2
+  },
+  {
+    "text": "criado com o Gemini, acredite se quiser.",
+    "start": 32.9,
+    "duration": 4.4
+  },
+  {
+    "text": "Zero Cloud ou Cloud Code foi usado aqui.",
+    "start": 34.7,
+    "duration": 4.6
+  },
+  {
+    "text": "Passo um, abre a Skill Stickman Video",
+    "start": 37.3,
+    "duration": 3.8
+  },
+  {
+    "text": "Director. Em disso, ela inclui o arquivo",
+    "start": 39.3,
+    "duration": 3.8
+  },
+  {
+    "text": "de prompt mais importante, o AI Master",
+    "start": 41.1,
+    "duration": 4
+  },
+  {
+    "text": "Playbook V2, que já tem o fluxo inteiro",
+    "start": 43.1,
+    "duration": 4.2
+  },
+  {
+    "text": "passo a passo embutido. O link da Skill",
+    "start": 45.1,
+    "duration": 4
+  },
+  {
+    "text": "tá aqui embaixo na descrição. Passo",
+    "start": 47.3,
+    "duration": 3.7
+  },
+  {
+    "text": "dois, configurar o fluxo no Gemini e",
+    "start": 49.1,
+    "duration": 3.6
+  },
+  {
+    "text": "gerar as ideias de história. Você vai",
+    "start": 51,
+    "duration": 3.9
+  },
+  {
+    "text": "ver duas opções aqui, Chat e Task. Pode",
+    "start": 52.7,
+    "duration": 3.9
+  },
+  {
+    "text": "trocar para Task. Clica no 4 Neon porque",
+    "start": 54.9,
+    "duration": 3.4
+  },
+  {
+    "text": "ele é o modelo mais poderoso para esse",
+    "start": 56.6,
+    "duration": 3.7
+  },
+  {
+    "text": "fluxo. Agora, clica no ícone de mais e",
+    "start": 58.3,
+    "duration": 4.2
+  },
+  {
+    "text": "seleciona Upload Files. Aqui sobe dois",
+    "start": 60.3,
+    "duration": 4.3
+  },
+  {
+    "text": "arquivos, o AI Master Playbook V2 e o",
+    "start": 62.5,
+    "duration": 4.4
+  },
+  {
+    "text": "Skill.md. Por enquanto, é só digitar",
+    "start": 64.6,
+    "duration": 3.9
+  },
+  {
+    "text": "Next e enviar para passar para a fase",
+    "start": 66.9,
+    "duration": 3.7
+  },
+  {
+    "text": "dois, onde você vai receber 10 ideias de",
+    "start": 68.5,
+    "duration": 4
+  },
+  {
+    "text": "história virais. Melhor ainda, o Gemini",
+    "start": 70.6,
+    "duration": 3.6
+  },
+  {
+    "text": "te diz qual ideia tem mais chance. Bem",
+    "start": 72.5,
+    "duration": 3.5
+  },
+  {
+    "text": "aqui, nas duas escolhas principais dele",
+    "start": 74.2,
+    "duration": 3.8
+  },
+  {
+    "text": "para potencial viral, o Gemini destaca a",
+    "start": 76,
+    "duration": 4
+  },
+  {
+    "text": "número um, O exército que voltou com um",
+    "start": 78,
+    "duration": 3.8
+  },
+  {
+    "text": "homem a mais. Passo três, gerar o",
+    "start": 80,
+    "duration": 3.6
+  },
+  {
+    "text": "roteiro da narração a partir do tema",
+    "start": 81.8,
+    "duration": 3.4
+  },
+  {
+    "text": "escolhido. Então eu vou com a ideia",
+    "start": 83.6,
+    "duration": 3.4
+  },
+  {
+    "text": "exata que o Gemini recomendou. Eu só",
+    "start": 85.2,
+    "duration": 3.5
+  },
+  {
+    "text": "copio e colo bem aqui. Depois a gente",
+    "start": 87,
+    "duration": 4.1
+  },
+  {
+    "text": "coloca a duração 45 a 60 segundos,",
+    "start": 88.7,
+    "duration": 4.5
+  },
+  {
+    "text": "define o idioma como inglês e clica em",
+    "start": 91.1,
+    "duration": 3.8
+  },
+  {
+    "text": "enviar. Uns segundos depois, dá para ver",
+    "start": 93.2,
+    "duration": 3.6
+  },
+  {
+    "text": "que ele gerou dois roteiros de narração,",
+    "start": 94.9,
+    "duration": 4.7
+  },
+  {
+    "text": "os dois bem nessa faixa de 45 a 60",
+    "start": 96.8,
+    "duration": 5
+  },
+  {
+    "text": "segundos. Passo quatro, gerar o áudio no",
+    "start": 99.6,
+    "duration": 3.9
+  },
+  {
+    "text": "Eleven Labs a partir do roteiro da",
+    "start": 101.8,
+    "duration": 3.2
+  },
+  {
+    "text": "narração. Então copia esse roteiro de",
+    "start": 103.5,
+    "duration": 3.2
+  },
+  {
+    "text": "narração e vai para o site do Eleven",
+    "start": 105,
+    "duration": 3.6
+  },
+  {
+    "text": "Labs. De lá, clica em Text to Speech.",
+    "start": 106.7,
+    "duration": 3.8
+  },
+  {
+    "text": "Depois, cola o seu roteiro bem aqui e",
+    "start": 108.6,
+    "duration": 3.7
+  },
+  {
+    "text": "escolhe o seu personagem de voz favorito",
+    "start": 110.5,
+    "duration": 3.7
+  },
+  {
+    "text": "da lista. Como você pode ver, ele cria",
+    "start": 112.3,
+    "duration": 3.9
+  },
+  {
+    "text": "duas gerações de áudio. Escuta as duas e",
+    "start": 114.2,
+    "duration": 4
+  },
+  {
+    "text": "baixa a que soar melhor para você. Passo",
+    "start": 116.2,
+    "duration": 3.6
+  },
+  {
+    "text": "cinco, renderizar o vídeo final. Clica",
+    "start": 118.2,
+    "duration": 3.492
+  },
+  {
+    "text": "no ícone mais, seleciona upload files e",
+    "start": 119.8,
+    "duration": 3.992
+  },
+  {
+    "text": "sobe o áudio da narração, o tri.mod e o",
+    "start": 121.692,
+    "duration": 4.9
+  },
+  {
+    "text": "ponto js e o ti.ts. Quando todos os",
+    "start": 123.792,
+    "duration": 4.4
+  },
+  {
+    "text": "arquivos terminarem de subir, é só",
+    "start": 126.592,
+    "duration": 3.7
+  },
+  {
+    "text": "clicar em enviar. Agora, depois de mais",
+    "start": 128.192,
+    "duration": 3.8
+  },
+  {
+    "text": "ou menos uma hora e meia, você recebe o",
+    "start": 130.292,
+    "duration": 3.7
+  },
+  {
+    "text": "seu vídeo final renderizado. Segura aí",
+    "start": 131.992,
+    "duration": 3.8
+  },
+  {
+    "text": "que no final eu te mostro um atalho para",
+    "start": 133.992,
+    "duration": 3.8
+  },
+  {
+    "text": "essa parte. Passo seis, criar o título,",
+    "start": 135.792,
+    "duration": 3.7
+  },
+  {
+    "text": "a descrição e a thumbnail. E como você",
+    "start": 137.792,
+    "duration": 3.6
+  },
+  {
+    "text": "pode ver bem aqui, a nossa thumbnail tá",
+    "start": 139.492,
+    "duration": 3.9
+  },
+  {
+    "text": "prontinha também. E lembra do atalho que",
+    "start": 141.392,
+    "duration": 3.9
+  },
+  {
+    "text": "eu te prometi lá na hora do render? É o",
+    "start": 143.392,
+    "duration": 3.6
+  },
+  {
+    "text": "Thunder. Você cola o roteiro, clica em",
+    "start": 145.292,
+    "duration": 3.3
+  },
+  {
+    "text": "criar vídeo e ele faz a animação de",
+    "start": 146.992,
+    "duration": 3.4
+  },
+  {
+    "text": "bonequinho no modo viral",
+    "start": 148.592,
+    "duration": 3.6
+  },
+  {
+    "text": "com cada frase virando uma cena. A vídeo",
+    "start": 150.392,
+    "duration": 3.4
+  },
+  {
+    "text": "sai no estilo do Thunder, com a cara",
+    "start": 152.192,
+    "duration": 3.4
+  },
+  {
+    "text": "dele e já sai pronto para postar no",
+    "start": 153.792,
+    "duration": 3.8
+  },
+  {
+    "text": "YouTube e monetizar em dólar. O cadastro",
+    "start": 155.592,
+    "duration": 4.2
+  },
+  {
+    "text": "é gratuito e o link do cadastro gratuito",
+    "start": 157.592,
+    "duration": 4.2
+  },
+  {
+    "text": "do Thunder tá na descrição.",
+    "start": 159.792,
+    "duration": 4.3
+  },
+  {
+    "text": "Né? Se esse vídeo te ajudou, se inscreve",
+    "start": 161.792,
+    "duration": 4
+  },
+  {
+    "text": "e ativa o sininho, porque o próximo já",
+    "start": 164.092,
+    "duration": 5.5
+  },
+  {
+    "text": "vem com mais uma skill grátis para você.",
+    "start": 165.792,
+    "duration": 3.8
+  }
+]

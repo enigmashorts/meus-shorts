@@ -1,9 +1,19 @@
-import { MyComposition } from "./Composition";
+import { ViralStickmanShortComposition } from "./ViralStickmanShortComposition";
+import { AutomationShort } from "./AutomationShort";
+import { Composition } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <MyComposition />
+      <Composition
+        id="AutomationShort"
+        component={AutomationShort}
+        durationInFrames={3834}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
     </>
   );
 };
