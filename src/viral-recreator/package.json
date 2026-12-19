@@ -1,0 +1,30 @@
+{
+  "name": "viral-recreator",
+  "version": "1.0.0",
+  "description": "Analyze viral videos and recreate them as Remotion compositions",
+  "type": "module",
+  "main": "analyze-and-recreate.ts",
+  "scripts": {
+    "analyze": "ts-node analyze-and-recreate.ts",
+    "analyze:dry": "ts-node analyze-and-recreate.ts --dry-run",
+    "generate": "ts-node -e \"import { generateComposition } from './composition-generator'; console.log('Use via main pipeline')\""
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "remotion": "^4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  },
+  "peerDependencies": {
+    "remotion": "^4.0.549",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
