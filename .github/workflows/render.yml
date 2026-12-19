@@ -13,7 +13,7 @@ jobs:
         with:
           node-version: '20'
       - run: npm ci
-      - run: npx remotion render ModernViralShort out/modern-viral-short.mp4
+      - run: npx remotion render src/index.ts ModernViralShort out/modern-viral-short.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: modern-viral-short
