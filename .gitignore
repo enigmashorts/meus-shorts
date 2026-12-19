@@ -1,8 +1,9 @@
+.worktrees/
 node_modules
-dist
-.DS_Store
+node_modules/
 .env
-
-# Ignore the output video from Git but not videos you import into src/.
-out
-.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+autopilot-work/
