@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ffprobe -v quiet -show_entries format=duration -of default=nw=1 public/narration.mp3)",
+      "Bash(python generate_mona_lisa_narration.py)"
+    ]
+  }
+}
