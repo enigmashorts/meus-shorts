@@ -1,0 +1,86 @@
+{
+  "narration": "Em 1911, um italiano chamado Vincenzo Peruggia entrou no Louvre como funcionário, escondeu-se num armário até à noite, e saiu pela manhã com a Mona Lisa debaixo do casaco. Dois anos depois, tentou vendê-la a um marchand de arte em Florença... que chamou a polícia. O quadro voltou a Paris. Peruggia apanhou sete meses de prisão. Disse que era patriota, não ladrão. O Louvre ganhou publicidade grátis. A Mona Lisa tornou-se a pintura mais famosa do mundo. Ironia: o roubo fez a fama que o talento de Da Vinci sozinho não conseguiu.",
+  "beats": [
+    {
+      "id": "intro",
+      "start": 0.0,
+      "end": 2.5,
+      "text": "1911. Louvre. Noite.",
+      "camera": "establishing_wide",
+      "character": "thief",
+      "expression": "scheming",
+      "action": "sneak_in"
+    },
+    {
+      "id": "hide",
+      "start": 2.5,
+      "end": 5.0,
+      "text": "Esconde-se no armário...",
+      "camera": "tracking_lateral",
+      "character": "thief",
+      "expression": "sneaky",
+      "action": "hide_in_cabinet"
+    },
+    {
+      "id": "morning",
+      "start": 5.0,
+      "end": 8.0,
+      "text": "Manhã. Sai com a Mona Lisa debaixo do casaco.",
+      "camera": "reaction_closeup",
+      "character": "thief",
+      "expression": "triumphant",
+      "action": "walk_out_with_painting"
+    },
+    {
+      "id": "two_years",
+      "start": 8.0,
+      "end": 10.5,
+      "text": "Dois anos depois... Florença.",
+      "camera": "tracking_lateral",
+      "character": "thief",
+      "expression": "nervous",
+      "action": "meet_dealer"
+    },
+    {
+      "id": "dealer",
+      "start": 10.5,
+      "end": 13.0,
+      "text": "Marchand chama a polícia. \"Compro, claro.\"",
+      "camera": "reaction_closeup",
+      "character": "dealer",
+      "expression": "deadpan",
+      "action": "call_police"
+    },
+    {
+      "id": "arrest",
+      "start": 13.0,
+      "end": 15.5,
+      "text": "Peruggia apanhado. Sete meses de prisão.",
+      "camera": "tracking_lateral",
+      "character": "thief",
+      "expression": "defeated",
+      "action": "arrested"
+    },
+    {
+      "id": "excuse",
+      "start": 15.5,
+      "end": 18.0,
+      "text": "\"Sou patriota, não ladrão!\"",
+      "camera": "reaction_closeup",
+      "character": "thief",
+      "expression": "indignant",
+      "action": "protest"
+    },
+    {
+      "id": "irony",
+      "start": 18.0,
+      "end": 21.0,
+      "text": "O roubo fez a fama que Da Vinci sozinho não fez.",
+      "camera": "establishing_wide",
+      "character": "mona_lisa",
+      "expression": "smirk",
+      "action": "final_reveal"
+    }
+  ],
+  "status": "authored"
+}

@@ -7,29 +7,39 @@ const THEME = {
   highlight: "#FFD700",
 };
 
-const scenes = [
-  { start: 0.0, end: 3.5, text: "Apenas 5% das pessoas conseguem enriquecer. O resto desiste." },
-  { start: 3.5, end: 7.0, text: "Porquê? Não é sorte. Nem inteligência. É o teu cérebro." },
-  { start: 7.0, end: 11.2, text: "Ele quer segurança. Não risco. Por isso trabalhas grátis." },
-  { start: 11.2, end: 15.5, text: "Mas os 5% fazem o oposto. Eles pagam para aprender." },
-  { start: 15.5, end: 20.0, text: "Compra tempo. Não coisas. Contrata mentores. Não amigos que te travam." },
-  { start: 20.0, end: 24.0, text: "1% melhor por dia. Em um ano és 37x melhor." },
-  { start: 24.0, end: 28.0, text: "A matemática não mente. Vai doer. Vais estar sozinho." },
-  { start: 28.0, end: 31.0, text: "Vão rir. Mas no final tu vences." },
-  { start: 31.0, end: 35.0, text: "O segredo não é trabalhar duro. É trabalhar diferente." },
-  { start: 35.0, end: 39.0, text: "Enquanto eles dormem... Tu constróis o futuro." },
-  { start: 39.0, end: 42.0, text: "Que lado escolhes hoje? Decide o teu 1%." },
-  { start: 42.0, end: 44.0, text: "Os 5% esperam por ti." },
-  { start: 44.0, end: 49.0, text: "Citação inspiradora sobre persistência" },
-  { start: 49.0, end: 54.0, text: "Call to action: Comece seu caminho" },
-  { start: 54.0, end: 57.6, text: "Último frame com destaque" },
+interface WordBoundary {
+  word: string;
+  start: number;
+  end: number;
+}
+
+// Word boundaries from edge-tts WordBoundary metadata (public/narration_words.json)
+// These are synced with the narration.mp3 audio
+const words: WordBoundary[] = [
+  { word: "Em 1911", start: 0.75, end: 6.938 },
+  { word: "Vincenzo", start: 8.0, end: 10.125 },
+  { word: "Peruggia", start: 10.375, end: 12.5 },
+  { word: "roubou", start: 12.625, end: 14.062 },
+  { word: "a", start: 14.125, end: 14.25 },
+  { word: "Mona", start: 14.375, end: 15.562 },
+  { word: "Lisa", start: 15.812, end: 17.688 },
+  { word: "A", start: 22.0, end: 22.438 },
+  { word: "polícia", start: 22.688, end: 24.438 },
+  { word: "recuperou-a", start: 24.562, end: 27.0 },
+  { word: "e", start: 27.125, end: 27.312 },
+  { word: "devolveu-a", start: 27.5, end: 29.562 },
+  { word: "ao", start: 29.625, end: 30.0 },
+  { word: "Louvre", start: 30.25, end: 32.0 }
 ];
+
+// Total duration based on last word end time (32 seconds)
+const totalDurationSeconds = words.length > 0 ? words[words.length - 1].end : 30;
 
 // SFX files for scene transitions
 const sfxFiles = {
-  transition: "public/sfx/whoosh-transition.wav",
-  short: "public/sfx/whoosh-short.wav",
-  long: "public/sfx/whoosh-long.wav"
+  transition: "sfx/whoosh-transition.wav",
+  short: "sfx/whoosh-short.wav",
+  long: "sfx/whoosh-long.wav"
 };
 
 export const ModernViralShort: React.FC = () => {
@@ -37,18 +47,36 @@ export const ModernViralShort: React.FC = () => {
   const { fps } = useVideoConfig();
   const currentTime = frame / fps;
 
-  const activeScene = scenes.find(s => currentTime >= s.start && currentTime < s.end) || scenes[scenes.length - 1];
-  const sceneFrame = frame - (activeScene.start * fps);
+  // Find the active word boundary for the current time
+  const activeWord = words.find(w => currentTime >= w.start && currentTime < w.end) ||
+    words[words.length - 1];
 
-  // Slow Ken Burns zoom/pan effect - suave zoom in/out estilo Ricks Clips
-  const progress = currentTime / 1740; // 1740 frames = 58s at 30fps
-  const zoom = interpolate(progress, [0, 1], [1, 1.1], { extrapolateRight: "clamp" });
-  const offsetX = interpolate(progress, [0, 1], [-0.05, 0.05], { extrapolateRight: "clamp" });
+  const currentWordIndex = words.findIndex(w => w === activeWord);
+
+  // Ken Burns zoom effect - suave zoom in/out estilo Ricks Clips
+  // Duration matches the narration total (32s at +500% rate)
+  const progress = currentTime / totalDurationSeconds;
+  const zoom = interpolate(progress, [0, 1], [1, 1.15], { extrapolateRight: "clamp" });
+  const offsetX = interpolate(progress, [0, 1], [-0.02, 0.02], { extrapolateRight: "clamp" });
   const offsetY = interpolate(progress, [0, 1], [-0.03, 0.03], { extrapolateRight: "clamp" });
+
+  // Determine text color based on word content (Ricks Clips style)
+  const wordLower = activeWord ? activeWord.word.toLowerCase() : "";
+  let textColor = THEME.text;
+  let highlightColor = THEME.highlight;
+
+  // Semantic color coding similar to Ricks Clips / Hormozi style
+  if (["mona", "lisa", "louvre", "peruggia", "roubou", "polícia", "recuperou", "devolveu"].some(kw => wordLower.includes(kw))) {
+    textColor = "#FFD700"; // Gold for story keywords
+    highlightColor = "#FFFFFF";
+  } else if (["em", "a", "e", "ao"].some(kw => wordLower.includes(kw))) {
+    textColor = "#CCCCCC"; // Dim for small words
+    highlightColor = THEME.highlight;
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: THEME.bg, overflow: "hidden" }}>
-      <Audio src={staticFile("narration_new_short.mp3")} />
+      <Audio src={staticFile("narration.mp3")} />
 
       {/* Fundo escuro com vinheta estilo Ricks Clips */}
       <div style={{
@@ -58,7 +86,7 @@ export const ModernViralShort: React.FC = () => {
         overflow: "hidden"
       }} />
 
-      {/* Área central com imagem e zoom suave - estilo Ken Burns */}
+      {/* Área central com imagem e zoom suave - estilo Ken Burns / Ricks Clips */}
       <div style={{
         position: "absolute",
         width: "100%",
@@ -68,30 +96,48 @@ export const ModernViralShort: React.FC = () => {
         transform: `scale(${zoom}) translateX(${offsetX * 100}%) translateY(${offsetY * 100}%)`,
         overflow: "hidden"
       }}>
-        {/* Imagem em ecrã inteiro carregada via staticFile() */}
+        {/* Imagem em ecrã inteiro - Leonardo da Vinci / Mona Lisa */}
         <img
-          src={staticFile("images/mona-lisa.jpg")}
+          src={staticFile("images/leonardo-mona-lisa.jpg")}
           style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />
 
-        {/* Legendas grandes e legíveis sincronizadas com a voz - estilo Hormozi/Ricks Clips */}
+        {/* Legendas grandes e legíveis sincronizadas com a voz - estilo Ricks Clips */}
         <div style={{
           position: "absolute",
           bottom: "8%",
           left: "50%",
           transform: "translateX(-50%)",
-          color: THEME.text,
-          fontSize: 96,
+          color: textColor,
+          fontSize: 88,
           fontWeight: 900,
           textTransform: "uppercase",
           textAlign: "center",
-          lineHeight: 1.1,
+          lineHeight: 1.15,
           textShadow: "0 8px 16px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.8)",
-          letterSpacing: "3px",
+          letterSpacing: "4px",
           maxWidth: "90%",
           width: "90%",
         }}>
-          {activeScene.text}
+          {activeWord ? activeWord.word : ""}
+        </div>
+
+        {/* Palavra em destaque maior no centro - estilo Ricks Clips "highlight" */}
+        <div style={{
+          position: "absolute",
+          bottom: "25%",
+          left: "50%",
+          transform: "translateX(-50%)",
+          color: highlightColor,
+          fontSize: 144,
+          fontWeight: 900,
+          textTransform: "uppercase",
+          textAlign: "center",
+          lineHeight: 1.2,
+          textShadow: "0 0 40px rgba(255, 215, 0, 0.8), 0 8px 16px rgba(0,0,0,0.9)",
+          letterSpacing: "6px"
+        }}>
+          {activeWord ? activeWord.word : ""}
         </div>
 
         {/* Vinheta inferior */}
@@ -108,17 +154,25 @@ export const ModernViralShort: React.FC = () => {
         {/* Globo de destaque central - estilo Ricks Clips */}
         <div style={{
           position: "absolute",
-          width: "50%",
-          height: "50%",
+          width: "40%",
+          height: "40%",
           top: "25%",
-          left: "25%",
-          border: "4px solid #FFD700",
-          borderRadius: "30px",
+          left: "30%",
+          border: "3px solid #FFD700",
+          borderRadius: "25px",
           pointerEvents: "none",
-          opacity: 0.2,
+          opacity: 0.15 + progress * 0.1,
           zIndex: 10,
         }} />
       </div>
+
+      {/* Efeitos sonoros baixos em transições de palavra */}
+      {currentWordIndex > 0 && currentWordIndex < words.length - 1 && (
+        <Audio
+          src={staticFile("sfx/whoosh-short.wav")}
+          volume={0.1}
+        />
+      )}
     </AbsoluteFill>
   );
 };

@@ -1,0 +1,26 @@
+{
+  "schema": "b6-font-provenance/1",
+  "fonts": [
+    {
+      "path": "source/fonts/Arial.ttf",
+      "source": "C:\\Windows\\Fonts\\arial.ttf",
+      "kind": "system-local",
+      "sha256": "c9b76220a5be42ead4733611e417cd65c5fd8aeaa33eb56576ac378a37d130a1"
+    },
+    {
+      "path": "source/fonts/ArialBlack.ttf",
+      "source": "C:\\Windows\\Fonts\\ariblk.ttf",
+      "kind": "system-local",
+      "sha256": "10df702864b1f89cb29ba0d6b97c04228338d16807e13e8d8c74b91aba5e5f23"
+    },
+    {
+      "path": "source/fonts/CourierNewBold.ttf",
+      "source": "C:\\Windows\\Fonts\\courbd.ttf",
+      "kind": "system-local",
+      "sha256": "716c08d704f154870bd9fb78b185d0b644912301dfa9c9e6daf45bdb4832a299"
+    }
+  ],
+  "has_open_fallback": false,
+  "reference_pixel_equivalence": "not_verified",
+  "note": "System fonts are copied only from this user machine into this project. Open fallbacks change typography and require native visual/caption review; they do not reproduce reference pixels."
+}

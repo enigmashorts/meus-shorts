@@ -7,7 +7,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ModernViralShort"
         component={ModernViralShort}
-        durationInFrames={1740} // 58 segundos a 30fps para o vídeo do banco
+        durationInFrames={960} // 32 segundos a 30fps para a narração do roubo da Mona Lisa
         fps={30}
         width={1080}
         height={1920}

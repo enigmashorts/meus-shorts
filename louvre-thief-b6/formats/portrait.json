@@ -1,0 +1,199 @@
+{
+  "ratio": "9:16",
+  "native_design": "9:16",
+  "width": 720,
+  "height": 1280,
+  "shots": [
+    {
+      "id": "intro",
+      "start": 0.0,
+      "end": 2.5,
+      "composition": "Wide Louvre courtyard at night, thief in worker uniform approaching museum entrance",
+      "action": "Thief sneaks in through side door, schematic lateral entry",
+      "camera": {
+        "intent": "Establishing wide Louvre exterior, StageCamera25D at 0.95x showing full painted world depth",
+        "keys": [
+          [0.0, 360, 640, 0.95],
+          [2.5, 360, 640, 0.95]
+        ]
+      },
+      "transition": "Cut to interior cabinet"
+    },
+    {
+      "id": "hide",
+      "start": 2.5,
+      "end": 5.0,
+      "composition": "Interior gallery corridor with storage cabinet foreground, painted midground corridors receding",
+      "action": "Thief slips into cabinet, lid closes, schematic hide action",
+      "camera": {
+        "intent": "Lateral tracking truck over painted gallery depth, whip-pan to cabinet",
+        "keys": [
+          [0.0, 400, 700, 1.15],
+          [2.5, 320, 700, 1.25]
+        ]
+      },
+      "transition": "Match cut to morning light on cabinet"
+    },
+    {
+      "id": "morning",
+      "start": 5.0,
+      "end": 8.0,
+      "composition": "Reaction close-up on thief face, Mona Lisa frame visible over shoulder, chin-anchored meme head",
+      "action": "Thief emerges triumphant with painting under coat, meme face: triumphant smirk",
+      "camera": {
+        "intent": "StageCamera25D whip push-in 0.95x -> 2.25x on thief reaction, meme head composited above stick arms",
+        "keys": [
+          [0.0, 360, 500, 0.95],
+          [1.0, 360, 500, 1.8],
+          [3.0, 360, 500, 2.25]
+        ]
+      },
+      "transition": "Whip-pan to Florence street"
+    },
+    {
+      "id": "two_years",
+      "start": 8.0,
+      "end": 10.5,
+      "composition": "Florence street with art gallery storefront, painted depth layers: foreground cobblestones, midground gallery, background hills",
+      "action": "Thief meets dealer, nervous handoff gesture, schematic lateral walk-and-talk",
+      "camera": {
+        "intent": "Lateral tracking over broad painted Florence world, independent parallax layers",
+        "keys": [
+          [0.0, 500, 640, 1.1],
+          [2.5, 280, 640, 1.1]
+        ]
+      },
+      "transition": "Cut to dealer close-up"
+    },
+    {
+      "id": "dealer",
+      "start": 10.5,
+      "end": 13.0,
+      "composition": "Reaction close-up on dealer face, deadpan meme expression, gallery interior behind",
+      "action": "Dealer says 'Compro, claro' then calls police, meme face: deadpan -> sly",
+      "camera": {
+        "intent": "StageCamera25D push-in on dealer reaction, meme head swap, whip-pan to police arrival",
+        "keys": [
+          [0.0, 360, 520, 1.0],
+          [1.5, 360, 520, 2.0],
+          [2.5, 360, 520, 2.25]
+        ]
+      },
+      "transition": "Cut to arrest"
+    },
+    {
+      "id": "arrest",
+      "start": 13.0,
+      "end": 15.5,
+      "composition": "Gallery interior with police entering, thief defeated, painted depth with officers foreground/background",
+      "action": "Thief arrested, hands up defeated pose, police contact schematic",
+      "camera": {
+        "intent": "Lateral tracking through gallery space, whip-pan across officers to thief",
+        "keys": [
+          [0.0, 420, 640, 1.1],
+          [2.5, 300, 640, 1.2]
+        ]
+      },
+      "transition": "Cut to prison cell close-up"
+    },
+    {
+      "id": "excuse",
+      "start": 15.5,
+      "end": 18.0,
+      "composition": "Reaction close-up in prison cell, thief indignant meme face, bars foreground",
+      "action": "Thief protests 'Sou patriota, não ladrão!', meme face: indignant -> exaggerated",
+      "camera": {
+        "intent": "StageCamera25D whip push-in on indignant reaction, bars as foreground occlusion layer",
+        "keys": [
+          [0.0, 360, 540, 1.0],
+          [1.0, 360, 540, 1.9],
+          [2.5, 360, 540, 2.25]
+        ]
+      },
+      "transition": "Whip-pan out to Louvre exterior day"
+    },
+    {
+      "id": "irony",
+      "start": 18.0,
+      "end": 21.0,
+      "composition": "Wide Louvre daytime, crowds queuing, Mona Lisa on wall with smirk meme face painted on canvas",
+      "action": "Final reveal: Mona Lisa painting smirks at camera, irony fulfilled",
+      "camera": {
+        "intent": "StageCamera25D pull-back 2.25x -> 0.95x revealing broad world, meme face on painting",
+        "keys": [
+          [0.0, 360, 500, 2.25],
+          [1.5, 360, 640, 1.2],
+          [3.0, 360, 640, 0.95]
+        ]
+      },
+      "transition": "Hold final frame"
+    }
+  ],
+  "caption": {
+    "profile": "eiffel-v44-portrait-archivo-black-v1",
+    "native_design": "9:16",
+    "font_family": "Archivo Black",
+    "font_file": "fonts/ArchivoBlack.ttf",
+    "font_sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180",
+    "font_size": 47,
+    "stroke": 4,
+    "fill": "#ffffff",
+    "stroke_fill": "#171319",
+    "supersampling": 3,
+    "resample": "lanczos",
+    "anchor": "ms",
+    "side": 44,
+    "switch": "hard_cut",
+    "autoshrink": false,
+    "pop": false,
+    "baseline": 914,
+    "band": [
+      864,
+      951
+    ],
+    "native_layout_reason": "Authored native 720x1280 Louvre thief story preserves Sample 1 portrait caption geometry: baseline 914 keeps captions below chin-anchored meme heads at 2.25x push-in, band 864-951 accommodates single semantic phrases matching Portuguese narration timing. Hard-cut switching at phrase boundaries verified against decoded playback."
+  },
+  "cast_inventory": [
+    {
+      "id": "thief",
+      "role": "Vincenzo Peruggia - Italian worker/thief, stickman with meme faces: scheming, sneaky, triumphant, nervous, defeated, indignant",
+      "shot_ids": [
+        "intro",
+        "hide",
+        "morning",
+        "two_years",
+        "arrest",
+        "excuse"
+      ]
+    },
+    {
+      "id": "dealer",
+      "role": "Florence art dealer - background character, meme faces: deadpan, sly",
+      "shot_ids": [
+        "two_years",
+        "dealer"
+      ]
+    },
+    {
+      "id": "mona_lisa",
+      "role": "Mona Lisa painting - static background in final shot with painted smirk meme expression",
+      "shot_ids": [
+        "irony"
+      ]
+    },
+    {
+      "id": "police_officer",
+      "role": "Generic police officers - painted background cast in arrest shot",
+      "shot_ids": [
+        "arrest"
+      ]
+    },
+    {
+      "id": "crowd",
+      "role": "Louvre visitors queue - painted background crowd in final wide shot",
+      "shot_ids": [
+        "irony"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": "b6-character-registry/1",
+  "actors": [
+    {
+      "id": "thief",
+      "name": "Vincenzo Peruggia",
+      "binding_version": 2,
+      "views": [
+        "front",
+        "side",
+        "three_quarter"
+      ]
+    },
+    {
+      "id": "dealer",
+      "name": "Art Dealer",
+      "binding_version": 2,
+      "views": [
+        "front",
+        "side",
+        "three_quarter"
+      ]
+    },
+    {
+      "id": "mona_lisa",
+      "name": "Mona Lisa",
+      "binding_version": 2,
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "police_officer",
+      "name": "Police Officer",
+      "binding_version": 2,
+      "views": [
+        "front"
+      ]
+    },
+    {
+      "id": "crowd",
+      "name": "Crowd",
+      "binding_version": 2,
+      "views": [
+        "front"
+      ]
+    }
+  ],
+  "rigid_cast": []
+}
