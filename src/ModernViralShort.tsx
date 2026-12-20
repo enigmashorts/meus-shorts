@@ -134,9 +134,9 @@ export const ModernViralShort: React.FC = () => {
   const segmentProgress = (currentTime % IMAGE_DURATION) / IMAGE_DURATION;
 
   // Ken Burns zoom & movement
-  const zoom = interpolate(segmentProgress, [0, 1], [1, 1.15], { extrapolateRight: "clamp" });
-  const rotation = interpolate(segmentProgress, [0, 1], [-1, 1], { extrapolateRight: "clamp" });
-  const translateX = interpolate(segmentProgress, [0, 1], [-10, 10], { extrapolateRight: "clamp" });
+  const zoom = interpolate(segmentProgress, [0, 1], [1, 1.05], { extrapolateRight: "clamp" });
+  const rotation = interpolate(segmentProgress, [0, 1], [0, 0], { extrapolateRight: "clamp" });
+  const translateX = interpolate(segmentProgress, [0, 1], [0, 0], { extrapolateRight: "clamp" });
 
   // Find active group and active word
   const activeGroup = wordGroups.find(g => currentTime >= g.start && currentTime < g.end);
@@ -154,11 +154,11 @@ export const ModernViralShort: React.FC = () => {
       {/* Image with Ken Burns */}
       <div style={{
         position: "absolute",
-        inset: "10% 5%",
-        borderRadius: "32px",
+        inset: "10% 0",
+        width: "100%",
+        height: "80%",
         overflow: "hidden",
         boxShadow: "0 20px 50px rgba(0,0,0,0.8)",
-        transform: `rotate(${rotation}deg) translateX(${translateX}px)`,
       }}>
         <Img
           src={staticFile(IMAGE_FILES[activeImageIndex])}
@@ -194,20 +194,20 @@ export const ModernViralShort: React.FC = () => {
       }}>
         <div style={{
           display: "flex",
-          flexWrap: "nowrap",
+          flexWrap: "wrap",
+          justifyContent: "center",
           gap: "15px",
           textAlign: "center",
           fontFamily: FONT_FAMILY,
-          fontSize: "90px",
+          fontSize: "55px",
           fontWeight: 900,
           textTransform: "uppercase",
-          whiteSpace: "nowrap",
           textShadow: `
-            -4px -4px 0px ${OUTLINE_COLOR},
-             4px -4px 0px ${OUTLINE_COLOR},
-            -4px  4px 0px ${OUTLINE_COLOR},
-             4px  4px 0px ${OUTLINE_COLOR},
-             0px  10px 25px ${SHADOW_COLOR}
+            -2px -2px 0px ${OUTLINE_COLOR},
+             2px -2px 0px ${OUTLINE_COLOR},
+            -2px  2px 0px ${OUTLINE_COLOR},
+             2px  2px 0px ${OUTLINE_COLOR},
+             0px  5px 10px ${SHADOW_COLOR}
           `,
         }}>
           {activeGroup?.words.map((w, i) => {
