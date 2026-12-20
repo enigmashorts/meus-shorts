@@ -1,22 +1,36 @@
 import React from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring, staticFile, Audio, interpolate } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig, staticFile, Audio, interpolate } from "remotion";
 
 const THEME = {
   bg: "#0b0f19",
   text: "#FFFFFF",
   highlight: "#FFD700",
-  louvre: "#3b82f6",
-  thief: "#ef4444",
 };
 
-// Roteiro do Short: O Ladrão que tentou roubar o Louvre
 const scenes = [
-  { start: 0.0, end: 3.5, text: "HE WALKED INTO THE LOUVRE WITH A PAINTING UNDER HIS ARM," },
-  { start: 3.5, end: 7.0, text: "PROUDLY HANGING IT ON THE WALL BEFORE ANYONE NOTICED." },
-  { start: 7.0, end: 11.2, text: "THE GUARDS WALKED PAST IT FOR HOURS, ADMIRING THE NEW MASTERPIECE." },
-  { start: 11.2, end: 15.5, text: "UNTIL VINCENZO PERUGGIA REALIZED SOMETHING HILARIOUS:" },
-  { start: 15.5, end: 20.0, text: "HE HAD JUST STOLEN THE MONA LISA... BY PUTTING IT THERE TO SEE HOW IT LOOKED!" },
+  { start: 0.0, end: 3.5, text: "Apenas 5% das pessoas conseguem enriquecer. O resto desiste." },
+  { start: 3.5, end: 7.0, text: "Porquê? Não é sorte. Nem inteligência. É o teu cérebro." },
+  { start: 7.0, end: 11.2, text: "Ele quer segurança. Não risco. Por isso trabalhas grátis." },
+  { start: 11.2, end: 15.5, text: "Mas os 5% fazem o oposto. Eles pagam para aprender." },
+  { start: 15.5, end: 20.0, text: "Compra tempo. Não coisas. Contrata mentores. Não amigos que te travam." },
+  { start: 20.0, end: 24.0, text: "1% melhor por dia. Em um ano és 37x melhor." },
+  { start: 24.0, end: 28.0, text: "A matemática não mente. Vai doer. Vais estar sozinho." },
+  { start: 28.0, end: 31.0, text: "Vão rir. Mas no final tu vences." },
+  { start: 31.0, end: 35.0, text: "O segredo não é trabalhar duro. É trabalhar diferente." },
+  { start: 35.0, end: 39.0, text: "Enquanto eles dormem... Tu constróis o futuro." },
+  { start: 39.0, end: 42.0, text: "Que lado escolhes hoje? Decide o teu 1%." },
+  { start: 42.0, end: 44.0, text: "Os 5% esperam por ti." },
+  { start: 44.0, end: 49.0, text: "Citação inspiradora sobre persistência" },
+  { start: 49.0, end: 54.0, text: "Call to action: Comece seu caminho" },
+  { start: 54.0, end: 57.6, text: "Último frame com destaque" },
 ];
+
+// SFX files for scene transitions
+const sfxFiles = {
+  transition: "public/sfx/whoosh-transition.wav",
+  short: "public/sfx/whoosh-short.wav",
+  long: "public/sfx/whoosh-long.wav"
+};
 
 export const ModernViralShort: React.FC = () => {
   const frame = useCurrentFrame();
@@ -26,70 +40,85 @@ export const ModernViralShort: React.FC = () => {
   const activeScene = scenes.find(s => currentTime >= s.start && currentTime < s.end) || scenes[scenes.length - 1];
   const sceneFrame = frame - (activeScene.start * fps);
 
-  const zoom = interpolate(sceneFrame, [0, 150], [1, 1.12], { extrapolateRight: "clamp" });
+  // Slow Ken Burns zoom/pan effect - suave zoom in/out estilo Ricks Clips
+  const progress = currentTime / 1740; // 1740 frames = 58s at 30fps
+  const zoom = interpolate(progress, [0, 1], [1, 1.1], { extrapolateRight: "clamp" });
+  const offsetX = interpolate(progress, [0, 1], [-0.05, 0.05], { extrapolateRight: "clamp" });
+  const offsetY = interpolate(progress, [0, 1], [-0.03, 0.03], { extrapolateRight: "clamp" });
 
   return (
     <AbsoluteFill style={{ backgroundColor: THEME.bg, overflow: "hidden" }}>
-      {/* Áudio (ou efeito sonoro/voz se disponível) */}
-      {/* <Audio src={staticFile("narration.mp3")} /> */}
+      <Audio src={staticFile("narration_new_short.mp3")} />
 
-      {/* Fundo 3D Estilizado - Estilo Ricks Clips / Louvre */}
-      <AbsoluteFill style={{ transform: `scale(${zoom})`, justifyContent: "center", alignItems: "center" }}>
+      {/* Fundo escuro com vinheta estilo Ricks Clips */}
+      <div style={{
+        position: "absolute",
+        inset: 0,
+        background: "radial-gradient(circle at 50% 20%, #1e293b 0%, #0b0f19 80%)",
+        overflow: "hidden"
+      }} />
+
+      {/* Área central com imagem e zoom suave - estilo Ken Burns */}
+      <div style={{
+        position: "absolute",
+        width: "100%",
+        height: "100%",
+        top: 0,
+        left: 0,
+        transform: `scale(${zoom}) translateX(${offsetX * 100}%) translateY(${offsetY * 100}%)`,
+        overflow: "hidden"
+      }}>
+        {/* Imagem em ecrã inteiro carregada via staticFile() */}
+        <img
+          src={staticFile("images/mona-lisa.jpg")}
+          style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+        />
+
+        {/* Legendas grandes e legíveis sincronizadas com a voz - estilo Hormozi/Ricks Clips */}
         <div style={{
           position: "absolute",
-          inset: 0,
-          background: "radial-gradient(circle at 50% 30%, #1e293b 0%, #0b0f19 80%)",
-        }} />
-
-        {/* Moldura do Louvre / Galeria */}
-        <div style={{
-          position: "absolute",
-          width: 420,
-          height: 520,
-          border: "16px solid #d4af37",
-          boxShadow: "0 20px 50px rgba(0,0,0,0.8)",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor: "#111827"
+          bottom: "8%",
+          left: "50%",
+          transform: "translateX(-50%)",
+          color: THEME.text,
+          fontSize: 96,
+          fontWeight: 900,
+          textTransform: "uppercase",
+          textAlign: "center",
+          lineHeight: 1.1,
+          textShadow: "0 8px 16px rgba(0,0,0,0.9), 0 0 60px rgba(0,0,0,0.8)",
+          letterSpacing: "3px",
+          maxWidth: "90%",
+          width: "90%",
         }}>
-          {/* Obra de Arte / Quadro */}
-          <div style={{
-            fontSize: 28,
-            color: "#9ca3af",
-            fontWeight: "bold",
-            textAlign: "center",
-            padding: "20px"
-          }}>
-            MONA LISA 🖼️
-          </div>
-        </div>
-
-        {/* Personagem Stickman */}
-        <div style={{ position: "absolute", bottom: "15%", display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <div style={{ width: 65, height: 65, borderRadius: "50%", backgroundColor: "#FFFFFF", border: "4px solid #000" }} />
-          <div style={{ width: 8, height: 120, backgroundColor: "#FFFFFF" }} />
-        </div>
-      </AbsoluteFill>
-
-      {/* Legendas Estilo Hormozi */}
-      <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", padding: "0 50px" }}>
-        <div
-          style={{
-            fontSize: 75,
-            fontWeight: 900,
-            color: THEME.text,
-            textTransform: "uppercase",
-            textAlign: "center",
-            lineHeight: 1.2,
-            textShadow: "0 8px 16px rgba(0,0,0,0.9), 0 0 40px rgba(0,0,0,0.7)",
-            transform: `scale(${spring({ frame: sceneFrame, fps, config: { damping: 12, stiffness: 120 } })})`,
-            maxWidth: "950px"
-          }}
-        >
           {activeScene.text}
         </div>
-      </AbsoluteFill>
+
+        {/* Vinheta inferior */}
+        <div style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          height: "20%",
+          background: "linear-gradient(to top, rgba(0,0,0,1) 0%, transparent 70%)",
+          pointerEvents: "none"
+        }} />
+
+        {/* Globo de destaque central - estilo Ricks Clips */}
+        <div style={{
+          position: "absolute",
+          width: "50%",
+          height: "50%",
+          top: "25%",
+          left: "25%",
+          border: "4px solid #FFD700",
+          borderRadius: "30px",
+          pointerEvents: "none",
+          opacity: 0.2,
+          zIndex: 10,
+        }} />
+      </div>
     </AbsoluteFill>
   );
 };
