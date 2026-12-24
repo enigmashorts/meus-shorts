@@ -3,7 +3,6 @@ import os
 
 os.makedirs("public/images", exist_ok=True)
 
-# Copy scene1 and scene7 to cover all 8 scene files required by ModernViralShort.tsx
 scenes = [
     "scene1_saint_nicholas.jpg",
     "scene2_secret_gifts.jpg",
@@ -15,11 +14,16 @@ scenes = [
     "scene8_legend_santa.jpg"
 ]
 
-# Use scene1 for 1-4 and scene7 for 5-8
 for i, s in enumerate(scenes):
     target = os.path.join("public/images", s)
-    src = "public/images/scene1_saint_nicholas.jpg" if i < 4 else "public/images/scene7_santa_claus.jpg"
-    shutil.copy(src, target)
-    print(f"Created {target} from {src}")
+    if i < 4:
+        src = "public/images/scene1_saint_nicholas.jpg"
+    else:
+        src = "public/images/scene7_santa_claus.jpg"
+    if os.path.abspath(src) != os.path.abspath(target):
+        shutil.copy(src, target)
+        print(f"Created {target} from {src}")
+    else:
+        print(f"Skipped self-copy for {target}")
 
 print("All 8 scene images ready!")

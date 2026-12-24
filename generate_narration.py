@@ -20,7 +20,7 @@ async def generate_narration():
     # 1. Generate MP3 using edge-tts
     communicate = edge_tts.Communicate(SCRIPT_TEXT, VOICE)
     await communicate.save(OUTPUT_FILE)
-    print(f"✓ Saved MP3: {OUTPUT_FILE}")
+    print(f"Saved MP3: {OUTPUT_FILE}")
 
     # 2. Get total audio duration (approximated via file size or standard rate, ~160 wpm for Duarte)
     # Duarte speaks at ~2.7 words per second. Let's estimate total duration from edge-tts output or character count.
@@ -70,8 +70,8 @@ async def generate_narration():
     with open(CAPTIONS_FILE, "w", encoding="utf-8") as f:
         json.dump(words_data, f, ensure_ascii=False, indent=2)
 
-    print(f"✓ Saved words JSON: {WORDS_FILE}")
-    print(f"✓ Saved captions JSON: {CAPTIONS_FILE}")
+    print(f"Saved words JSON: {WORDS_FILE}")
+    print(f"Saved captions JSON: {CAPTIONS_FILE}")
     print(f"Total words: {len(words_data)}, Total calculated duration: {current_time:.2f}s")
 
 if __name__ == "__main__":
