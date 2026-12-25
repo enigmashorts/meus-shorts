@@ -20190,607 +20190,24 @@ if (true) {
 
 
 },
-9925(__unused_rspack_module, __unused_rspack___webpack_exports__, __webpack_require__) {
+1582(__unused_rspack_module, __unused_rspack___webpack_exports__, __webpack_require__) {
 
 // EXTERNAL MODULE: ./node_modules/remotion/dist/esm/index.mjs
 var esm = __webpack_require__(3947);
 // EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
 var jsx_runtime = __webpack_require__(4848);
+;// CONCATENATED MODULE: ./public/captions.json
+var captions_namespaceObject = /*#__PURE__*/JSON.parse('[{"word":"Sabias","start":200,"end":626},{"word":"que","start":666,"end":878},{"word":"o","start":918,"end":1098},{"word":"Pai","start":1138,"end":1351},{"word":"Natal","start":1391,"end":1746},{"word":"existiu","start":1786,"end":2283},{"word":"mesmo","start":2323,"end":2677},{"word":"mas","start":2967,"end":3180},{"word":"nunca","start":3220,"end":3575},{"word":"viveu","start":3615,"end":3969},{"word":"no","start":4009,"end":4189},{"word":"Polo","start":4229,"end":4513},{"word":"Norte","start":4553,"end":4908},{"word":"No","start":5398,"end":5578},{"word":"século","start":5618,"end":6044},{"word":"quarto","start":6084,"end":6509},{"word":"na","start":6799,"end":6979},{"word":"atual","start":7019,"end":7374},{"word":"Turquia","start":7414,"end":7911},{"word":"vivia","start":8201,"end":8555},{"word":"um","start":8595,"end":8775},{"word":"bispo","start":8815,"end":9170},{"word":"muito","start":9210,"end":9565},{"word":"generoso","start":9605,"end":10172},{"word":"chamado","start":10212,"end":10709},{"word":"São","start":10749,"end":10962},{"word":"Nicolau","start":11002,"end":11498},{"word":"Ele","start":11988,"end":12201},{"word":"ficou","start":12241,"end":12596},{"word":"famoso","start":12636,"end":13061},{"word":"por","start":13101,"end":13314},{"word":"ajudar","start":13354,"end":13780},{"word":"famílias","start":13820,"end":14387},{"word":"pobres","start":14427,"end":14853},{"word":"em","start":14893,"end":15073},{"word":"segredo","start":15113,"end":15609},{"word":"durante","start":15649,"end":16146},{"word":"a","start":16186,"end":16366},{"word":"calada","start":16406,"end":16832},{"word":"da","start":16872,"end":17052},{"word":"noite","start":17092,"end":17446},{"word":"A","start":17936,"end":18116},{"word":"lenda","start":18156,"end":18511},{"word":"conta","start":18551,"end":18906},{"word":"que","start":18946,"end":19159},{"word":"atirou","start":19199,"end":19624},{"word":"sacos","start":19664,"end":20019},{"word":"de","start":20059,"end":20239},{"word":"ouro","start":20279,"end":20563},{"word":"pela","start":20603,"end":20886},{"word":"chaminé","start":20926,"end":21423},{"word":"que","start":21713,"end":21926},{"word":"caíram","start":21966,"end":22392},{"word":"dentro","start":22432,"end":22857},{"word":"de","start":22897,"end":23077},{"word":"meias","start":23117,"end":23472},{"word":"a","start":23512,"end":23692},{"word":"secar","start":23732,"end":24087},{"word":"Séculos","start":24577,"end":25073},{"word":"depois","start":25113,"end":25539},{"word":"imigrantes","start":25829,"end":26538},{"word":"holandeses","start":26578,"end":27288},{"word":"levaram","start":27328,"end":27824},{"word":"esta","start":27864,"end":28148},{"word":"história","start":28188,"end":28755},{"word":"para","start":28795,"end":29079},{"word":"a","start":29119,"end":29299},{"word":"América","start":29339,"end":29836},{"word":"como","start":29876,"end":30160},{"word":"Sinterklaas","start":30200,"end":30980},{"word":"Nessa","start":31470,"end":31825},{"word":"altura","start":31865,"end":32290},{"word":"ele","start":32580,"end":32793},{"word":"ainda","start":32833,"end":33188},{"word":"era","start":33228,"end":33441},{"word":"desenhado","start":33481,"end":34119},{"word":"como","start":34159,"end":34443},{"word":"um","start":34483,"end":34663},{"word":"homem","start":34703,"end":35058},{"word":"magro","start":35098,"end":35452},{"word":"e","start":35492,"end":35672},{"word":"com","start":35712,"end":35925},{"word":"roupas","start":35965,"end":36391},{"word":"verdes","start":36431,"end":36856},{"word":"ou","start":36896,"end":37076},{"word":"castanhas","start":37116,"end":37755},{"word":"Foi","start":38245,"end":38458},{"word":"só","start":38498,"end":38678},{"word":"no","start":38718,"end":38898},{"word":"século","start":38938,"end":39363},{"word":"vinte","start":39403,"end":39758},{"word":"que","start":39798,"end":40011},{"word":"ilustrações","start":40051,"end":40831},{"word":"e","start":40871,"end":41051},{"word":"campanhas","start":41091,"end":41730},{"word":"publicitárias","start":41770,"end":42692},{"word":"popularizaram","start":42732,"end":43654},{"word":"o","start":43694,"end":43874},{"word":"velhinho","start":43914,"end":44482},{"word":"de","start":44522,"end":44702},{"word":"fato","start":44742,"end":45025},{"word":"vermelho","start":45065,"end":45633},{"word":"E","start":46123,"end":46303},{"word":"foi","start":46343,"end":46556},{"word":"assim","start":46596,"end":46950},{"word":"que","start":46990,"end":47203},{"word":"uma","start":47243,"end":47456},{"word":"lenda","start":47496,"end":47851},{"word":"antiga","start":47891,"end":48316},{"word":"se","start":48356,"end":48536},{"word":"transformou","start":48576,"end":49357},{"word":"no","start":49397,"end":49577},{"word":"Pai","start":49617,"end":49829},{"word":"Natal","start":49869,"end":50224},{"word":"que","start":50264,"end":50477},{"word":"conhecemos","start":50517,"end":51226},{"word":"hoje","start":51266,"end":51550}]')
 ;// CONCATENATED MODULE: ./src/ModernViralShort.tsx
 
 
-const words = [
-    {
-        "word": "Sabias",
-        "start": 0.2,
-        "end": 0.626
-    },
-    {
-        "word": "que",
-        "start": 0.666,
-        "end": 0.878
-    },
-    {
-        "word": "o",
-        "start": 0.918,
-        "end": 1.098
-    },
-    {
-        "word": "Pai",
-        "start": 1.138,
-        "end": 1.351
-    },
-    {
-        "word": "Natal",
-        "start": 1.391,
-        "end": 1.746
-    },
-    {
-        "word": "existiu",
-        "start": 1.786,
-        "end": 2.283
-    },
-    {
-        "word": "mesmo",
-        "start": 2.323,
-        "end": 2.677
-    },
-    {
-        "word": "mas",
-        "start": 2.967,
-        "end": 3.18
-    },
-    {
-        "word": "nunca",
-        "start": 3.22,
-        "end": 3.575
-    },
-    {
-        "word": "viveu",
-        "start": 3.615,
-        "end": 3.969
-    },
-    {
-        "word": "no",
-        "start": 4.009,
-        "end": 4.189
-    },
-    {
-        "word": "Polo",
-        "start": 4.229,
-        "end": 4.513
-    },
-    {
-        "word": "Norte",
-        "start": 4.553,
-        "end": 4.908
-    },
-    {
-        "word": "No",
-        "start": 5.398,
-        "end": 5.578
-    },
-    {
-        "word": "século",
-        "start": 5.618,
-        "end": 6.044
-    },
-    {
-        "word": "quarto",
-        "start": 6.084,
-        "end": 6.509
-    },
-    {
-        "word": "na",
-        "start": 6.799,
-        "end": 6.979
-    },
-    {
-        "word": "atual",
-        "start": 7.019,
-        "end": 7.374
-    },
-    {
-        "word": "Turquia",
-        "start": 7.414,
-        "end": 7.911
-    },
-    {
-        "word": "vivia",
-        "start": 8.201,
-        "end": 8.555
-    },
-    {
-        "word": "um",
-        "start": 8.595,
-        "end": 8.775
-    },
-    {
-        "word": "bispo",
-        "start": 8.815,
-        "end": 9.17
-    },
-    {
-        "word": "muito",
-        "start": 9.21,
-        "end": 9.565
-    },
-    {
-        "word": "generoso",
-        "start": 9.605,
-        "end": 10.172
-    },
-    {
-        "word": "chamado",
-        "start": 10.212,
-        "end": 10.709
-    },
-    {
-        "word": "São",
-        "start": 10.749,
-        "end": 10.962
-    },
-    {
-        "word": "Nicolau",
-        "start": 11.002,
-        "end": 11.498
-    },
-    {
-        "word": "Ele",
-        "start": 11.988,
-        "end": 12.201
-    },
-    {
-        "word": "ficou",
-        "start": 12.241,
-        "end": 12.596
-    },
-    {
-        "word": "famoso",
-        "start": 12.636,
-        "end": 13.061
-    },
-    {
-        "word": "por",
-        "start": 13.101,
-        "end": 13.314
-    },
-    {
-        "word": "ajudar",
-        "start": 13.354,
-        "end": 13.78
-    },
-    {
-        "word": "famílias",
-        "start": 13.82,
-        "end": 14.387
-    },
-    {
-        "word": "pobres",
-        "start": 14.427,
-        "end": 14.853
-    },
-    {
-        "word": "em",
-        "start": 14.893,
-        "end": 15.073
-    },
-    {
-        "word": "segredo",
-        "start": 15.113,
-        "end": 15.609
-    },
-    {
-        "word": "durante",
-        "start": 15.649,
-        "end": 16.146
-    },
-    {
-        "word": "a",
-        "start": 16.186,
-        "end": 16.366
-    },
-    {
-        "word": "calada",
-        "start": 16.406,
-        "end": 16.832
-    },
-    {
-        "word": "da",
-        "start": 16.872,
-        "end": 17.052
-    },
-    {
-        "word": "noite",
-        "start": 17.092,
-        "end": 17.446
-    },
-    {
-        "word": "A",
-        "start": 17.936,
-        "end": 18.116
-    },
-    {
-        "word": "lenda",
-        "start": 18.156,
-        "end": 18.511
-    },
-    {
-        "word": "conta",
-        "start": 18.551,
-        "end": 18.906
-    },
-    {
-        "word": "que",
-        "start": 18.946,
-        "end": 19.159
-    },
-    {
-        "word": "atirou",
-        "start": 19.199,
-        "end": 19.624
-    },
-    {
-        "word": "sacos",
-        "start": 19.664,
-        "end": 20.019
-    },
-    {
-        "word": "de",
-        "start": 20.059,
-        "end": 20.239
-    },
-    {
-        "word": "ouro",
-        "start": 20.279,
-        "end": 20.563
-    },
-    {
-        "word": "pela",
-        "start": 20.603,
-        "end": 20.886
-    },
-    {
-        "word": "chaminé",
-        "start": 20.926,
-        "end": 21.423
-    },
-    {
-        "word": "que",
-        "start": 21.713,
-        "end": 21.926
-    },
-    {
-        "word": "caíram",
-        "start": 21.966,
-        "end": 22.392
-    },
-    {
-        "word": "dentro",
-        "start": 22.432,
-        "end": 22.857
-    },
-    {
-        "word": "de",
-        "start": 22.897,
-        "end": 23.077
-    },
-    {
-        "word": "meias",
-        "start": 23.117,
-        "end": 23.472
-    },
-    {
-        "word": "a",
-        "start": 23.512,
-        "end": 23.692
-    },
-    {
-        "word": "secar",
-        "start": 23.732,
-        "end": 24.087
-    },
-    {
-        "word": "Séculos",
-        "start": 24.577,
-        "end": 25.073
-    },
-    {
-        "word": "depois",
-        "start": 25.113,
-        "end": 25.539
-    },
-    {
-        "word": "imigrantes",
-        "start": 25.829,
-        "end": 26.538
-    },
-    {
-        "word": "holandeses",
-        "start": 26.578,
-        "end": 27.288
-    },
-    {
-        "word": "levaram",
-        "start": 27.328,
-        "end": 27.824
-    },
-    {
-        "word": "esta",
-        "start": 27.864,
-        "end": 28.148
-    },
-    {
-        "word": "história",
-        "start": 28.188,
-        "end": 28.755
-    },
-    {
-        "word": "para",
-        "start": 28.795,
-        "end": 29.079
-    },
-    {
-        "word": "a",
-        "start": 29.119,
-        "end": 29.299
-    },
-    {
-        "word": "América",
-        "start": 29.339,
-        "end": 29.836
-    },
-    {
-        "word": "como",
-        "start": 29.876,
-        "end": 30.16
-    },
-    {
-        "word": "Sinterklaas",
-        "start": 30.2,
-        "end": 30.98
-    },
-    {
-        "word": "Nessa",
-        "start": 31.47,
-        "end": 31.825
-    },
-    {
-        "word": "altura",
-        "start": 31.865,
-        "end": 32.29
-    },
-    {
-        "word": "ele",
-        "start": 32.58,
-        "end": 32.793
-    },
-    {
-        "word": "ainda",
-        "start": 32.833,
-        "end": 33.188
-    },
-    {
-        "word": "era",
-        "start": 33.228,
-        "end": 33.441
-    },
-    {
-        "word": "desenhado",
-        "start": 33.481,
-        "end": 34.119
-    },
-    {
-        "word": "como",
-        "start": 34.159,
-        "end": 34.443
-    },
-    {
-        "word": "um",
-        "start": 34.483,
-        "end": 34.663
-    },
-    {
-        "word": "homem",
-        "start": 34.703,
-        "end": 35.058
-    },
-    {
-        "word": "magro",
-        "start": 35.098,
-        "end": 35.452
-    },
-    {
-        "word": "e",
-        "start": 35.492,
-        "end": 35.672
-    },
-    {
-        "word": "com",
-        "start": 35.712,
-        "end": 35.925
-    },
-    {
-        "word": "roupas",
-        "start": 35.965,
-        "end": 36.391
-    },
-    {
-        "word": "verdes",
-        "start": 36.431,
-        "end": 36.856
-    },
-    {
-        "word": "ou",
-        "start": 36.896,
-        "end": 37.076
-    },
-    {
-        "word": "castanhas",
-        "start": 37.116,
-        "end": 37.755
-    },
-    {
-        "word": "Foi",
-        "start": 38.245,
-        "end": 38.458
-    },
-    {
-        "word": "só",
-        "start": 38.498,
-        "end": 38.678
-    },
-    {
-        "word": "no",
-        "start": 38.718,
-        "end": 38.898
-    },
-    {
-        "word": "século",
-        "start": 38.938,
-        "end": 39.363
-    },
-    {
-        "word": "vinte",
-        "start": 39.403,
-        "end": 39.758
-    },
-    {
-        "word": "que",
-        "start": 39.798,
-        "end": 40.011
-    },
-    {
-        "word": "ilustrações",
-        "start": 40.051,
-        "end": 40.831
-    },
-    {
-        "word": "e",
-        "start": 40.871,
-        "end": 41.051
-    },
-    {
-        "word": "campanhas",
-        "start": 41.091,
-        "end": 41.73
-    },
-    {
-        "word": "publicitárias",
-        "start": 41.77,
-        "end": 42.692
-    },
-    {
-        "word": "popularizaram",
-        "start": 42.732,
-        "end": 43.654
-    },
-    {
-        "word": "o",
-        "start": 43.694,
-        "end": 43.874
-    },
-    {
-        "word": "velhinho",
-        "start": 43.914,
-        "end": 44.482
-    },
-    {
-        "word": "de",
-        "start": 44.522,
-        "end": 44.702
-    },
-    {
-        "word": "fato",
-        "start": 44.742,
-        "end": 45.025
-    },
-    {
-        "word": "vermelho",
-        "start": 45.065,
-        "end": 45.633
-    },
-    {
-        "word": "E",
-        "start": 46.123,
-        "end": 46.303
-    },
-    {
-        "word": "foi",
-        "start": 46.343,
-        "end": 46.556
-    },
-    {
-        "word": "assim",
-        "start": 46.596,
-        "end": 46.95
-    },
-    {
-        "word": "que",
-        "start": 46.99,
-        "end": 47.203
-    },
-    {
-        "word": "uma",
-        "start": 47.243,
-        "end": 47.456
-    },
-    {
-        "word": "lenda",
-        "start": 47.496,
-        "end": 47.851
-    },
-    {
-        "word": "antiga",
-        "start": 47.891,
-        "end": 48.316
-    },
-    {
-        "word": "se",
-        "start": 48.356,
-        "end": 48.536
-    },
-    {
-        "word": "transformou",
-        "start": 48.576,
-        "end": 49.357
-    },
-    {
-        "word": "no",
-        "start": 49.397,
-        "end": 49.577
-    },
-    {
-        "word": "Pai",
-        "start": 49.617,
-        "end": 49.829
-    },
-    {
-        "word": "Natal",
-        "start": 49.869,
-        "end": 50.224
-    },
-    {
-        "word": "que",
-        "start": 50.264,
-        "end": 50.477
-    },
-    {
-        "word": "conhecemos",
-        "start": 50.517,
-        "end": 51.226
-    },
-    {
-        "word": "hoje",
-        "start": 51.266,
-        "end": 51.55
-    }
-];
+
+const words = captions_namespaceObject;
 const wordGroups = (()=>{
     const groups = [];
     for(let i = 0; i < words.length; i += 2){
         const groupWords = words.slice(i, i + 2);
-        // If the next word is very short or it's the last word, maybe add it to this group
+        // If the next word is very short or it's the last word, add it to this group
         if (words[i + 2] && (words[i + 2].word.length <= 3 || i + 3 === words.length)) {
             groupWords.push(words[i + 2]);
             i++;
@@ -20804,9 +20221,8 @@ const wordGroups = (()=>{
     return groups;
 })();
 // ==========================================
-// IMAGE SWITCHING: 8 images, cycle every 2.6s
+// IMAGE FILES: 8 images
 // ==========================================
-const IMAGE_DURATION = 2.6;
 const IMAGE_FILES = [
     "images/scene1_saint_nicholas.jpg",
     "images/scene2_secret_gifts.jpg",
@@ -20832,12 +20248,16 @@ function easeOutBack(t) {
 }
 const ModernViralShort = ()=>{
     const frame = (0,esm/* .useCurrentFrame */.UC)();
-    const { fps } = (0,esm/* .useVideoConfig */.Bk)();
+    const { fps, durationInFrames } = (0,esm/* .useVideoConfig */.Bk)();
+    // 1. Current time in milliseconds for subtitle sync
+    const currentTimeMs = frame / fps * 1000;
     const currentTime = frame / fps;
-    // Image cycling logic
-    const activeImageIndex = Math.floor(currentTime / IMAGE_DURATION) % IMAGE_FILES.length;
-    const segmentProgress = currentTime % IMAGE_DURATION / IMAGE_DURATION;
-    // Ken Burns zoom & movement
+    // 2. Image cycling logic: proportional over total narration duration
+    const totalDuration = durationInFrames / fps;
+    const imageDuration = totalDuration / IMAGE_FILES.length;
+    const activeImageIndex = Math.min(Math.floor(currentTime / imageDuration), IMAGE_FILES.length - 1);
+    const segmentProgress = currentTime % imageDuration / imageDuration;
+    // Ken Burns zoom
     const zoom = (0,esm/* .interpolate */.GW)(segmentProgress, [
         0,
         1
@@ -20847,27 +20267,9 @@ const ModernViralShort = ()=>{
     ], {
         extrapolateRight: "clamp"
     });
-    const rotation = (0,esm/* .interpolate */.GW)(segmentProgress, [
-        0,
-        1
-    ], [
-        0,
-        0
-    ], {
-        extrapolateRight: "clamp"
-    });
-    const translateX = (0,esm/* .interpolate */.GW)(segmentProgress, [
-        0,
-        1
-    ], [
-        0,
-        0
-    ], {
-        extrapolateRight: "clamp"
-    });
-    // Find active group and active word
-    const activeGroup = wordGroups.find((g)=>currentTime >= g.start && currentTime < g.end);
-    const activeWord = words.find((w)=>currentTime >= w.start && currentTime < w.end);
+    // Find active group and active word based on milliseconds
+    const activeGroup = wordGroups.find((g)=>currentTimeMs >= g.start && currentTimeMs < g.end);
+    const activeWord = words.find((w)=>currentTimeMs >= w.start && currentTimeMs < w.end);
     return /*#__PURE__*/ (0,jsx_runtime.jsxs)(esm/* .AbsoluteFill */.H1, {
         style: {
             backgroundColor: "#0b0f19"
@@ -20922,19 +20324,19 @@ const ModernViralShort = ()=>{
                         fontWeight: 900,
                         textTransform: "uppercase",
                         textShadow: `
-            -2px -2px 0px ${OUTLINE_COLOR},
-             2px -2px 0px ${OUTLINE_COLOR},
-            -2px  2px 0px ${OUTLINE_COLOR},
-             2px  2px 0px ${OUTLINE_COLOR},
-             0px  5px 10px ${SHADOW_COLOR}
-          `
+              -2px -2px 0px ${OUTLINE_COLOR},
+               2px -2px 0px ${OUTLINE_COLOR},
+              -2px  2px 0px ${OUTLINE_COLOR},
+               2px  2px 0px ${OUTLINE_COLOR},
+               0px  5px 10px ${SHADOW_COLOR}
+            `
                     },
                     children: activeGroup === null || activeGroup === void 0 ? void 0 : activeGroup.words.map((w, i)=>{
                         const isActive = (activeWord === null || activeWord === void 0 ? void 0 : activeWord.word) === w.word && (activeWord === null || activeWord === void 0 ? void 0 : activeWord.start) === w.start;
                         // Pop-in animation for active word
                         let scale = 1;
                         if (isActive) {
-                            const progress = Math.min((currentTime - w.start) / 0.15, 1);
+                            const progress = Math.min((currentTimeMs - w.start) / 150, 1);
                             scale = easeOutBack(progress);
                         }
                         return /*#__PURE__*/ (0,jsx_runtime.jsx)("span", {
@@ -42911,7 +42313,7 @@ __webpack_require__.u = (chunkId) => {
 })();
 // webpack/runtime/get_full_hash
 (() => {
-__webpack_require__.h = () => ("101860bb94f49cdd")
+__webpack_require__.h = () => ("038b06509c89edc7")
 })();
 // webpack/runtime/global
 (() => {
@@ -43129,7 +42531,7 @@ jsonpChunkLoadingGlobal.push = __rspack_jsonp.bind(null, jsonpChunkLoadingGlobal
 // Load entry module and return exports
 __webpack_require__(6507);
 __webpack_require__(3999);
-__webpack_require__(9925);
+__webpack_require__(1582);
 __webpack_require__(3610);
 var __webpack_exports__ = __webpack_require__(3482);
 })()
