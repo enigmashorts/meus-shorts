@@ -4,7 +4,7 @@ import urllib.parse
 import json
 import time
 
-os.makedirs("public/images", exist_ok=True)
+os.makedirs("public", exist_ok=True)
 
 API_URL = "https://commons.wikimedia.org/w/api.php"
 HEADERS = {
@@ -12,14 +12,14 @@ HEADERS = {
 }
 
 queries = [
-    ("scene1_saint_nicholas.jpg", "Saint Nicholas icon"),
-    ("scene2_secret_gifts.jpg", "Christmas fireplace stockings"),
-    ("scene3_gold_bags.jpg", "Sinterklaas vintage"),
-    ("scene4_sinterklaas.jpg", "Thomas Nast Santa Claus"),
-    ("scene5_vintage_santa.jpg", "Vintage Santa Claus red suit"),
-    ("scene6_modern_illustration.jpg", "Santa Claus"),
-    ("scene7_santa_claus.jpg", "Christmas tree"),
-    ("scene8_legend_santa.jpg", "Christmas landscape")
+    ("scene1_saint_nicholas.jpg", "Saint Nicholas bishop painting"),
+    ("scene2_secret_gifts.jpg", "Medieval village night snow painting"),
+    ("scene3_gold_bags.jpg", "Gold coins treasure chest painting"),
+    ("scene4_sinterklaas.jpg", "Christmas stockings fireplace vintage"),
+    ("scene5_vintage_santa.jpg", "Sinterklaas traditional Dutch painting"),
+    ("scene6_modern_illustration.jpg", "Father Christmas green coat Victorian"),
+    ("scene7_santa_claus.jpg", "Thomas Nast Santa Claus illustration"),
+    ("scene8_legend_santa.jpg", "Vintage Santa Claus red suit painting"),
 ]
 
 def get_wikimedia_image_url(query):
@@ -65,22 +65,36 @@ def get_wikimedia_image_url(query):
         print(f"Error searching for {query}: {e}")
     return None
 
-for filename, query in queries:
-    target = os.path.join("public/images", filename)
+for i, (filename, query) in enumerate(queries):
+    target = os.path.join("public", filename)
     print(f"Downloading {filename} for '{query}'...")
 
     url = get_wikimedia_image_url(query)
     if not url:
         print(f"No valid image found for {query}.")
+        if i < len(queries) - 1:
+            time.sleep(5)
         continue
 
     try:
         req = urllib.request.Request(url, headers=HEADERS)
-        with urllib.request.urlopen(req) as response, open(target, 'wb') as out_file:
-            out_file.write(response.read())
-        print(f"Success: {filename}")
-        time.sleep(3) # Be nice to Wikimedia
+        with urllib.request.urlopen(req) as response:
+            content = response.read()
+            size_bytes = len(content)
+            size_kb = size_bytes / 1024
+            if size_kb < 20:
+                print(f"Warning: {filename} is only {size_kb:.1f} KB, needs > 20 KB. Skipping.")
+                if i < len(queries) - 1:
+                    time.sleep(5)
+                continue
+            with open(target, 'wb') as out_file:
+                out_file.write(content)
+        print(f"Success: {filename} ({size_kb:.1f} KB)")
+        if i < len(queries) - 1:
+            time.sleep(5) # Be nice to Wikimedia
     except Exception as e:
         print(f"Error downloading {filename}: {e}")
+        if i < len(queries) - 1:
+            time.sleep(5)
 
 print("Image download process completed!")
