@@ -15,63 +15,61 @@ VOICE = "pt-PT-DuarteNeural"
 async def generate_narration():
     os.makedirs("public", exist_ok=True)
 
-    # 1. Generate MP3 using edge-tts
-    communicate = edge_tts.Communicate(SCRIPT_TEXT, VOICE)
-    await communicate.save(OUTPUT_FILE)
-    print(f"Saved MP3: {OUTPUT_FILE}")
-
-    # 2. Get approximate duration from text length (WPM calculation)
-    # This avoids the wave.open() issue with MP3 files
-    total_words = len(SCRIPT_TEXT.split())
-    # Portuguese (PT-PT) average speaking rate
-    WPM = 170
-    total_duration_seconds = (total_words / WPM) * 60.0
-    print(f"Estimated audio duration: {total_duration_seconds:.2f}s (based on {total_words} words @ {WPM} WPM)")
-
-    # 3. Word list cleaning
-    clean_text = SCRIPT_TEXT.replace("!", "").replace("?", "").replace(",", "").replace(".", "")
-    words_list = SCRIPT_TEXT.split()
-
-    # 4. Calculate proportional word boundaries based on character lengths
-    total_chars = sum(len(w) for w in words_list)
-
-    # 5. Calculate duration based on estimated audio duration
-    total_duration = total_duration_seconds
-    current_time = 0.0
-
     words_data = []
 
-    for w in words_list:
-        clean_w = w.strip("!?,.")
-        # Duration proportional to length
-        duration = max(0.1, (len(clean_w) / total_chars) * (total_duration - 2.0))
+    try:
+        # Try generating with edge_tts using WordBoundary or SentenceBoundary
+        communicate = edge_tts.Communicate(SCRIPT_TEXT, VOICE, boundary="WordBoundary")
+        async for chunk in communicate.stream():
+            if chunk["type"] == "WordBoundary":
+                words_data.append({
+                    "word": chunk["text"].strip("!?,."),
+                    "start": chunk["offset"] / 10000, # edge-tts gives 100ns ticks
+                    "end": (chunk["offset"] + chunk["duration"]) / 10000
+                })
 
-        words_data.append({
-            "word": clean_w,
-            "start": round(current_time * 1000, 0),  # Convert to milliseconds
-            "end": round((current_time + duration) * 1000, 0)  # Convert to milliseconds
-        })
+        # Save audio file
+        await communicate.save(OUTPUT_FILE)
+        print(f"Saved MP3 via edge_tts: {OUTPUT_FILE}")
+    except Exception as e:
+        print(f"Edge-tts boundary streaming failed: {e}. Falling back to standard generation.")
+        communicate = edge_tts.Communicate(SCRIPT_TEXT, VOICE)
+        await communicate.save(OUTPUT_FILE)
 
-        # Add slight pause for punctuation
-        pause = 0.0
-        if w.endswith((".", "!", "?")):
-            pause = 450  # 0.45 seconds in ms
-        elif w.endswith(","):
-            pause = 250  # 0.25 seconds in ms
+    # If edge-tts didn't provide word boundaries, use SentenceBoundary or proportional fallback
+    if not words_data:
+        print("Using proportional fallback for word boundaries...")
+        total_words = len(SCRIPT_TEXT.split())
+        WPM = 170
+        total_duration_seconds = (total_words / WPM) * 60.0
+        words_list = SCRIPT_TEXT.split()
+        total_chars = sum(len(w) for w in words_list)
+        current_time = 0.0
 
-        current_time += duration + (pause / 1000) + 0.04  # 0.04s = 40ms
+        for w in words_list:
+            clean_w = w.strip("!?,.")
+            duration = max(0.1, (len(clean_w) / total_chars) * (total_duration_seconds - 2.0))
+            words_data.append({
+                "word": clean_w,
+                "start": round(current_time * 1000, 0),
+                "end": round((current_time + duration) * 1000, 0)
+            })
+            pause = 0.0
+            if w.endswith((".", "!", "?")):
+                pause = 450
+            elif w.endswith(","):
+                pause = 250
+            current_time += duration + (pause / 1000) + 0.04
 
-    # Save to public/narration_words.json
+    # Save to public/narration_words.json and public/captions.json
     with open(WORDS_FILE, "w", encoding="utf-8") as f:
         json.dump(words_data, f, ensure_ascii=False, indent=2)
 
-    # Save to public/captions.json (same format)
     with open(CAPTIONS_FILE, "w", encoding="utf-8") as f:
         json.dump(words_data, f, ensure_ascii=False, indent=2)
 
-    print(f"Saved words JSON: {WORDS_FILE}")
-    print(f"Saved captions JSON: {CAPTIONS_FILE}")
-    print(f"Total words: {len(words_data)}, Total calculated duration: {current_time/1000:.2f}s")
+    print(f"Saved words JSON: {WORDS_FILE} ({len(words_data)} entries)")
+    print(f"Saved captions JSON: {CAPTIONS_FILE} ({len(words_data)} entries)")
 
 if __name__ == "__main__":
     asyncio.run(generate_narration())
