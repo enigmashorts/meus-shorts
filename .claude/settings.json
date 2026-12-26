@@ -21,7 +21,8 @@
       "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Saint+Nicholas&srnamespace=6&srlimit=5&format=json\")",
       "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Sinterklaas+painting&srnamespace=6&srlimit=8&format=json\")",
       "Bash(rm -f \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\"/*.jpg; ls \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\")",
-      "Bash(dir public/images/)"
+      "Bash(dir public/images/)",
+      "Bash(python3 generate_narration.py)"
     ],
     "additionalDirectories": [
       "c:\\Users\\alvar\\Desktop\\shorts\\meus-shorts\\public\\images"
