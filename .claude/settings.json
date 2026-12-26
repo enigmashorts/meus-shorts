@@ -22,7 +22,14 @@
       "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Sinterklaas+painting&srnamespace=6&srlimit=8&format=json\")",
       "Bash(rm -f \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\"/*.jpg; ls \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\")",
       "Bash(dir public/images/)",
-      "Bash(python3 generate_narration.py)"
+      "Bash(python3 generate_narration.py)",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Santa%20Claus%20vintage%20Christmas%20card&srnamespace=6&srlimit=10&format=json\")",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Santa+Claus+vintage+Christmas+card&srnamespace=6&srlimit=10&format=json\")",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Father+Christmas+sleigh&srnamespace=6&srlimit=10&format=json\")",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Vintage%20Christmas%20cards&cmtype=file&cmlimit=20&format=json\")",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=intitle:christmas%20card%20vintage&srnamespace=6&srlimit=15&format=json\")",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=intitle%3Achristmas%20card%20vintage&srnamespace=6&srlimit=15&format=json\")",
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Santa+Claus+vintage&srnamespace=6&srlimit=15&format=json\")"
     ],
     "additionalDirectories": [
       "c:\\Users\\alvar\\Desktop\\shorts\\meus-shorts\\public\\images"
