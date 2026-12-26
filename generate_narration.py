@@ -2,12 +2,9 @@ import asyncio
 import edge_tts
 import json
 import os
-import wave
-import contextlib
-import math
 
 SCRIPT_TEXT = (
-    "Sabias que o Pai Natal existiu mesmo, mas nunca viveu no Polo Norte? No século quarto, na atual Turquia, vivia um bispo muito generoso chamado São Nicolau. Ele ficou famoso por ajudar famílias pobres em segredo durante a calada da noite. A lenda conta que atirou sacos de ouro pela chaminé, que caíram dentro de meias a secar! Séculos depois, imigrantes holandeses levaram esta história para a América como Sinterklaas. Nessa altura, ele ainda era desenhado como um homem magro e com roupas verdes ou castanhas. Foi só no século vinte que ilustrações e campanhas publicitárias popularizaram o velhinho de fato vermelho. E foi assim que uma lenda antiga se transformou no Pai Natal que conhecemos hoje!"
+    "Sabias que o Pai Natal existiu, mas nunca viveu no Polo Norte? No século IV, na actual Turquia, vivia um bispo generoso chamado São Nicolau. Ele ajudava famílias pobres em segredo durante a calada da noite. A lenda conta que atirou sacos de ouro pela chaminé, que caíram dentro de meias a secar! Séculos depois, imigrantes holandeses levaram esta história para a América como Sinterklaas. Nessa altura, ele ainda era desenhado como um homem magro com roupas verdes ou castanhas. Foi só no século XX que ilustrações e campanhas publicitárias popularizaram o velhinho de fato vermelho. E assim se transformou uma lenda antiga no Pai Natal que conhecemos hoje."
 )
 
 OUTPUT_FILE = "public/narration.mp3"
@@ -23,12 +20,13 @@ async def generate_narration():
     await communicate.save(OUTPUT_FILE)
     print(f"Saved MP3: {OUTPUT_FILE}")
 
-    # 2. Get exact duration from MP3 file
-    with contextlib.closing(wave.open(OUTPUT_FILE, 'rb')) as f:
-        frames = f.getnframes()
-        rate = f.getframerate()
-        total_duration_seconds = frames / float(rate)
-        print(f"Audio duration: {total_duration_seconds:.2f}s")
+    # 2. Get approximate duration from text length (WPM calculation)
+    # This avoids the wave.open() issue with MP3 files
+    total_words = len(SCRIPT_TEXT.split())
+    # Portuguese (PT-PT) average speaking rate
+    WPM = 170
+    total_duration_seconds = (total_words / WPM) * 60.0
+    print(f"Estimated audio duration: {total_duration_seconds:.2f}s (based on {total_words} words @ {WPM} WPM)")
 
     # 3. Word list cleaning
     clean_text = SCRIPT_TEXT.replace("!", "").replace("?", "").replace(",", "").replace(".", "")
@@ -37,7 +35,7 @@ async def generate_narration():
     # 4. Calculate proportional word boundaries based on character lengths
     total_chars = sum(len(w) for w in words_list)
 
-    # 5. Calculate duration based on actual audio duration
+    # 5. Calculate duration based on estimated audio duration
     total_duration = total_duration_seconds
     current_time = 0.0
 

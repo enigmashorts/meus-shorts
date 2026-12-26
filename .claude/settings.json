@@ -2,7 +2,29 @@
   "permissions": {
     "allow": [
       "Bash(ffprobe -v quiet -show_entries format=duration -of default=nw=1 public/narration.mp3)",
-      "Bash(python generate_mona_lisa_narration.py)"
+      "Bash(python generate_mona_lisa_narration.py)",
+      "Bash(del /F /Q \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\*.jpg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\*.jpeg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\*.png\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\*.webp\")",
+      "Bash(Get-ChildItem \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\" -Recurse -Include *.jpg, *.jpeg, *.png, *.webp)",
+      "Bash(Remove-Item -Force)",
+      "PowerShell(python generate_narration.py)",
+      "PowerShell(python -c \"import json; data=json.load\\(open\\(r'c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\captions.json'\\)\\); print\\(f'Total words: {len\\(data\\)}'\\); print\\(f'Last word end: {data[-1][\\\\\"end\\\\\"]}'\\)\")",
+      "PowerShell(python download_images.py)",
+      "Bash(pip list *)",
+      "Bash(mv \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\scene1_saint_nicholas.jpg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\scene1_saint_nicholas.jpg\")",
+      "Bash(mv \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\scene7_thomas_nast.jpg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\scene7_santa_claus.jpg\")",
+      "Bash(mv \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\scene8_red_santa.jpg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\scene8_legend_santa.jpg\")",
+      "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Saint%20Nicholas%20bishop&srnamespace=6&srlimit=10&format=json\")",
+      "Bash(mv \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\scene4_sinterklaas.jpg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\scene4_sinterklaas.jpg\")",
+      "Bash(mv \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\scene6_green_coat.jpg\" \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\\\\scene6_green_coat.jpg\")",
+      "PowerShell(python -c \"import json; data=json.load\\(open\\(r'c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\captions.json'\\)\\); print\\(f'Total words: {len\\(data\\)}'\\); print\\(f'Last word: {data[-1]}'\\)\")",
+      "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Sinterklaas&srnamespace=6&srlimit=5&format=json\")",
+      "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Saint+Nicholas&srnamespace=6&srlimit=5&format=json\")",
+      "Bash(curl -s -A \"MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Sinterklaas+painting&srnamespace=6&srlimit=8&format=json\")",
+      "Bash(rm -f \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\"/*.jpg; ls \"c:\\\\Users\\\\alvar\\\\Desktop\\\\shorts\\\\meus-shorts\\\\public\\\\images\")",
+      "Bash(dir public/images/)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\alvar\\Desktop\\shorts\\meus-shorts\\public\\images"
     ]
   }
 }

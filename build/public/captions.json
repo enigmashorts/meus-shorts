@@ -1,587 +1,547 @@
 [
   {
     "word": "Sabias",
-    "start": 200,
-    "end": 626
+    "start": 0.0,
+    "end": 399.0
   },
   {
     "word": "que",
-    "start": 666,
-    "end": 878
+    "start": 439.0,
+    "end": 638.0
   },
   {
     "word": "o",
-    "start": 918,
-    "end": 1098
+    "start": 678.0,
+    "end": 778.0
   },
   {
     "word": "Pai",
-    "start": 1138,
-    "end": 1351
+    "start": 818.0,
+    "end": 1017.0
   },
   {
     "word": "Natal",
-    "start": 1391,
-    "end": 1746
+    "start": 1057.0,
+    "end": 1389.0
   },
   {
     "word": "existiu",
-    "start": 1786,
-    "end": 2283
-  },
-  {
-    "word": "mesmo",
-    "start": 2323,
-    "end": 2677
+    "start": 1429.0,
+    "end": 1894.0
   },
   {
     "word": "mas",
-    "start": 2967,
-    "end": 3180
+    "start": 2184.0,
+    "end": 2384.0
   },
   {
     "word": "nunca",
-    "start": 3220,
-    "end": 3575
+    "start": 2424.0,
+    "end": 2756.0
   },
   {
     "word": "viveu",
-    "start": 3615,
-    "end": 3969
+    "start": 2796.0,
+    "end": 3128.0
   },
   {
     "word": "no",
-    "start": 4009,
-    "end": 4189
+    "start": 3168.0,
+    "end": 3301.0
   },
   {
     "word": "Polo",
-    "start": 4229,
-    "end": 4513
+    "start": 3341.0,
+    "end": 3607.0
   },
   {
     "word": "Norte",
-    "start": 4553,
-    "end": 4908
+    "start": 3647.0,
+    "end": 3979.0
   },
   {
     "word": "No",
-    "start": 5398,
-    "end": 5578
+    "start": 4469.0,
+    "end": 4602.0
   },
   {
     "word": "século",
-    "start": 5618,
-    "end": 6044
+    "start": 4642.0,
+    "end": 5040.0
   },
   {
-    "word": "quarto",
-    "start": 6084,
-    "end": 6509
+    "word": "IV",
+    "start": 5080.0,
+    "end": 5213.0
   },
   {
     "word": "na",
-    "start": 6799,
-    "end": 6979
+    "start": 5503.0,
+    "end": 5636.0
   },
   {
-    "word": "atual",
-    "start": 7019,
-    "end": 7374
+    "word": "actual",
+    "start": 5676.0,
+    "end": 6074.0
   },
   {
     "word": "Turquia",
-    "start": 7414,
-    "end": 7911
+    "start": 6114.0,
+    "end": 6579.0
   },
   {
     "word": "vivia",
-    "start": 8201,
-    "end": 8555
+    "start": 6869.0,
+    "end": 7202.0
   },
   {
     "word": "um",
-    "start": 8595,
-    "end": 8775
+    "start": 7242.0,
+    "end": 7374.0
   },
   {
     "word": "bispo",
-    "start": 8815,
-    "end": 9170
-  },
-  {
-    "word": "muito",
-    "start": 9210,
-    "end": 9565
+    "start": 7414.0,
+    "end": 7747.0
   },
   {
     "word": "generoso",
-    "start": 9605,
-    "end": 10172
+    "start": 7787.0,
+    "end": 8318.0
   },
   {
     "word": "chamado",
-    "start": 10212,
-    "end": 10709
+    "start": 8358.0,
+    "end": 8823.0
   },
   {
     "word": "São",
-    "start": 10749,
-    "end": 10962
+    "start": 8863.0,
+    "end": 9062.0
   },
   {
     "word": "Nicolau",
-    "start": 11002,
-    "end": 11498
+    "start": 9102.0,
+    "end": 9567.0
   },
   {
     "word": "Ele",
-    "start": 11988,
-    "end": 12201
+    "start": 10057.0,
+    "end": 10257.0
   },
   {
-    "word": "ficou",
-    "start": 12241,
-    "end": 12596
-  },
-  {
-    "word": "famoso",
-    "start": 12636,
-    "end": 13061
-  },
-  {
-    "word": "por",
-    "start": 13101,
-    "end": 13314
-  },
-  {
-    "word": "ajudar",
-    "start": 13354,
-    "end": 13780
+    "word": "ajudava",
+    "start": 10297.0,
+    "end": 10762.0
   },
   {
     "word": "famílias",
-    "start": 13820,
-    "end": 14387
+    "start": 10802.0,
+    "end": 11333.0
   },
   {
     "word": "pobres",
-    "start": 14427,
-    "end": 14853
+    "start": 11373.0,
+    "end": 11772.0
   },
   {
     "word": "em",
-    "start": 14893,
-    "end": 15073
+    "start": 11812.0,
+    "end": 11945.0
   },
   {
     "word": "segredo",
-    "start": 15113,
-    "end": 15609
+    "start": 11985.0,
+    "end": 12450.0
   },
   {
     "word": "durante",
-    "start": 15649,
-    "end": 16146
+    "start": 12490.0,
+    "end": 12955.0
   },
   {
     "word": "a",
-    "start": 16186,
-    "end": 16366
+    "start": 12995.0,
+    "end": 13095.0
   },
   {
     "word": "calada",
-    "start": 16406,
-    "end": 16832
+    "start": 13135.0,
+    "end": 13533.0
   },
   {
     "word": "da",
-    "start": 16872,
-    "end": 17052
+    "start": 13573.0,
+    "end": 13706.0
   },
   {
     "word": "noite",
-    "start": 17092,
-    "end": 17446
+    "start": 13746.0,
+    "end": 14078.0
   },
   {
     "word": "A",
-    "start": 17936,
-    "end": 18116
+    "start": 14568.0,
+    "end": 14668.0
   },
   {
     "word": "lenda",
-    "start": 18156,
-    "end": 18511
+    "start": 14708.0,
+    "end": 15040.0
   },
   {
     "word": "conta",
-    "start": 18551,
-    "end": 18906
+    "start": 15080.0,
+    "end": 15413.0
   },
   {
     "word": "que",
-    "start": 18946,
-    "end": 19159
+    "start": 15453.0,
+    "end": 15652.0
   },
   {
     "word": "atirou",
-    "start": 19199,
-    "end": 19624
+    "start": 15692.0,
+    "end": 16090.0
   },
   {
     "word": "sacos",
-    "start": 19664,
-    "end": 20019
+    "start": 16130.0,
+    "end": 16463.0
   },
   {
     "word": "de",
-    "start": 20059,
-    "end": 20239
+    "start": 16503.0,
+    "end": 16635.0
   },
   {
     "word": "ouro",
-    "start": 20279,
-    "end": 20563
+    "start": 16675.0,
+    "end": 16941.0
   },
   {
     "word": "pela",
-    "start": 20603,
-    "end": 20886
+    "start": 16981.0,
+    "end": 17247.0
   },
   {
     "word": "chaminé",
-    "start": 20926,
-    "end": 21423
+    "start": 17287.0,
+    "end": 17752.0
   },
   {
     "word": "que",
-    "start": 21713,
-    "end": 21926
+    "start": 18042.0,
+    "end": 18241.0
   },
   {
     "word": "caíram",
-    "start": 21966,
-    "end": 22392
+    "start": 18281.0,
+    "end": 18680.0
   },
   {
     "word": "dentro",
-    "start": 22432,
-    "end": 22857
+    "start": 18720.0,
+    "end": 19118.0
   },
   {
     "word": "de",
-    "start": 22897,
-    "end": 23077
+    "start": 19158.0,
+    "end": 19291.0
   },
   {
     "word": "meias",
-    "start": 23117,
-    "end": 23472
+    "start": 19331.0,
+    "end": 19663.0
   },
   {
     "word": "a",
-    "start": 23512,
-    "end": 23692
+    "start": 19703.0,
+    "end": 19803.0
   },
   {
     "word": "secar",
-    "start": 23732,
-    "end": 24087
+    "start": 19843.0,
+    "end": 20176.0
   },
   {
     "word": "Séculos",
-    "start": 24577,
-    "end": 25073
+    "start": 20666.0,
+    "end": 21131.0
   },
   {
     "word": "depois",
-    "start": 25113,
-    "end": 25539
+    "start": 21171.0,
+    "end": 21569.0
   },
   {
     "word": "imigrantes",
-    "start": 25829,
-    "end": 26538
+    "start": 21859.0,
+    "end": 22523.0
   },
   {
     "word": "holandeses",
-    "start": 26578,
-    "end": 27288
+    "start": 22563.0,
+    "end": 23228.0
   },
   {
     "word": "levaram",
-    "start": 27328,
-    "end": 27824
+    "start": 23268.0,
+    "end": 23733.0
   },
   {
     "word": "esta",
-    "start": 27864,
-    "end": 28148
+    "start": 23773.0,
+    "end": 24039.0
   },
   {
     "word": "história",
-    "start": 28188,
-    "end": 28755
+    "start": 24079.0,
+    "end": 24610.0
   },
   {
     "word": "para",
-    "start": 28795,
-    "end": 29079
+    "start": 24650.0,
+    "end": 24916.0
   },
   {
     "word": "a",
-    "start": 29119,
-    "end": 29299
+    "start": 24956.0,
+    "end": 25056.0
   },
   {
     "word": "América",
-    "start": 29339,
-    "end": 29836
+    "start": 25096.0,
+    "end": 25561.0
   },
   {
     "word": "como",
-    "start": 29876,
-    "end": 30160
+    "start": 25601.0,
+    "end": 25866.0
   },
   {
     "word": "Sinterklaas",
-    "start": 30200,
-    "end": 30980
+    "start": 25906.0,
+    "end": 26637.0
   },
   {
     "word": "Nessa",
-    "start": 31470,
-    "end": 31825
+    "start": 27127.0,
+    "end": 27459.0
   },
   {
     "word": "altura",
-    "start": 31865,
-    "end": 32290
+    "start": 27499.0,
+    "end": 27898.0
   },
   {
     "word": "ele",
-    "start": 32580,
-    "end": 32793
+    "start": 28188.0,
+    "end": 28387.0
   },
   {
     "word": "ainda",
-    "start": 32833,
-    "end": 33188
+    "start": 28427.0,
+    "end": 28759.0
   },
   {
     "word": "era",
-    "start": 33228,
-    "end": 33441
+    "start": 28799.0,
+    "end": 28999.0
   },
   {
     "word": "desenhado",
-    "start": 33481,
-    "end": 34119
+    "start": 29039.0,
+    "end": 29637.0
   },
   {
     "word": "como",
-    "start": 34159,
-    "end": 34443
+    "start": 29677.0,
+    "end": 29942.0
   },
   {
     "word": "um",
-    "start": 34483,
-    "end": 34663
+    "start": 29982.0,
+    "end": 30115.0
   },
   {
     "word": "homem",
-    "start": 34703,
-    "end": 35058
+    "start": 30155.0,
+    "end": 30487.0
   },
   {
     "word": "magro",
-    "start": 35098,
-    "end": 35452
-  },
-  {
-    "word": "e",
-    "start": 35492,
-    "end": 35672
+    "start": 30527.0,
+    "end": 30859.0
   },
   {
     "word": "com",
-    "start": 35712,
-    "end": 35925
+    "start": 30899.0,
+    "end": 31099.0
   },
   {
     "word": "roupas",
-    "start": 35965,
-    "end": 36391
+    "start": 31139.0,
+    "end": 31537.0
   },
   {
     "word": "verdes",
-    "start": 36431,
-    "end": 36856
+    "start": 31577.0,
+    "end": 31976.0
   },
   {
     "word": "ou",
-    "start": 36896,
-    "end": 37076
+    "start": 32016.0,
+    "end": 32149.0
   },
   {
     "word": "castanhas",
-    "start": 37116,
-    "end": 37755
+    "start": 32189.0,
+    "end": 32787.0
   },
   {
     "word": "Foi",
-    "start": 38245,
-    "end": 38458
+    "start": 33277.0,
+    "end": 33476.0
   },
   {
     "word": "só",
-    "start": 38498,
-    "end": 38678
+    "start": 33516.0,
+    "end": 33649.0
   },
   {
     "word": "no",
-    "start": 38718,
-    "end": 38898
+    "start": 33689.0,
+    "end": 33822.0
   },
   {
     "word": "século",
-    "start": 38938,
-    "end": 39363
+    "start": 33862.0,
+    "end": 34260.0
   },
   {
-    "word": "vinte",
-    "start": 39403,
-    "end": 39758
+    "word": "XX",
+    "start": 34300.0,
+    "end": 34433.0
   },
   {
     "word": "que",
-    "start": 39798,
-    "end": 40011
+    "start": 34473.0,
+    "end": 34672.0
   },
   {
     "word": "ilustrações",
-    "start": 40051,
-    "end": 40831
+    "start": 34712.0,
+    "end": 35443.0
   },
   {
     "word": "e",
-    "start": 40871,
-    "end": 41051
+    "start": 35483.0,
+    "end": 35583.0
   },
   {
     "word": "campanhas",
-    "start": 41091,
-    "end": 41730
+    "start": 35623.0,
+    "end": 36221.0
   },
   {
     "word": "publicitárias",
-    "start": 41770,
-    "end": 42692
+    "start": 36261.0,
+    "end": 37125.0
   },
   {
     "word": "popularizaram",
-    "start": 42732,
-    "end": 43654
+    "start": 37165.0,
+    "end": 38028.0
   },
   {
     "word": "o",
-    "start": 43694,
-    "end": 43874
+    "start": 38068.0,
+    "end": 38168.0
   },
   {
     "word": "velhinho",
-    "start": 43914,
-    "end": 44482
+    "start": 38208.0,
+    "end": 38740.0
   },
   {
     "word": "de",
-    "start": 44522,
-    "end": 44702
+    "start": 38780.0,
+    "end": 38913.0
   },
   {
     "word": "fato",
-    "start": 44742,
-    "end": 45025
+    "start": 38953.0,
+    "end": 39218.0
   },
   {
     "word": "vermelho",
-    "start": 45065,
-    "end": 45633
+    "start": 39258.0,
+    "end": 39790.0
   },
   {
     "word": "E",
-    "start": 46123,
-    "end": 46303
-  },
-  {
-    "word": "foi",
-    "start": 46343,
-    "end": 46556
+    "start": 40280.0,
+    "end": 40380.0
   },
   {
     "word": "assim",
-    "start": 46596,
-    "end": 46950
-  },
-  {
-    "word": "que",
-    "start": 46990,
-    "end": 47203
-  },
-  {
-    "word": "uma",
-    "start": 47243,
-    "end": 47456
-  },
-  {
-    "word": "lenda",
-    "start": 47496,
-    "end": 47851
-  },
-  {
-    "word": "antiga",
-    "start": 47891,
-    "end": 48316
+    "start": 40420.0,
+    "end": 40752.0
   },
   {
     "word": "se",
-    "start": 48356,
-    "end": 48536
+    "start": 40792.0,
+    "end": 40925.0
   },
   {
     "word": "transformou",
-    "start": 48576,
-    "end": 49357
+    "start": 40965.0,
+    "end": 41695.0
+  },
+  {
+    "word": "uma",
+    "start": 41735.0,
+    "end": 41935.0
+  },
+  {
+    "word": "lenda",
+    "start": 41975.0,
+    "end": 42307.0
+  },
+  {
+    "word": "antiga",
+    "start": 42347.0,
+    "end": 42745.0
   },
   {
     "word": "no",
-    "start": 49397,
-    "end": 49577
+    "start": 42785.0,
+    "end": 42918.0
   },
   {
     "word": "Pai",
-    "start": 49617,
-    "end": 49829
+    "start": 42958.0,
+    "end": 43158.0
   },
   {
     "word": "Natal",
-    "start": 49869,
-    "end": 50224
+    "start": 43198.0,
+    "end": 43530.0
   },
   {
     "word": "que",
-    "start": 50264,
-    "end": 50477
+    "start": 43570.0,
+    "end": 43769.0
   },
   {
     "word": "conhecemos",
-    "start": 50517,
-    "end": 51226
+    "start": 43809.0,
+    "end": 44473.0
   },
   {
     "word": "hoje",
-    "start": 51266,
-    "end": 51550
+    "start": 44513.0,
+    "end": 44779.0
   }
 ]
