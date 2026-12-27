@@ -33,6 +33,23 @@ IMAGES_DIR = PUBLIC_DIR / "images"
 CAPTIONS_PATH = PUBLIC_DIR / "captions.json"
 AUDIO_PATH = PUBLIC_DIR / "narration.mp3"
 
+# Browser headers for third-party hosts that block bot User-Agents (Flickr etc.)
+BROWSER_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+    'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+    'Referer': 'https://flickr.com/'
+}
+
+WIKIMEDIA_HEADERS = {
+    'User-Agent': 'MeusShortsBot/1.0 (https://github.com/enigmashorts/meus-shorts)',
+    'Referer': 'https://commons.wikimedia.org/'
+}
+
+OPENBASE_URL = "https://api.openverse.org/v1/images/?q="
+
+# Rate limiting between downloads
+DOWNLOAD_DELAY = 1.5
+
 
 def load_roteiro():
     with open(ROTEIRO_PATH, "r", encoding="utf-8") as f:
@@ -145,13 +162,9 @@ def generate_captions(roteiro, duration):
 def download_image(url, output_path, index):
     print(f"   📥 Downloading image {index}: {url[:100]}...")
     try:
-        req = urllib.request.Request(
-            url,
-            headers={
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-                'Referer': 'https://commons.wikimedia.org/'
-            }
-        )
+        host = urllib.parse.urlparse(url).netloc
+        headers = WIKIMEDIA_HEADERS if "wikimedia" in host else BROWSER_HEADERS
+        req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=120) as response:
             if response.status == 200:
                 image_data = response.read()
@@ -264,20 +277,35 @@ def download_images_from_wikimedia(roteiro):
     for i, query in enumerate(queries, 1):
         output_path = IMAGES_DIR / roteiro["output_image_pattern"].replace("{N}", str(i))
 
-        # Try Wikimedia Commons first
+        # Try Wikimedia Commons first with rate limiting
         url = get_wikimedia_image_url(query)
         if url:
             if download_image(url, output_path, i):
                 successful += 1
+                time.sleep(DOWNLOAD_DELAY)
                 continue
         else:
             print(f"   ⚠️ No Wikimedia result for '{query}'")
 
-        # Fallback to Pollinations.ai
-        print(f"   ℹ️ Trying Pollinations.ai fallback for '{query}'...")
-        if download_from_pollinations(query, output_path, i):
-            successful += 1
-            continue
+        # Fallback to Openverse if Wikimedia fails completely
+        if not url:
+            print(f"   ℹ️ Trying Openverse fallback for '{query}'...")
+            openverse_url = OPENBASE_URL + urllib.parse.quote(query)
+            try:
+                req = urllib.request.Request(openverse_url, headers=WIKIMEDIA_HEADERS)
+                with urllib.request.urlopen(req, timeout=30) as response:
+                    data = json.loads(response.read().decode())
+                if "results" in data and len(data["results"]) > 0:
+                    first_result = data["results"][0]
+                    # Openverse returns url directly at result["url"], not nested under image
+                    image_url = first_result.get("url") or first_result.get("image", {}).get("url")
+                    if image_url:
+                        if download_image(image_url, output_path, i):
+                            successful += 1
+                            time.sleep(DOWNLOAD_DELAY)
+                            continue
+            except Exception as e:
+                print(f"   ❌ Openverse fallback failed: {e}")
 
         print(f"   ❌ Failed to get image {i} for query '{query}'")
 
@@ -292,57 +320,42 @@ def convert_all_to_jpg():
         IMAGES_DIR.mkdir(parents=True, exist_ok=True)
         return True
 
-    # Collect all image files
-    image_extensions = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff", ".tif"}
-    image_files = [f for f in IMAGES_DIR.iterdir() if f.is_file() and f.suffix.lower() in image_extensions]
+    # For each slot 1-8, ensure a valid JPG exists
+    for slot in range(1, 9):
+        target_path = IMAGES_DIR / f"scene{slot}.jpg"
 
-    converted = 0
-    for file in sorted(image_files):
-        # Determine target name based on scene number
-        # If already named sceneN.jpg, check it's valid JPG
-        stem = file.stem.lower()
-        suffix = file.suffix.lower()
+        # Check if target already exists and is a valid JPEG
+        import imghdr
+        if target_path.exists() and imghdr.what(target_path) == "jpeg":
+            continue  # Already OK
 
-        match = re.match(r'scene(\d+)$', stem)
-        if match and suffix == ".jpg":
-            # Already correct name; verify validity
-            import imghdr
-            if imghdr.what(file) == "jpeg":
-                converted += 1
+        # Find any image file to convert to this slot
+        found = False
+        image_extensions = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff", ".tif"}
+        for file in IMAGES_DIR.iterdir():
+            if not file.is_file():
+                continue
+            if file.suffix.lower() not in image_extensions:
+                continue
+            # Skip the target itself
+            if file.resolve() == target_path.resolve():
                 continue
 
-        # Convert to JPG
-        output_path = IMAGES_DIR / f"scene{converted + 1}.jpg"
-        if convert_to_jpg(file, output_path):
-            try:
-                file.unlink()
-            except OSError:
-                pass
-            converted += 1
-
-    # Ensure we have scene1.jpg through scene8.jpg (rename any sceneN.jpg out of order)
-    jpg_files = sorted(IMAGES_DIR.glob("scene*.jpg"))
-    seen = set()
-    for f in jpg_files:
-        match = re.match(r'scene(\d+)\.jpg$', f.name)
-        if match:
-            seen.add(int(match.group(1)))
-
-    # Rename out-of-order files
-    for target_num in range(1, 9):
-        target_name = IMAGES_DIR / f"scene{target_num}.jpg"
-        if target_name.exists():
-            continue
-        # Find an available sceneN.jpg that isn't at its rightful spot
-        for f in jpg_files:
-            match = re.match(r'scene(\d+)\.jpg$', f.name)
-            if match and int(match.group(1)) > 8:
-                f.rename(target_name)
+            # Try to convert this file to the target slot
+            if convert_to_jpg(file, target_path):
+                try:
+                    file.unlink()
+                except OSError:
+                    pass
+                found = True
                 break
 
-    final_count = len([f for f in IMAGES_DIR.glob("scene*.jpg") if re.match(r'scene[1-8]\.jpg$', f.name)])
-    print(f"   ✅ Conversion complete: {final_count} scene images (scene1.jpg-scene8.jpg)")
-    return final_count >= 8
+        if not found:
+            print(f"   ❌ Could not find image to convert for scene{slot}.jpg")
+            return False
+
+    print(f"   ✅ All 8 scenes converted to valid JPG")
+    return True
 
 
 def run_remotion_bundle():
@@ -471,10 +484,61 @@ def main():
         print("\n⚠️ Warning: Image conversion had issues")
 
     # Verify images
-    jpg_files = [f for f in IMAGES_DIR.glob("scene*.jpg") if re.match(r'scene[1-8]\.jpg$', f.name)]
-    print(f"\n📁 Images in public/images/: {len(jpg_files)} scene JPG files")
-    for f in sorted(jpg_files)[:8]:
-        print(f"   - {f.name}")
+    import imghdr, shutil
+    from pathlib import Path
+
+    # For each slot 1-8, ensure a valid JPG exists
+    all_ok = True
+    for slot in range(1, 9):
+        target_path = IMAGES_DIR / f"scene{slot}.jpg"
+
+        # Check if target exists and is valid JPEG
+        if target_path.exists() and imghdr.what(target_path) == "jpeg":
+            continue  # Already OK
+
+        # Find any image file to fill this slot
+        found = False
+        image_extensions = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff", ".tif"}
+        for file in IMAGES_DIR.iterdir():
+            if not file.is_file():
+                continue
+            if file.suffix.lower() not in image_extensions:
+                continue
+            # Skip target itself
+            if file.resolve() == target_path.resolve():
+                continue
+            # Try to copy if already valid JPEG
+            if file.suffix.lower() == ".jpg" and imghdr.what(file) == "jpeg":
+                try:
+                    shutil.copy2(file, target_path)
+                    found = True
+                except OSError:
+                    pass
+            # Try to convert
+            elif convert_to_jpg(file, target_path):
+                try:
+                    file.unlink()
+                except OSError:
+                    pass
+                found = True
+
+        if not found:
+            print(f"   ❌ Could not fill scene{slot}.jpg")
+            all_ok = False
+
+    # Validate all 8 are valid JPGs
+    valid_count = 0
+    for slot in range(1, 9):
+        f = IMAGES_DIR / f"scene{slot}.jpg"
+        if f.exists() and imghdr.what(f) == "jpeg":
+            valid_count += 1
+
+    if valid_count == 8:
+        print("   ✅ All 8 images are valid JPG format")
+        return True
+    else:
+        print(f"   ❌ {8 - valid_count} images are not valid JPGs")
+        return all_ok
 
     # Step 7: Run remotion bundle
     if not run_remotion_bundle():
