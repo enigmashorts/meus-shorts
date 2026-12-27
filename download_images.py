@@ -12,13 +12,13 @@ HEADERS = {
 }
 
 queries = [
-    ("scene1_saint_nicholas.jpg", "Saint Nicholas icon"),
-    ("scene2_secret_gifts.jpg", "Saint Nicholas anonymous gift gold"),
-    ("scene3_gold_bags.jpg", "Saint Nicholas dowry three daughters"),
+    ("scene1_saint_nicholas.jpg", "Saint Nicholas"),
+    ("scene2_secret_gifts.jpg", "Saint Nicholas gold"),
+    ("scene3_gold_bags.jpg", "Saint Nicholas giving gold"),
     ("scene4_sinterklaas.jpg", "Sinterklaas"),
-    ("scene5_vintage_santa.jpg", "Saint Nicholas fresco church"),
-    ("scene6_modern_illustration.jpg", "Father Christmas illustration"),
-    ("scene7_santa_claus.jpg", "Thomas Nast Santa Claus"),
+    ("scene5_vintage_santa.jpg", "vintage Santa"),
+    ("scene6_modern_illustration.jpg", "Santa illustration"),
+    ("scene7_santa_claus.jpg", "Santa Claus"),
     ("scene8_legend_santa.jpg", "Santa Claus red suit"),
 ]
 
