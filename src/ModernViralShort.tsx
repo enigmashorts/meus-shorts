@@ -51,14 +51,14 @@ const wordGroups: WordGroup[] = (() => {
 // IMAGE FILES: 8 images
 // ==========================================
 const IMAGE_FILES = [
-  "images/scene1_saint_nicholas.jpg",
-  "images/scene2_secret_gifts.jpg",
-  "images/scene3_gold_bags.jpg",
-  "images/scene4_sinterklaas.jpg",
-  "images/scene5_vintage_santa.jpg",
-  "images/scene6_modern_illustration.jpg",
-  "images/scene7_santa_claus.jpg",
-  "images/scene8_legend_santa.jpg",
+  "images/scene1.jpg",
+  "images/scene2.jpg",
+  "images/scene3.jpg",
+  "images/scene4.jpg",
+  "images/scene5.jpg",
+  "images/scene6.jpg",
+  "images/scene7.jpg",
+  "images/scene8.jpg",
 ];
 
 // ==========================================
