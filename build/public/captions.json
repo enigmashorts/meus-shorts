@@ -1,1007 +1,712 @@
 [
   {
-    "word": "Em",
-    "start": 100.0,
-    "end": 241.0
+    "word": "In",
+    "start": 0,
+    "end": 400
   },
   {
     "word": "1925",
-    "start": 241.0,
-    "end": 523.0
+    "start": 400,
+    "end": 800
   },
   {
-    "word": "durante",
-    "start": 523.0,
-    "end": 1016.6
+    "word": "one",
+    "start": 800,
+    "end": 1200
   },
   {
-    "word": "a",
-    "start": 1016.6,
-    "end": 1087.1
+    "word": "con",
+    "start": 1200,
+    "end": 1600
   },
   {
-    "word": "Exposição",
-    "start": 1087.1,
-    "end": 1721.7
+    "word": "artist",
+    "start": 1600,
+    "end": 2000
   },
   {
-    "word": "Internacional",
-    "start": 1721.7,
-    "end": 2638.2
+    "word": "convinced",
+    "start": 2000,
+    "end": 2400
   },
   {
-    "word": "de",
-    "start": 2638.2,
-    "end": 2779.2
+    "word": "businessmen",
+    "start": 2400,
+    "end": 2800
+  },
+  {
+    "word": "the",
+    "start": 2800,
+    "end": 3200
+  },
+  {
+    "word": "Eiffel",
+    "start": 3200,
+    "end": 3600
+  },
+  {
+    "word": "Tower",
+    "start": 3600,
+    "end": 4000
+  },
+  {
+    "word": "was",
+    "start": 4000,
+    "end": 4400
+  },
+  {
+    "word": "being",
+    "start": 4400,
+    "end": 4800
+  },
+  {
+    "word": "torn",
+    "start": 4800,
+    "end": 5200
+  },
+  {
+    "word": "down",
+    "start": 5200,
+    "end": 5600
+  },
+  {
+    "word": "and",
+    "start": 5600,
+    "end": 6000
+  },
+  {
+    "word": "sold",
+    "start": 6000,
+    "end": 6400
+  },
+  {
+    "word": "it",
+    "start": 6400,
+    "end": 6800
+  },
+  {
+    "word": "twice",
+    "start": 6800,
+    "end": 7200
+  },
+  {
+    "word": "After",
+    "start": 7200,
+    "end": 7600
+  },
+  {
+    "word": "World",
+    "start": 7600,
+    "end": 8000
+  },
+  {
+    "word": "War",
+    "start": 8000,
+    "end": 8400
+  },
+  {
+    "word": "One",
+    "start": 8400,
+    "end": 8800
   },
   {
     "word": "Paris",
-    "start": 2779.2,
-    "end": 3131.8
+    "start": 8800,
+    "end": 9200
+  },
+  {
+    "word": "was",
+    "start": 9200,
+    "end": 9600
+  },
+  {
+    "word": "broke",
+    "start": 9600,
+    "end": 10000
+  },
+  {
+    "word": "and",
+    "start": 10000,
+    "end": 10400
+  },
+  {
+    "word": "the",
+    "start": 10400,
+    "end": 10800
+  },
+  {
+    "word": "tower",
+    "start": 10800,
+    "end": 11200
+  },
+  {
+    "word": "needed",
+    "start": 11200,
+    "end": 11600
+  },
+  {
+    "word": "expensive",
+    "start": 11600,
+    "end": 12000
+  },
+  {
+    "word": "repairs",
+    "start": 12000,
+    "end": 12400
   },
   {
     "word": "Victor",
-    "start": 3131.8,
-    "end": 3554.8
+    "start": 12400,
+    "end": 12800
   },
   {
     "word": "Lustig",
-    "start": 3554.8,
-    "end": 3977.9
+    "start": 12800,
+    "end": 13200
   },
   {
-    "word": "um",
-    "start": 3977.9,
-    "end": 4118.9
+    "word": "forged",
+    "start": 13200,
+    "end": 13600
   },
   {
-    "word": "célebre",
-    "start": 4118.9,
-    "end": 4612.4
+    "word": "government",
+    "start": 13600,
+    "end": 14000
   },
   {
-    "word": "vigarista",
-    "start": 4612.4,
-    "end": 5247.0
+    "word": "papers",
+    "start": 14000,
+    "end": 14400
   },
   {
-    "word": "eslovaco",
-    "start": 5247.0,
-    "end": 5811.0
+    "word": "and",
+    "start": 14400,
+    "end": 14800
   },
   {
-    "word": "leu",
-    "start": 5811.0,
-    "end": 6022.5
+    "word": "invited",
+    "start": 14800,
+    "end": 15200
   },
   {
-    "word": "nos",
-    "start": 6022.5,
-    "end": 6234.1
+    "word": "France",
+    "start": 15200,
+    "end": 15600
   },
   {
-    "word": "jornais",
-    "start": 6234.1,
-    "end": 6727.6
+    "word": "s",
+    "start": 15600,
+    "end": 16000
   },
   {
-    "word": "que",
-    "start": 6727.6,
-    "end": 6939.1
+    "word": "top",
+    "start": 16000,
+    "end": 16400
   },
   {
-    "word": "a",
-    "start": 6939.1,
-    "end": 7009.6
+    "word": "scrap",
+    "start": 16400,
+    "end": 16800
   },
   {
-    "word": "Torre",
-    "start": 7009.6,
-    "end": 7362.2
+    "word": "metal",
+    "start": 16800,
+    "end": 17200
   },
   {
-    "word": "Eiffel",
-    "start": 7362.2,
-    "end": 7785.2
+    "word": "dealers",
+    "start": 17200,
+    "end": 17600
   },
   {
-    "word": "estava",
-    "start": 7785.2,
-    "end": 8208.3
-  },
-  {
-    "word": "obsoleta",
-    "start": 8208.3,
-    "end": 8772.3
-  },
-  {
-    "word": "e",
-    "start": 8772.3,
-    "end": 8842.8
-  },
-  {
-    "word": "custava",
-    "start": 8842.8,
-    "end": 9336.4
-  },
-  {
-    "word": "uma",
-    "start": 9336.4,
-    "end": 9547.9
-  },
-  {
-    "word": "fortuna",
-    "start": 9547.9,
-    "end": 10041.4
-  },
-  {
-    "word": "em",
-    "start": 10041.4,
-    "end": 10182.4
-  },
-  {
-    "word": "manutenção",
-    "start": 10182.4,
-    "end": 10887.5
-  },
-  {
-    "word": "Ele",
-    "start": 10837.5,
-    "end": 11037.7
-  },
-  {
-    "word": "chamou",
-    "start": 11037.7,
-    "end": 11438.0
-  },
-  {
-    "word": "cinco",
-    "start": 11438.0,
-    "end": 11771.6
-  },
-  {
-    "word": "comerciantes",
-    "start": 11771.6,
-    "end": 12572.3
-  },
-  {
-    "word": "poderosos",
-    "start": 12572.3,
-    "end": 13172.8
-  },
-  {
-    "word": "de",
-    "start": 13172.8,
-    "end": 13306.2
-  },
-  {
-    "word": "Paris",
-    "start": 13306.2,
-    "end": 13639.9
+    "word": "to",
+    "start": 17600,
+    "end": 18000
   },
   {
     "word": "a",
-    "start": 13639.9,
-    "end": 13706.6
+    "start": 18000,
+    "end": 18400
   },
   {
-    "word": "uma",
-    "start": 13706.6,
-    "end": 13906.8
+    "word": "luxury",
+    "start": 18400,
+    "end": 18800
   },
   {
-    "word": "reunião",
-    "start": 13906.8,
-    "end": 14373.8
+    "word": "hotel",
+    "start": 18800,
+    "end": 19200
   },
   {
-    "word": "secreta",
-    "start": 14373.8,
-    "end": 14840.9
+    "word": "In",
+    "start": 19200,
+    "end": 19600
+  },
+  {
+    "word": "secret",
+    "start": 19600,
+    "end": 20000
+  },
+  {
+    "word": "he",
+    "start": 20000,
+    "end": 20400
+  },
+  {
+    "word": "told",
+    "start": 20400,
+    "end": 20800
+  },
+  {
+    "word": "them",
+    "start": 20800,
+    "end": 21200
+  },
+  {
+    "word": "the",
+    "start": 21200,
+    "end": 21600
+  },
+  {
+    "word": "city",
+    "start": 21600,
+    "end": 22000
+  },
+  {
+    "word": "was",
+    "start": 22000,
+    "end": 22400
+  },
+  {
+    "word": "demolishing",
+    "start": 22400,
+    "end": 22800
+  },
+  {
+    "word": "the",
+    "start": 22800,
+    "end": 23200
+  },
+  {
+    "word": "monument",
+    "start": 23200,
+    "end": 23600
+  },
+  {
+    "word": "and",
+    "start": 23600,
+    "end": 24000
+  },
+  {
+    "word": "selling",
+    "start": 24000,
+    "end": 24400
+  },
+  {
+    "word": "its",
+    "start": 24400,
+    "end": 24800
+  },
+  {
+    "word": "seven",
+    "start": 24800,
+    "end": 25200
+  },
+  {
+    "word": "thousand",
+    "start": 25200,
+    "end": 25600
+  },
+  {
+    "word": "tons",
+    "start": 25600,
+    "end": 26000
+  },
+  {
+    "word": "of",
+    "start": 26000,
+    "end": 26400
+  },
+  {
+    "word": "iron",
+    "start": 26400,
+    "end": 26800
+  },
+  {
+    "word": "Acting",
+    "start": 26800,
+    "end": 27200
+  },
+  {
+    "word": "like",
+    "start": 27200,
+    "end": 27600
+  },
+  {
+    "word": "a",
+    "start": 27600,
+    "end": 28000
+  },
+  {
+    "word": "corrupt",
+    "start": 28000,
+    "end": 28400
+  },
+  {
+    "word": "official",
+    "start": 28400,
+    "end": 28800
+  },
+  {
+    "word": "he",
+    "start": 28800,
+    "end": 29200
+  },
+  {
+    "word": "asked",
+    "start": 29200,
+    "end": 29600
+  },
+  {
+    "word": "businessman",
+    "start": 29600,
+    "end": 30000
+  },
+  {
+    "word": "André",
+    "start": 30000,
+    "end": 30400
+  },
+  {
+    "word": "Poisson",
+    "start": 30400,
+    "end": 30800
+  },
+  {
+    "word": "for",
+    "start": 30800,
+    "end": 31200
+  },
+  {
+    "word": "a",
+    "start": 31200,
+    "end": 31600
+  },
+  {
+    "word": "bribe",
+    "start": 31600,
+    "end": 32000
+  },
+  {
+    "word": "who",
+    "start": 32000,
+    "end": 32400
+  },
+  {
+    "word": "paid",
+    "start": 32400,
+    "end": 32800
+  },
+  {
+    "word": "a",
+    "start": 32800,
+    "end": 33200
+  },
+  {
+    "word": "fortune",
+    "start": 33200,
+    "end": 33600
+  },
+  {
+    "word": "to",
+    "start": 33600,
+    "end": 34000
+  },
+  {
+    "word": "seal",
+    "start": 34000,
+    "end": 34400
+  },
+  {
+    "word": "the",
+    "start": 34400,
+    "end": 34800
+  },
+  {
+    "word": "deal",
+    "start": 34800,
+    "end": 35200
+  },
+  {
+    "word": "Lustig",
+    "start": 35200,
+    "end": 35600
+  },
+  {
+    "word": "fled",
+    "start": 35600,
+    "end": 36000
+  },
+  {
+    "word": "to",
+    "start": 36000,
+    "end": 36400
+  },
+  {
+    "word": "Austria",
+    "start": 36400,
+    "end": 36800
+  },
+  {
+    "word": "with",
+    "start": 36800,
+    "end": 37200
+  },
+  {
+    "word": "the",
+    "start": 37200,
+    "end": 37600
+  },
+  {
+    "word": "cash",
+    "start": 37600,
+    "end": 38000
+  },
+  {
+    "word": "and",
+    "start": 38000,
+    "end": 38400
+  },
+  {
+    "word": "the",
+    "start": 38400,
+    "end": 38800
+  },
+  {
+    "word": "victim",
+    "start": 38800,
+    "end": 39200
+  },
+  {
+    "word": "was",
+    "start": 39200,
+    "end": 39600
+  },
+  {
+    "word": "too",
+    "start": 39600,
+    "end": 40000
+  },
+  {
+    "word": "humiliated",
+    "start": 40000,
+    "end": 40400
+  },
+  {
+    "word": "to",
+    "start": 40400,
+    "end": 40800
+  },
+  {
+    "word": "ever",
+    "start": 40800,
+    "end": 41200
+  },
+  {
+    "word": "go",
+    "start": 41200,
+    "end": 41600
+  },
+  {
+    "word": "to",
+    "start": 41600,
+    "end": 42000
+  },
+  {
+    "word": "the",
+    "start": 42000,
+    "end": 42400
+  },
+  {
+    "word": "police",
+    "start": 42400,
+    "end": 42800
+  },
+  {
+    "word": "Seeing",
+    "start": 42800,
+    "end": 43200
   },
   {
     "word": "no",
-    "start": 14840.9,
-    "end": 14974.3
+    "start": 43200,
+    "end": 43600
   },
   {
-    "word": "Hotel",
-    "start": 14974.3,
-    "end": 15307.9
+    "word": "one",
+    "start": 43600,
+    "end": 44000
   },
   {
-    "word": "Crillon",
-    "start": 15307.9,
-    "end": 15775.0
+    "word": "reported",
+    "start": 44000,
+    "end": 44400
   },
   {
-    "word": "Vestindo",
-    "start": 15775.0,
-    "end": 16263.1
-  },
-  {
-    "word": "tuxedo",
-    "start": 16263.1,
-    "end": 16629.2
-  },
-  {
-    "word": "e",
-    "start": 16629.2,
-    "end": 16690.3
-  },
-  {
-    "word": "falando",
-    "start": 16690.3,
-    "end": 17117.4
-  },
-  {
-    "word": "com",
-    "start": 17117.4,
-    "end": 17300.4
-  },
-  {
-    "word": "autoridade",
-    "start": 17300.4,
-    "end": 17910.6
-  },
-  {
-    "word": "de",
-    "start": 17910.6,
-    "end": 18032.6
-  },
-  {
-    "word": "governo",
-    "start": 18032.6,
-    "end": 18459.7
+    "word": "him",
+    "start": 44400,
+    "end": 44800
   },
   {
     "word": "Lustig",
-    "start": 18459.7,
-    "end": 18825.8
+    "start": 44800,
+    "end": 45200
   },
   {
-    "word": "apresentou",
-    "start": 18825.8,
-    "end": 19436.0
+    "word": "returned",
+    "start": 45200,
+    "end": 45600
   },
   {
-    "word": "projetos",
-    "start": 19436.0,
-    "end": 19924.2
-  },
-  {
-    "word": "falsos",
-    "start": 19924.2,
-    "end": 20290.3
-  },
-  {
-    "word": "que",
-    "start": 20290.3,
-    "end": 20473.3
-  },
-  {
-    "word": "mostravam",
-    "start": 20473.3,
-    "end": 21022.5
-  },
-  {
-    "word": "a",
-    "start": 21022.5,
-    "end": 21083.5
-  },
-  {
-    "word": "Torre",
-    "start": 21083.5,
-    "end": 21388.6
-  },
-  {
-    "word": "Eiffel",
-    "start": 21388.6,
-    "end": 21754.7
-  },
-  {
-    "word": "marcada",
-    "start": 21754.7,
-    "end": 22181.8
-  },
-  {
-    "word": "para",
-    "start": 22181.8,
-    "end": 22425.8
-  },
-  {
-    "word": "demolição",
-    "start": 22425.8,
-    "end": 22975.0
-  },
-  {
-    "word": "Disse",
-    "start": 22975.0,
-    "end": 23312.5
-  },
-  {
-    "word": "que",
-    "start": 23312.5,
-    "end": 23515.0
-  },
-  {
-    "word": "o",
-    "start": 23515.0,
-    "end": 23582.5
-  },
-  {
-    "word": "governo",
-    "start": 23582.5,
-    "end": 24055.0
-  },
-  {
-    "word": "ia",
-    "start": 24055.0,
-    "end": 24190.0
-  },
-  {
-    "word": "vender",
-    "start": 24190.0,
-    "end": 24595.0
-  },
-  {
-    "word": "a",
-    "start": 24595.0,
-    "end": 24662.5
-  },
-  {
-    "word": "estrutura",
-    "start": 24662.5,
-    "end": 25270.0
-  },
-  {
-    "word": "como",
-    "start": 25270.0,
-    "end": 25540.0
-  },
-  {
-    "word": "sucata",
-    "start": 25540.0,
-    "end": 25945.0
-  },
-  {
-    "word": "mas",
-    "start": 25945.0,
-    "end": 26147.5
-  },
-  {
-    "word": "precisava",
-    "start": 26147.5,
-    "end": 26755.0
-  },
-  {
-    "word": "de",
-    "start": 26755.0,
-    "end": 26890.0
-  },
-  {
-    "word": "homens",
-    "start": 26890.0,
-    "end": 27295.0
-  },
-  {
-    "word": "de",
-    "start": 27295.0,
-    "end": 27430.0
-  },
-  {
-    "word": "confiança",
-    "start": 27430.0,
-    "end": 28037.5
-  },
-  {
-    "word": "para",
-    "start": 28037.5,
-    "end": 28307.5
-  },
-  {
-    "word": "o",
-    "start": 28307.5,
-    "end": 28375.0
-  },
-  {
-    "word": "fazer",
-    "start": 28375.0,
-    "end": 28712.5
-  },
-  {
-    "word": "Os",
-    "start": 28712.5,
-    "end": 28850.5
-  },
-  {
-    "word": "empresários",
-    "start": 28850.5,
-    "end": 29609.3
-  },
-  {
-    "word": "ansiosos",
-    "start": 29609.3,
-    "end": 30161.1
-  },
-  {
-    "word": "para",
-    "start": 30161.1,
-    "end": 30437.0
-  },
-  {
-    "word": "salvar",
-    "start": 30437.0,
-    "end": 30850.9
-  },
-  {
-    "word": "o",
-    "start": 30850.9,
-    "end": 30919.9
-  },
-  {
-    "word": "monumento",
-    "start": 30919.9,
-    "end": 31540.7
-  },
-  {
-    "word": "icónico",
-    "start": 31540.7,
-    "end": 32023.6
-  },
-  {
-    "word": "competiram",
-    "start": 32023.6,
-    "end": 32713.4
-  },
-  {
-    "word": "para",
-    "start": 32713.4,
-    "end": 32989.4
-  },
-  {
-    "word": "oferecer",
-    "start": 32989.4,
-    "end": 33541.2
-  },
-  {
-    "word": "o",
-    "start": 33541.2,
-    "end": 33610.2
-  },
-  {
-    "word": "maior",
-    "start": 33610.2,
-    "end": 33955.1
-  },
-  {
-    "word": "preço",
-    "start": 33955.1,
-    "end": 34300.0
-  },
-  {
-    "word": "O",
-    "start": 34300.0,
-    "end": 34373.4
-  },
-  {
-    "word": "maior",
-    "start": 34373.4,
-    "end": 34740.4
-  },
-  {
-    "word": "lance",
-    "start": 34740.4,
-    "end": 35107.4
-  },
-  {
-    "word": "pertenceu",
-    "start": 35107.4,
-    "end": 35768.1
-  },
-  {
-    "word": "a",
-    "start": 35768.1,
-    "end": 35841.5
-  },
-  {
-    "word": "um",
-    "start": 35841.5,
-    "end": 35988.3
-  },
-  {
-    "word": "homem",
-    "start": 35988.3,
-    "end": 36355.3
-  },
-  {
-    "word": "de",
-    "start": 36355.3,
-    "end": 36502.1
-  },
-  {
-    "word": "negócios",
-    "start": 36502.1,
-    "end": 37089.4
-  },
-  {
-    "word": "influente",
-    "start": 37089.4,
-    "end": 37750.0
-  },
-  {
-    "word": "Lustig",
-    "start": 37750.0,
-    "end": 38185.3
-  },
-  {
-    "word": "pegou",
-    "start": 38185.3,
-    "end": 38548.0
-  },
-  {
-    "word": "o",
-    "start": 38548.0,
-    "end": 38620.6
-  },
-  {
-    "word": "dinheiro",
-    "start": 38620.6,
-    "end": 39201.0
-  },
-  {
-    "word": "assinou",
-    "start": 39201.0,
-    "end": 39708.8
-  },
-  {
-    "word": "os",
-    "start": 39708.8,
-    "end": 39853.9
-  },
-  {
-    "word": "documentos",
-    "start": 39853.9,
-    "end": 40579.4
-  },
-  {
-    "word": "e",
-    "start": 40579.4,
-    "end": 40652.0
-  },
-  {
-    "word": "desapareceu",
-    "start": 40652.0,
-    "end": 41450.0
-  },
-  {
-    "word": "Quando",
-    "start": 41450.0,
-    "end": 41841.3
-  },
-  {
-    "word": "a",
-    "start": 41841.3,
-    "end": 41906.6
-  },
-  {
-    "word": "vítima",
-    "start": 41906.6,
-    "end": 42297.9
-  },
-  {
-    "word": "percebeu",
-    "start": 42297.9,
-    "end": 42819.7
-  },
-  {
-    "word": "que",
-    "start": 42819.7,
-    "end": 43015.4
-  },
-  {
-    "word": "tinha",
-    "start": 43015.4,
-    "end": 43341.5
-  },
-  {
-    "word": "sido",
-    "start": 43341.5,
-    "end": 43602.4
-  },
-  {
-    "word": "enganado",
-    "start": 43602.4,
-    "end": 44124.2
-  },
-  {
-    "word": "Lustig",
-    "start": 44124.2,
-    "end": 44515.5
-  },
-  {
-    "word": "já",
-    "start": 44515.5,
-    "end": 44646.0
-  },
-  {
-    "word": "estava",
-    "start": 44646.0,
-    "end": 45037.3
-  },
-  {
-    "word": "a",
-    "start": 45037.3,
-    "end": 45102.6
-  },
-  {
-    "word": "bordo",
-    "start": 45102.6,
-    "end": 45428.7
-  },
-  {
-    "word": "de",
-    "start": 45428.7,
-    "end": 45559.1
-  },
-  {
-    "word": "um",
-    "start": 45559.1,
-    "end": 45689.6
-  },
-  {
-    "word": "trem",
-    "start": 45689.6,
-    "end": 45950.5
-  },
-  {
-    "word": "para",
-    "start": 45950.5,
-    "end": 46211.4
-  },
-  {
-    "word": "Viena",
-    "start": 46211.4,
-    "end": 46537.5
-  },
-  {
-    "word": "Ele",
-    "start": 46537.5,
-    "end": 46729.7
-  },
-  {
-    "word": "repetiu",
-    "start": 46729.7,
-    "end": 47178.3
-  },
-  {
-    "word": "o",
-    "start": 47178.3,
-    "end": 47242.3
-  },
-  {
-    "word": "golpe",
-    "start": 47242.3,
-    "end": 47562.7
-  },
-  {
-    "word": "semanas",
-    "start": 47562.7,
-    "end": 48011.2
-  },
-  {
-    "word": "depois",
-    "start": 48011.2,
-    "end": 48395.7
-  },
-  {
-    "word": "com",
-    "start": 48395.7,
-    "end": 48587.9
-  },
-  {
-    "word": "outro",
-    "start": 48587.9,
-    "end": 48908.3
-  },
-  {
-    "word": "grupo",
-    "start": 48908.3,
-    "end": 49228.7
-  },
-  {
-    "word": "de",
-    "start": 49228.7,
-    "end": 49356.8
-  },
-  {
-    "word": "empresários",
-    "start": 49356.8,
-    "end": 50061.7
-  },
-  {
-    "word": "mas",
-    "start": 50061.7,
-    "end": 50253.9
-  },
-  {
-    "word": "desta",
-    "start": 50253.9,
-    "end": 50574.3
-  },
-  {
-    "word": "vez",
-    "start": 50574.3,
-    "end": 50766.5
-  },
-  {
-    "word": "um",
-    "start": 50766.5,
-    "end": 50894.6
-  },
-  {
-    "word": "dos",
-    "start": 50894.6,
-    "end": 51086.9
-  },
-  {
-    "word": "compradores",
-    "start": 51086.9,
-    "end": 51791.7
-  },
-  {
-    "word": "contactou",
-    "start": 51791.7,
-    "end": 52368.4
-  },
-  {
-    "word": "a",
-    "start": 52368.4,
-    "end": 52432.5
-  },
-  {
-    "word": "polícia",
-    "start": 52432.5,
-    "end": 52881.0
-  },
-  {
-    "word": "de",
-    "start": 52881.0,
-    "end": 53009.1
+    "word": "to",
+    "start": 45600,
+    "end": 46000
   },
   {
     "word": "Paris",
-    "start": 53009.1,
-    "end": 53329.5
+    "start": 46000,
+    "end": 46400
   },
   {
-    "word": "expõe",
-    "start": 53329.5,
-    "end": 53649.9
+    "word": "months",
+    "start": 46400,
+    "end": 46800
   },
   {
-    "word": "o",
-    "start": 53649.9,
-    "end": 53714.0
+    "word": "later",
+    "start": 46800,
+    "end": 47200
   },
   {
-    "word": "esquema",
-    "start": 53714.0,
-    "end": 54162.5
+    "word": "and",
+    "start": 47200,
+    "end": 47600
   },
   {
-    "word": "Lustig",
-    "start": 54162.5,
-    "end": 54566.3
+    "word": "sold",
+    "start": 47600,
+    "end": 48000
   },
   {
-    "word": "foi",
-    "start": 54566.3,
-    "end": 54768.3
-  },
-  {
-    "word": "preso",
-    "start": 54768.3,
-    "end": 55104.8
-  },
-  {
-    "word": "mas",
-    "start": 55104.8,
-    "end": 55306.7
-  },
-  {
-    "word": "conseguiu",
-    "start": 55306.7,
-    "end": 55912.5
-  },
-  {
-    "word": "fugir",
-    "start": 55912.5,
-    "end": 56249.0
-  },
-  {
-    "word": "da",
-    "start": 56249.0,
-    "end": 56383.7
-  },
-  {
-    "word": "prisão",
-    "start": 56383.7,
-    "end": 56787.5
-  },
-  {
-    "word": "de",
-    "start": 56787.5,
-    "end": 56922.1
-  },
-  {
-    "word": "Bourges",
-    "start": 56922.1,
-    "end": 57393.3
-  },
-  {
-    "word": "voltou",
-    "start": 57393.3,
-    "end": 57797.1
-  },
-  {
-    "word": "a",
-    "start": 57797.1,
-    "end": 57864.4
-  },
-  {
-    "word": "ser",
-    "start": 57864.4,
-    "end": 58066.3
-  },
-  {
-    "word": "recapturado",
-    "start": 58066.3,
-    "end": 58806.7
-  },
-  {
-    "word": "e",
-    "start": 58806.7,
-    "end": 58874.0
-  },
-  {
-    "word": "acabou",
-    "start": 58874.0,
-    "end": 59277.9
-  },
-  {
-    "word": "os",
-    "start": 59277.9,
-    "end": 59412.5
-  },
-  {
-    "word": "seus",
-    "start": 59412.5,
-    "end": 59681.7
-  },
-  {
-    "word": "últimos",
-    "start": 59681.7,
-    "end": 60152.9
-  },
-  {
-    "word": "anos",
-    "start": 60152.9,
-    "end": 60422.1
-  },
-  {
-    "word": "na",
-    "start": 60422.1,
-    "end": 60556.7
-  },
-  {
-    "word": "famosa",
-    "start": 60556.7,
-    "end": 60960.6
-  },
-  {
-    "word": "prisão",
-    "start": 60960.6,
-    "end": 61364.4
-  },
-  {
-    "word": "de",
-    "start": 61364.4,
-    "end": 61499.0
-  },
-  {
-    "word": "Alcatraz",
-    "start": 61499.0,
-    "end": 62037.5
-  },
-  {
-    "word": "A",
-    "start": 62037.5,
-    "end": 62104.7
-  },
-  {
-    "word": "sua",
-    "start": 62104.7,
-    "end": 62306.4
-  },
-  {
-    "word": "história",
-    "start": 62306.4,
-    "end": 62844.2
-  },
-  {
-    "word": "tornou-se",
-    "start": 62844.2,
-    "end": 63449.2
-  },
-  {
-    "word": "lenda",
-    "start": 63449.2,
-    "end": 63785.4
-  },
-  {
-    "word": "o",
-    "start": 63785.4,
-    "end": 63852.6
-  },
-  {
-    "word": "homem",
-    "start": 63852.6,
-    "end": 64188.7
-  },
-  {
-    "word": "que",
-    "start": 64188.7,
-    "end": 64390.4
-  },
-  {
-    "word": "vendeu",
-    "start": 64390.4,
-    "end": 64793.8
-  },
-  {
-    "word": "a",
-    "start": 64793.8,
-    "end": 64861.0
-  },
-  {
-    "word": "Torre",
-    "start": 64861.0,
-    "end": 65197.1
+    "word": "the",
+    "start": 48000,
+    "end": 48400
   },
   {
     "word": "Eiffel",
-    "start": 65197.1,
-    "end": 65600.5
+    "start": 48400,
+    "end": 48800
   },
   {
-    "word": "duas",
-    "start": 65600.5,
-    "end": 65869.4
+    "word": "Tower",
+    "start": 48800,
+    "end": 49200
   },
   {
-    "word": "vezes",
-    "start": 65869.4,
-    "end": 66205.5
+    "word": "a",
+    "start": 49200,
+    "end": 49600
   },
   {
-    "word": "e",
-    "start": 66205.5,
-    "end": 66272.7
+    "word": "second",
+    "start": 49600,
+    "end": 50000
   },
   {
-    "word": "conseguiu",
-    "start": 66272.7,
-    "end": 66877.7
+    "word": "time",
+    "start": 50000,
+    "end": 50400
   },
   {
-    "word": "sair",
-    "start": 66877.7,
-    "end": 67146.6
+    "word": "He",
+    "start": 50400,
+    "end": 50800
   },
   {
-    "word": "impune",
-    "start": 67146.6,
-    "end": 67550.0
+    "word": "was",
+    "start": 50800,
+    "end": 51200
+  },
+  {
+    "word": "only",
+    "start": 51200,
+    "end": 51600
+  },
+  {
+    "word": "caught",
+    "start": 51600,
+    "end": 52000
+  },
+  {
+    "word": "years",
+    "start": 52000,
+    "end": 52400
+  },
+  {
+    "word": "later",
+    "start": 52400,
+    "end": 52800
+  },
+  {
+    "word": "in",
+    "start": 52800,
+    "end": 53200
+  },
+  {
+    "word": "the",
+    "start": 53200,
+    "end": 53600
+  },
+  {
+    "word": "United",
+    "start": 53600,
+    "end": 54000
+  },
+  {
+    "word": "States",
+    "start": 54000,
+    "end": 54400
+  },
+  {
+    "word": "Subscribe",
+    "start": 54400,
+    "end": 54800
+  },
+  {
+    "word": "for",
+    "start": 54800,
+    "end": 55200
+  },
+  {
+    "word": "more",
+    "start": 55200,
+    "end": 55600
+  },
+  {
+    "word": "unbelievable",
+    "start": 55600,
+    "end": 56000
+  },
+  {
+    "word": "true",
+    "start": 56000,
+    "end": 56400
+  },
+  {
+    "word": "stories",
+    "start": 56400,
+    "end": 54816
   }
 ]

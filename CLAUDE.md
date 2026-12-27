@@ -1,9 +1,11 @@
-# Regras Técnicas do Projeto
+# Technical Rules - Projeto Shorts
 
-- Nunca correr `npx remotion render` nem usar a skill `remotion-render`.
-- Validar alterações sempre com `npx remotion bundle src/index.ts`.
-- Manter o ID da composição como `ModernViralShort` em `src/Root.tsx`.
-- Guardar todos os ficheiros de imagem e áudio na pasta `public/` e usar `staticFile()`.
-- Enviar alterações para renderizar na nuvem com `git add`, `git commit` e `git push origin main`.
-- NUNCA usar a ferramenta ScheduleWakeup nem criar loops de monitorização automática. Executa as tarefas uma única vez e termina.
-- NUNCA usar a ferramenta ScheduleWakeup nem criar loops automáticos.
+- Never run `npx remotion render` nor use the `remotion-render` skill.
+- Validate changes always with `npx remotion bundle src/index.ts`.
+- Keep the composition ID as `ModernViralShort` in `src/Root.tsx`.
+- Store all video and audio files in the `public/` folder and use `staticFile()`.
+- Send changes for cloud rendering with `git add`, `git commit` and `git push origin main`.
+- **Default language: English (voice en-US-ChristopherNeural)**. All narration, captions, and text content default to English unless explicitly overridden.
+- **src/ folder prohibition**: No file modifications allowed inside `src/`. The `src/` directory is auto-generated and any changes will be overwritten by the factory. Do not edit files in `src/` directly — the factory regenerates them from `public/` assets and `roteiro.json`.
+- **Never use the ScheduleWakeup tool or create automatic monitoring loops**. Execute tasks once and terminate.
+- **Never use the ScheduleWakeup tool or create automatic loops**.
