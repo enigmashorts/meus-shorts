@@ -19,13 +19,13 @@ import json
 import os
 
 SCRIPT_TEXT = (
-    "Em 1925, durante a Exposição Internacional de Paris, Victor Lustig, um célebre vigarista eslovaco, leu nos jornais que a Torre Eiffel estava obsoleta e custava uma fortuna em manutenção. Ele chamou cinco comerciantes poderosos de Paris a uma reunião secreta no Hotel Crillon. Vestindo tuxedo e falando com autoridade de governo, Lustig apresentou projetos falsos que mostravam a Torre Eiffel marcada para demolição. Disse que o governo ia vender a estrutura como sucata, mas precisava de homens de confiança para o fazer. Os empresários, ansiosos para salvar o monumento icónico, competiram para oferecer o maior preço. O maior lance pertenceu a um homem de negócios influente. Lustig pegou o dinheiro, assinou os documentos e desapareceu. Quando a vítima percebeu que tinha sido enganado, Lustig já estava a bordo de um trem para Viena. Ele repetiu o golpe semanas depois com outro grupo de empresários, mas desta vez um dos compradores contactou a polícia de Paris, expõe o esquema. Lustig foi preso, mas conseguiu fugir da prisão de Bourges, voltou a ser recapturado e acabou os seus últimos anos na famosa prisão de Alcatraz. A sua história tornou-se lenda: o homem que vendeu a Torre Eiffel duas vezes e conseguiu sair impune."
+    "He is the only man to officially survive two atomic blasts. Tsutomu Yamaguchi was in Hiroshima for work when the first bomb fell. He was badly burned but made it home to his family... in Nagasaki. He was describing the first blast to his boss when the second bomb exploded right outside the window. Incredibly, Yamaguchi survived again and lived to be 93 years old. A story of resilience that defies death itself."
 )
 
 OUTPUT_FILE = "public/narration.mp3"
 WORDS_FILE = "public/narration_words.json"
 CAPTIONS_FILE = "public/captions.json"
-VOICE = "pt-PT-DuarteNeural"
+VOICE = "en-US-ChristopherNeural"
 RATE = "+0%"
 VOLUME = "+0%"
 

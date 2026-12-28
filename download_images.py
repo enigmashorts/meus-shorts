@@ -12,14 +12,14 @@ HEADERS = {
 }
 
 queries = [
-    ("scene1_saint_nicholas.jpg", "Saint Nicholas"),
-    ("scene2_secret_gifts.jpg", "Saint Nicholas gold"),
-    ("scene3_gold_bags.jpg", "Saint Nicholas giving gold"),
-    ("scene4_sinterklaas.jpg", "Sinterklaas"),
-    ("scene5_vintage_santa.jpg", "vintage Santa"),
-    ("scene6_modern_illustration.jpg", "Santa illustration"),
-    ("scene7_santa_claus.jpg", "Santa Claus"),
-    ("scene8_legend_santa.jpg", "Santa Claus red suit"),
+    ("scene1.jpg", "Tsutomu Yamaguchi portrait 1940s"),
+    ("scene2.jpg", "Hiroshima city 1945"),
+    ("scene3.jpg", "Hiroshima atomic bomb mushroom cloud"),
+    ("scene4.jpg", "Tsutomu Yamaguchi identification card"),
+    ("scene5.jpg", "Nagasaki city 1945"),
+    ("scene6.jpg", "Nagasaki atomic bomb mushroom cloud"),
+    ("scene7.jpg", "Nagasaki ruins 1945"),
+    ("scene8.jpg", "Tsutomu Yamaguchi elderly man"),
 ]
 
 

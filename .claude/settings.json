@@ -29,7 +29,8 @@
       "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=categorymembers&cmtitle=Category:Vintage%20Christmas%20cards&cmtype=file&cmlimit=20&format=json\")",
       "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=intitle:christmas%20card%20vintage&srnamespace=6&srlimit=15&format=json\")",
       "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=intitle%3Achristmas%20card%20vintage&srnamespace=6&srlimit=15&format=json\")",
-      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Santa+Claus+vintage&srnamespace=6&srlimit=15&format=json\")"
+      "Bash(curl -s \"https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=Santa+Claus+vintage&srnamespace=6&srlimit=15&format=json\")",
+      "Bash(timeout 90 curl -s -H \"User-Agent: MeusShortsBot/1.0\" \"https://commons.wikimedia.org/w/api.php?action=query&format=json&list=search&srsearch=Tsutomu%20Yamaguchi&srnamespace=6&srlimit=20\")"
     ],
     "additionalDirectories": [
       "c:\\Users\\alvar\\Desktop\\shorts\\meus-shorts\\public\\images"
