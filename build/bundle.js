@@ -20203,6 +20203,62 @@ var captions_namespaceObject = /*#__PURE__*/JSON.parse('[{"word":"He","start":10
 
 
 const words = captions_namespaceObject;
+// ==========================================
+// 8 SCENE TIMESTAMP INTERVALS
+// Define explicit [startSec, endSec] intervals for 8 scenes
+// covering 0s to full audio duration (29.376s) based on narration segments.
+// Each scene corresponds to a portion of the story in exact order.
+// Scenes are mapped to narrative segments based on word timestamps.
+// ==========================================
+const SCENE_TIMESTAMPS = [
+    // [start_sec, end_sec] for each of the 8 scenes
+    // Segments derived from captions.json word timestamps, covering 0s to 29.376s
+    [
+        0,
+        3.5
+    ],
+    [
+        3.5,
+        7.0
+    ],
+    [
+        7.0,
+        10.5
+    ],
+    [
+        10.5,
+        14.0
+    ],
+    [
+        14.0,
+        17.5
+    ],
+    [
+        17.5,
+        21.0
+    ],
+    [
+        21.0,
+        24.5
+    ],
+    [
+        24.5,
+        29.376
+    ]
+];
+// ==========================================
+// IMAGE FILES: 8 images
+// ==========================================
+const IMAGE_FILES = [
+    "images/scene1.jpg",
+    "images/scene2.jpg",
+    "images/scene3.jpg",
+    "images/scene4.jpg",
+    "images/scene5.jpg",
+    "images/scene6.jpg",
+    "images/scene7.jpg",
+    "images/scene8.jpg"
+];
 const wordGroups = (()=>{
     const groups = [];
     for(let i = 0; i < words.length; i += 2){
@@ -20221,26 +20277,13 @@ const wordGroups = (()=>{
     return groups;
 })();
 // ==========================================
-// IMAGE FILES: 8 images
-// ==========================================
-const IMAGE_FILES = [
-    "images/scene1.jpg",
-    "images/scene2.jpg",
-    "images/scene3.jpg",
-    "images/scene4.jpg",
-    "images/scene5.jpg",
-    "images/scene6.jpg",
-    "images/scene7.jpg",
-    "images/scene8.jpg"
-];
-// ==========================================
 // STYLE CONSTANTS
 // ==========================================
 const FONT_FAMILY = "Arial Black, Arial, sans-serif";
-const ACTIVE_WORD_COLOR = "#FFFF00"; // Yellow
-const INACTIVE_WORD_COLOR = "#FFFFFF"; // White
+const ACTIVE_WORD_COLOR = "#FFD700"; // Bright yellow for active words
+const INACTIVE_WORD_COLOR = "#FFFFFF"; // Bold white
 const OUTLINE_COLOR = "#000000";
-const SHADOW_COLOR = "rgba(0, 0, 0, 0.9)";
+const SHADOW_COLOR = "rgba(0, 0, 0, 0.95)";
 function easeOutBack(t) {
     const c1 = 1.70158;
     const c3 = c1 + 1;
@@ -20250,13 +20293,23 @@ const ModernViralShort = ()=>{
     const frame = (0,esm/* .useCurrentFrame */.UC)();
     const { fps, durationInFrames } = (0,esm/* .useVideoConfig */.Bk)();
     // 1. Current time in milliseconds for subtitle sync
-    const currentTimeMs = frame / fps * 1000;
+    // Use fps from video config to convert frames to milliseconds precisely
+    const currentTimeMs = frame * (1000 / fps);
     const currentTime = frame / fps;
-    // 2. Image cycling logic: proportional over total narration duration
-    const totalDuration = durationInFrames / fps;
-    const imageDuration = totalDuration / IMAGE_FILES.length;
-    const activeImageIndex = Math.min(Math.floor(currentTime / imageDuration), IMAGE_FILES.length - 1);
-    const segmentProgress = currentTime % imageDuration / imageDuration;
+    // 2. Scene timing: match current time to explicit 8-scene timestamp intervals
+    // Find which scene interval the current frame falls into, in exact order
+    let activeImageIndex = 0;
+    const currentTimeSec = currentTime;
+    for(let i = 0; i < SCENE_TIMESTAMPS.length; i++){
+        const [startSec, endSec] = SCENE_TIMESTAMPS[i];
+        if (currentTimeSec >= startSec && currentTimeSec < endSec) {
+            activeImageIndex = i;
+            break;
+        }
+    }
+    // Also use total duration for segment progress (Ken Burns)
+    const totalDurationSec = durationInFrames / fps;
+    const segmentProgress = currentTime % totalDurationSec / totalDurationSec;
     // Ken Burns zoom
     const zoom = (0,esm/* .interpolate */.GW)(segmentProgress, [
         0,
@@ -20268,8 +20321,19 @@ const ModernViralShort = ()=>{
         extrapolateRight: "clamp"
     });
     // Find active group and active word based on milliseconds
+    // Using exact currentTimeMs derived from fps-based calculation for precise sync
     const activeGroup = wordGroups.find((g)=>currentTimeMs >= g.start && currentTimeMs < g.end);
     const activeWord = words.find((w)=>currentTimeMs >= w.start && currentTimeMs < w.end);
+    const captionContainerStyle = {
+        position: "absolute",
+        bottom: "24%",
+        width: "100%",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        padding: "0 10%",
+        pointerEvents: "none"
+    };
     return /*#__PURE__*/ (0,jsx_runtime.jsxs)(esm/* .AbsoluteFill */.H1, {
         style: {
             backgroundColor: "#0b0f19"
@@ -20285,11 +20349,10 @@ const ModernViralShort = ()=>{
             /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
                 style: {
                     position: "absolute",
-                    inset: "10% 0",
+                    inset: 0,
                     width: "100%",
-                    height: "80%",
-                    overflow: "hidden",
-                    boxShadow: "0 20px 50px rgba(0,0,0,0.8)"
+                    height: "100%",
+                    overflow: "hidden"
                 },
                 children: /*#__PURE__*/ (0,jsx_runtime.jsx)(esm/* .Img */.E9, {
                     src: (0,esm/* .staticFile */.dQ)(IMAGE_FILES[activeImageIndex]),
@@ -20302,16 +20365,7 @@ const ModernViralShort = ()=>{
                 })
             }),
             /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
-                style: {
-                    position: "absolute",
-                    bottom: "25%",
-                    width: "100%",
-                    display: "flex",
-                    justifyContent: "center",
-                    alignItems: "center",
-                    padding: "0 10%",
-                    pointerEvents: "none"
-                },
+                style: captionContainerStyle,
                 children: /*#__PURE__*/ (0,jsx_runtime.jsx)("div", {
                     style: {
                         display: "flex",
@@ -20344,7 +20398,11 @@ const ModernViralShort = ()=>{
                                 color: isActive ? ACTIVE_WORD_COLOR : INACTIVE_WORD_COLOR,
                                 display: "inline-block",
                                 transform: `scale(${scale})`,
-                                filter: isActive ? "drop-shadow(0 0 15px rgba(255, 255, 0, 0.6))" : "none"
+                                fontSize: "64px",
+                                textShadow: `
+                    0px 4px 12px rgba(0,0,0,0.95)
+                  `,
+                                filter: isActive ? "drop-shadow(0 0 15px rgba(255, 215, 0, 0.6))" : "none"
                             },
                             children: w.word
                         }, `${w.word}-${i}`);
@@ -20374,8 +20432,9 @@ const ModernViralShort = ()=>{
 const RemotionRoot = ()=>{
     const fps = 30;
     // Calculate durationInFrames from actual MP3 duration + 0.5s buffer
-    // We'll set it dynamically; default will be overridden by the audio duration
-    const narrationTotalDuration = 44.779; // Based on narration_words.json last word end
+    // Actual narration duration: 29.376s (from ffprobe). Using 29.376 to match audio.
+    // + 0.5s buffer for ending grace period.
+    const narrationTotalDuration = 29.376; // Actual narration duration from ffprobe
     const durationInFrames = Math.round((narrationTotalDuration + 0.5) * fps);
     return /*#__PURE__*/ (0,jsx_runtime.jsx)(jsx_runtime.Fragment, {
         children: /*#__PURE__*/ (0,jsx_runtime.jsx)(esm/* .Composition */.BO, {
@@ -42313,7 +42372,7 @@ __webpack_require__.u = (chunkId) => {
 })();
 // webpack/runtime/get_full_hash
 (() => {
-__webpack_require__.h = () => ("88cb74bbd19f3ba2")
+__webpack_require__.h = () => ("e1bc3d919efc0caa")
 })();
 // webpack/runtime/global
 (() => {

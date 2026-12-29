@@ -5,8 +5,9 @@ export const RemotionRoot: React.FC = () => {
   const fps = 30;
 
   // Calculate durationInFrames from actual MP3 duration + 0.5s buffer
-  // We'll set it dynamically; default will be overridden by the audio duration
-  const narrationTotalDuration = 44.779; // Based on narration_words.json last word end
+  // Actual narration duration: 29.376s (from ffprobe). Using 29.376 to match audio.
+  // + 0.5s buffer for ending grace period.
+  const narrationTotalDuration = 29.376; // Actual narration duration from ffprobe
   const durationInFrames = Math.round((narrationTotalDuration + 0.5) * fps);
 
   return (

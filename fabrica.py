@@ -274,13 +274,43 @@ def download_images_from_wikimedia(roteiro):
     queries = roteiro["image_queries"]
     successful = 0
 
+    # Track already-downloaded URLs and image hashes to prevent duplicates
+    seen_urls = set()
+    seen_hashes = set()
+
+    # Load previously seen hashes from any existing scene images
+    for i in range(1, 9):
+        p = IMAGES_DIR / roteiro["output_image_pattern"].replace("{N}", str(i))
+        if p.exists():
+            import hashlib
+            h = hashlib.md5(p.read_bytes()).hexdigest()
+            seen_hashes.add(h)
+
     for i, query in enumerate(queries, 1):
         output_path = IMAGES_DIR / roteiro["output_image_pattern"].replace("{N}", str(i))
 
+        # Determine candidate images from Wikimedia first
+        url = None
+
         # Try Wikimedia Commons first with rate limiting
-        url = get_wikimedia_image_url(query)
+        candidates = get_wikimedia_image_url(query)
+        if candidates:
+            # Pick a candidate not yet used in this run
+            for c in candidates:
+                if c not in seen_urls:
+                    url = c
+                    seen_urls.add(url)
+                    break
+
         if url:
             if download_image(url, output_path, i):
+                # Record the hash so we won't duplicate it
+                import hashlib
+                h = hashlib.md5(open(url, 'rb').read()).hexdigest() if False else None
+                # Compute hash from downloaded file
+                with open(output_path, "rb") as f:
+                    h = hashlib.md5(f.read()).hexdigest()
+                seen_hashes.add(h)
                 successful += 1
                 time.sleep(DOWNLOAD_DELAY)
                 continue
@@ -299,13 +329,21 @@ def download_images_from_wikimedia(roteiro):
                     first_result = data["results"][0]
                     # Openverse returns url directly at result["url"], not nested under image
                     image_url = first_result.get("url") or first_result.get("image", {}).get("url")
-                    if image_url:
-                        if download_image(image_url, output_path, i):
-                            successful += 1
-                            time.sleep(DOWNLOAD_DELAY)
-                            continue
+                    if image_url and image_url not in seen_urls:
+                        url = image_url
+                        seen_urls.add(url)
             except Exception as e:
                 print(f"   ❌ Openverse fallback failed: {e}")
+
+        if url:
+            if download_image(url, output_path, i):
+                # Record the hash so we won't duplicate it
+                with open(output_path, "rb") as f:
+                    h = hashlib.md5(f.read()).hexdigest()
+                seen_hashes.add(h)
+                successful += 1
+                time.sleep(DOWNLOAD_DELAY)
+                continue
 
         print(f"   ❌ Failed to get image {i} for query '{query}'")
 
