@@ -20390,7 +20390,7 @@ const ModernViralShort = ()=>{
                         // Pop-in animation for active word
                         let scale = 1;
                         if (isActive) {
-                            const progress = Math.min((currentTimeMs - w.start) / 150, 1);
+                            const progress = Math.min((currentTimeMs - (w.start - 150)) / 150, 1);
                             scale = easeOutBack(progress);
                         }
                         return /*#__PURE__*/ (0,jsx_runtime.jsx)("span", {
@@ -20399,6 +20399,7 @@ const ModernViralShort = ()=>{
                                 display: "inline-block",
                                 transform: `scale(${scale})`,
                                 fontSize: "64px",
+                                margin: "0 10px",
                                 textShadow: `
                     0px 4px 12px rgba(0,0,0,0.95)
                   `,
@@ -42372,7 +42373,7 @@ __webpack_require__.u = (chunkId) => {
 })();
 // webpack/runtime/get_full_hash
 (() => {
-__webpack_require__.h = () => ("166469648cbde3a3")
+__webpack_require__.h = () => ("4385ec55020d3295")
 })();
 // webpack/runtime/global
 (() => {

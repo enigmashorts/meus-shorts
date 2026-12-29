@@ -201,7 +201,7 @@ export const ModernViralShort: React.FC = () => {
             // Pop-in animation for active word
             let scale = 1;
             if (isActive) {
-              const progress = Math.min((currentTimeMs - w.start) / 150, 1);
+              const progress = Math.min((currentTimeMs - (w.start - 150)) / 150, 1);
               scale = easeOutBack(progress);
             }
 
@@ -213,6 +213,7 @@ export const ModernViralShort: React.FC = () => {
                   display: "inline-block",
                   transform: `scale(${scale})`,
                   fontSize: "64px",
+                  margin: "0 10px",
                   textShadow: `
                     0px 4px 12px rgba(0,0,0,0.95)
                   `,
