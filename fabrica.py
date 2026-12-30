@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
 """
-Fabrica Definitiva de Shorts em Inglês
+Fabrica Definitiva de Shorts em Ingles
 
 This script:
 1. Reads roteiro.json for narration text and image queries
 2. Clears public/images/ folder
 3. Generates English narration with edge-tts (voice en-US-ChristopherNeural)
-4. Generates synchronized captions.json
-5. Downloads 8 images from Wikimedia Commons (or Pollinations.ai fallback)
-6. Converts all images to valid JPG (scene1.jpg to scene8.jpg)
-7. Runs npx remotion bundle src/index.ts
-8. Does git add, commit, push
+4. Measures narration.mp3 duration (ffprobe, mutagen fallback) and
+   auto-syncs narrationTotalDuration in src/Root.tsx
+5. Generates synchronized captions.json
+6. Downloads 8 images: Openverse API primary (no API key) +
+   Wikimedia Commons fallback, trying several candidates per query
+7. Strict validation with Pillow: every image converted to RGB JPEG,
+   width >= 800px, duplicate URLs/MD5 hashes never saved twice
+8. Runs npx remotion bundle src/index.ts
+9. Does NOT git add/commit/push (user reviews public/images first)
 
 Usage: python fabrica.py
 """
 
 import json
-import os
 import re
 import subprocess
 import sys
@@ -24,7 +27,15 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from hashlib import md5
+from io import BytesIO
 from pathlib import Path
+
+try:
+    from PIL import Image
+except ImportError:
+    print("ERROR: Pillow is required. Install it with: pip install Pillow")
+    sys.exit(1)
 
 PROJECT_ROOT = Path(__file__).parent
 ROTEIRO_PATH = PROJECT_ROOT / "roteiro.json"
@@ -32,23 +43,25 @@ PUBLIC_DIR = PROJECT_ROOT / "public"
 IMAGES_DIR = PUBLIC_DIR / "images"
 CAPTIONS_PATH = PUBLIC_DIR / "captions.json"
 AUDIO_PATH = PUBLIC_DIR / "narration.mp3"
+ROOT_TS_PATH = PROJECT_ROOT / "src" / "Root.tsx"
 
-# Browser headers for third-party hosts that block bot User-Agents (Flickr etc.)
-BROWSER_HEADERS = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-    'Accept': 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
-    'Referer': 'https://flickr.com/'
-}
+USER_AGENT = "MeusShortsBot/2.0 (https://github.com/enigmashorts/meus-shorts)"
+OPENVERSE_URL = "https://api.openverse.org/v1/images/"
+OPENVERSE_PARAMS = {"category": "photograph", "size": "large", "page_size": 15}
+WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 
-WIKIMEDIA_HEADERS = {
-    'User-Agent': 'MeusShortsBot/1.0 (https://github.com/enigmashorts/meus-shorts)',
-    'Referer': 'https://commons.wikimedia.org/'
-}
+MIN_WIDTH = 800          # required image width in pixels
+MIN_BYTES = 5 * 1024     # ignore files smaller than 5 KB
+MAX_BYTES = 30 * 1024 * 1024  # ignore files larger than 30 MB
+API_DELAY = 8.0          # polite delay between search API calls (with jitter)
+DOWNLOAD_DELAY = 3.0     # polite delay between image downloads
+RATE_LIMIT_WAIT = 15     # single bounded wait when rate-limited (NO 60s loops)
 
-OPENBASE_URL = "https://api.openverse.org/v1/images/?q="
+ALLOWED_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tiff", ".tif"}
 
-# Rate limiting between downloads
-DOWNLOAD_DELAY = 1.5
+# Duplicate tracking for the current run: no URL or MD5 saved twice
+seen_urls = set()
+seen_hashes = set()
 
 
 def load_roteiro():
@@ -57,7 +70,7 @@ def load_roteiro():
 
 
 def clear_public_images():
-    print("\n🧹 Clearing public/images/ folder...")
+    print("\nCleaning public/images/ folder...")
     if IMAGES_DIR.exists():
         for file in IMAGES_DIR.glob("*"):
             if file.is_file():
@@ -69,11 +82,13 @@ def clear_public_images():
                 print(f"   Removed dir: {file.name}")
     else:
         IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-    print("   ✅ public/images/ cleared")
+    print("   OK public/images/ cleared")
+    seen_urls.clear()
+    seen_hashes.clear()
 
 
 def generate_narration(roteiro):
-    print("\n🎤 Generating English narration with edge-tts...")
+    print("\nGenerating English narration with edge-tts...")
 
     text = roteiro["text"]
     voice = roteiro.get("voice", "en-US-ChristopherNeural")
@@ -88,25 +103,28 @@ def generate_narration(roteiro):
     try:
         result = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
         if result.returncode != 0:
-            print(f"   ❌ edge-tts failed: {result.stderr}")
+            print(f"   FAIL edge-tts failed: {result.stderr}")
             return False
 
         if not AUDIO_PATH.exists() or AUDIO_PATH.stat().st_size == 0:
-            print("   ❌ Generated audio file is empty or missing")
+            print("   FAIL Generated audio file is empty or missing")
             return False
 
-        print(f"   ✅ Narration generated: {AUDIO_PATH} ({AUDIO_PATH.stat().st_size} bytes)")
+        print(f"   OK Narration generated: {AUDIO_PATH.name} ({AUDIO_PATH.stat().st_size} bytes)")
         return True
     except subprocess.TimeoutExpired:
-        print("   ❌ edge-tts timed out")
+        print("   FAIL edge-tts timed out")
         return False
     except Exception as e:
-        print(f"   ❌ Error generating narration: {e}")
+        print(f"   FAIL Error generating narration: {e}")
         return False
 
 
 def get_narration_duration():
-    print("\n⏱️ Checking narration duration...")
+    """Measure narration.mp3 duration via ffprobe, then mutagen, then word-count estimate."""
+    print("\nChecking narration duration...")
+
+    # 1) ffprobe
     try:
         result = subprocess.run(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -115,20 +133,52 @@ def get_narration_duration():
         )
         if result.returncode == 0:
             duration = float(result.stdout.strip())
-            print(f"   Narration duration: {duration:.2f}s")
+            print(f"   Narration duration (ffprobe): {duration:.3f}s")
             return duration
     except Exception as e:
-        print(f"   ⚠️ Could not get audio duration via ffprobe: {e}")
+        print(f"   WARN ffprobe failed: {e}")
 
+    # 2) mutagen
+    try:
+        import mutagen
+        audio = mutagen.File(str(AUDIO_PATH))
+        if audio is not None and audio.info.length:
+            print(f"   Narration duration (mutagen): {audio.info.length:.3f}s")
+            return audio.info.length
+    except ImportError:
+        print("   WARN mutagen not installed (pip install mutagen)")
+    except Exception as e:
+        print(f"   WARN mutagen failed: {e}")
+
+    # 3) word-count estimate
     text = load_roteiro()["text"]
     word_count = len(re.findall(r'\b\w+\b', text))
-    estimated_duration = (word_count / 150) * 60
-    print(f"   Estimated duration (word-based): {estimated_duration:.2f}s")
-    return estimated_duration
+    estimated = (word_count / 150) * 60
+    print(f"   Estimated duration (word-based): {estimated:.2f}s")
+    return estimated
+
+
+def update_root_tsx_duration(duration):
+    """Auto-sync narrationTotalDuration in src/Root.tsx on every run."""
+    print(f"\nSyncing narrationTotalDuration = {duration:.3f}s into src/Root.tsx...")
+    with open(ROOT_TS_PATH, "r", encoding="utf-8") as f:
+        content = f.read()
+
+    # Match the whole line so repeated runs never accumulate comments
+    pattern = r"const narrationTotalDuration = [\d.]+[^\n]*"
+    replacement = f"const narrationTotalDuration = {duration:.3f};  // Auto-synced from narration.mp3"
+    new_content = re.sub(pattern, replacement, content, count=1)
+
+    if new_content != content:
+        with open(ROOT_TS_PATH, "w", encoding="utf-8") as f:
+            f.write(new_content)
+        print(f"   OK Updated narrationTotalDuration to {duration:.3f}")
+    else:
+        print("   WARN Could not find narrationTotalDuration line - update src/Root.tsx manually")
 
 
 def generate_captions(roteiro, duration):
-    print("\n📝 Generating captions.json...")
+    print("\nGenerating captions.json...")
 
     text = roteiro["text"]
     words = re.findall(r'\b\w+\b', text)
@@ -139,15 +189,12 @@ def generate_captions(roteiro, duration):
     captions = []
     current_time = 0.0
     for word in words:
-        word_start = current_time
-        word_end = current_time + word_duration
-
         captions.append({
             "word": word,
-            "start": round(word_start * 1000),
-            "end": round(word_end * 1000)
+            "start": round(current_time * 1000),
+            "end": round((current_time + word_duration) * 1000)
         })
-        current_time = word_end
+        current_time += word_duration
 
     if captions:
         captions[-1]["end"] = round(duration * 1000)
@@ -155,339 +202,298 @@ def generate_captions(roteiro, duration):
     with open(CAPTIONS_PATH, "w", encoding="utf-8") as f:
         json.dump(captions, f, ensure_ascii=False, indent=2)
 
-    print(f"   ✅ Captions generated: {len(captions)} words, saved to {CAPTIONS_PATH}")
+    print(f"   OK Captions generated: {len(captions)} words -> {CAPTIONS_PATH.name}")
     return True
 
 
-def download_image(url, output_path, index):
-    print(f"   📥 Downloading image {index}: {url[:100]}...")
+# ============================================================
+# HTTP helpers
+# ============================================================
+
+def fetch_json(url, headers, timeout=30):
+    """GET a JSON API. Returns (data, err) where err is None|'ratelimited'|'error'."""
+    import random
+    for attempt in range(2):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8")), None
+        except urllib.error.HTTPError as e:
+            if e.code == 429 and attempt == 0:
+                jitter = random.uniform(2, 5)
+                wait = RATE_LIMIT_WAIT + jitter
+                print(f"      WARN rate limited (429); one retry in {wait:.1f}s...")
+                time.sleep(wait)
+                continue
+            print(f"      FAIL HTTP {e.code}: {url[:90]}")
+            return None, "error"
+        except Exception as e:
+            print(f"      FAIL request error: {e}")
+            return None, "error"
+    return None, "ratelimited"
+
+
+def fetch_image_bytes(url):
+    """Download raw image bytes. Returns bytes or None."""
+    host = urllib.parse.urlparse(url).netloc.lower()
+    headers = {"User-Agent": USER_AGENT, "Accept": "image/*,*/*;q=0.8"}
+    if "wikimedia" in host:
+        headers["Referer"] = "https://commons.wikimedia.org/"
     try:
-        host = urllib.parse.urlparse(url).netloc
-        headers = WIKIMEDIA_HEADERS if "wikimedia" in host else BROWSER_HEADERS
         req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=120) as response:
-            if response.status == 200:
-                image_data = response.read()
-                with open(output_path, "wb") as f:
-                    f.write(image_data)
-                print(f"      ✅ Saved: {output_path.name} ({len(image_data)} bytes)")
-                return True
+        with urllib.request.urlopen(req, timeout=60) as response:
+            data = response.read(MAX_BYTES + 1)
+            if len(data) > MAX_BYTES:
+                print("      FAIL image too large (>30 MB)")
+                return None
+            if len(data) < MIN_BYTES:
+                print(f"      FAIL image too small ({len(data)} bytes)")
+                return None
+            return data
     except Exception as e:
-        print(f"      ❌ Failed: {e}")
+        print(f"      FAIL download error: {e}")
+        return None
+
+
+# ============================================================
+# Image sources: Openverse (primary) + Wikimedia Commons (fallback)
+# ============================================================
+
+def openverse_candidates(query):
+    """Return a list of candidate image URLs from the Openverse API (no API key).
+
+    One request per query: the response already carries width/height, so we
+    filter small images client-side instead of making a second API call.
+    """
+    print(f"      Openverse search: '{query}'")
+    time.sleep(API_DELAY)
+
+    params = {"q": query}
+    params.update(OPENVERSE_PARAMS)
+    url = OPENVERSE_URL + "?" + urllib.parse.urlencode(params)
+    data, err = fetch_json(url, {"User-Agent": USER_AGENT})
+
+    candidates = []
+    if data:
+        for r in data.get("results", []):
+            u = r.get("url")
+            if not u:
+                continue
+            # Client-side size check using the dimensions Openverse reports
+            w = r.get("width") or 0
+            if w and w < MIN_WIDTH:
+                continue
+            candidates.append(u)
+
+    # De-duplicate while preserving order
+    candidates = list(dict.fromkeys(candidates))
+    print(f"      Openverse: {len(candidates)} candidate URLs (>= {MIN_WIDTH}px)")
+    return candidates
+
+
+def wikimedia_candidates(query):
+    """Return a list of candidate image URLs from Wikimedia Commons."""
+    print(f"      Wikimedia Commons search: '{query}'")
+    time.sleep(API_DELAY)
+    headers = {"User-Agent": USER_AGENT}
+
+    search_params = {
+        "action": "query", "format": "json", "list": "search",
+        "srsearch": query, "srlimit": 8, "srnamespace": 6,
+    }
+    url = WIKIMEDIA_API + "?" + urllib.parse.urlencode(search_params)
+    data, err = fetch_json(url, headers)
+
+    # Commons search sometimes answers "cirrussearch-too-busy-error":
+    # one short bounded retry, never a 60s loop
+    if data and "error" in data:
+        code = data["error"].get("code", "?")
+        print(f"      WARN Commons busy ({code}); one retry in {RATE_LIMIT_WAIT}s...")
+        time.sleep(RATE_LIMIT_WAIT)
+        data, err = fetch_json(url, headers)
+    if not data:
+        return []
+
+    titles = [
+        r["title"] for r in data.get("query", {}).get("search", [])
+        if Path(r["title"]).suffix.lower() in ALLOWED_EXTS
+    ]
+    if not titles:
+        print("      Wikimedia: no image-file titles in results")
+        return []
+
+    info_params = {
+        "action": "query", "format": "json",
+        "titles": "|".join(titles[:8]),
+        "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": 1080,
+    }
+    url = WIKIMEDIA_API + "?" + urllib.parse.urlencode(info_params)
+    data, err = fetch_json(url, headers)
+    if not data:
+        return []
+
+    candidates = []
+    for page in data.get("query", {}).get("pages", {}).values():
+        info = page.get("imageinfo", [])
+        if not info:
+            continue
+        ii = info[0]
+        mime = ii.get("mime", "")
+        if mime and not mime.startswith("image/"):
+            continue
+        # Original must be at least MIN_WIDTH (thumb is 1080px when possible)
+        width = ii.get("width") or 0
+        if width and width < MIN_WIDTH:
+            continue
+        u = ii.get("thumburl") or ii.get("url")
+        if u:
+            candidates.append(u)
+
+    candidates = list(dict.fromkeys(candidates))
+    print(f"      Wikimedia: {len(candidates)} candidate URLs")
+    return candidates
+
+
+def save_validated_scene(data, output_path):
+    """Validate with Pillow and save as RGB JPEG. Returns True on success."""
+    try:
+        img = Image.open(BytesIO(data))
+        img.load()
+    except Exception as e:
+        print(f"      FAIL not a readable image: {e}")
+        return False
+
+    if img.width < MIN_WIDTH:
+        print(f"      FAIL width {img.width}px < {MIN_WIDTH}px")
+        return False
+
+    h = md5(data).hexdigest()
+    if h in seen_hashes:
+        print(f"      FAIL duplicate image (MD5 {h[:8]} already used in this video)")
+        return False
+
+    tmp_path = output_path.with_suffix(".tmp")
+    try:
+        rgb = img.convert("RGB")
+        rgb.save(tmp_path, "JPEG", quality=90)
+        tmp_path.replace(output_path)
+    except Exception as e:
+        print(f"      FAIL saving JPEG: {e}")
+        if tmp_path.exists():
+            tmp_path.unlink(missing_ok=True)
+        return False
+
+    seen_hashes.add(h)
+    print(f"      OK saved {output_path.name} ({img.width}x{img.height}, md5 {h[:8]})")
+    return True
+
+
+def download_scene(index, query, output_path):
+    """Try every candidate (Openverse first, then Wikimedia) until one validates."""
+    for url in openverse_candidates(query) + wikimedia_candidates(query):
+        if url in seen_urls:
+            continue
+        print(f"   Downloading image {index}: {url[:95]}")
+        data = fetch_image_bytes(url)
+        if data and save_validated_scene(data, output_path):
+            seen_urls.add(url)
+            return True
+        time.sleep(DOWNLOAD_DELAY)
     return False
 
 
-def convert_to_jpg(input_path, output_path):
-    try:
-        cmd = [
-            "ffmpeg", "-v", "quiet", "-i", str(input_path),
-            "-q:v", "2",
-            "-y",
-            str(output_path)
-        ]
-        result = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-        if result.returncode == 0 and output_path.exists():
-            import imghdr
-            if imghdr.what(output_path) == "jpeg":
-                print(f"      ✅ Converted to JPG: {output_path.name}")
-                return True
-            else:
-                print(f"      ⚠️ Output not JPEG: {imghdr.what(output_path)}")
-                return False
-        else:
-            print(f"      ❌ ffmpeg failed")
-            return False
-    except Exception as e:
-        print(f"      ❌ Error converting to JPG: {e}")
-    return False
-
-
-def get_wikimedia_image_url(query):
-    """Get the direct URL of a Wikimedia Commons image matching the query."""
-    # Step 1: Search for files matching the query
-    search_url = (
-        "https://commons.wikimedia.org/w/api.php"
-        "?action=query"
-        "&format=json"
-        "&list=search"
-        f"&srsearch={urllib.parse.quote(query)}"
-        "&srlimit=5"
-        "&srnamespace=6"  # File namespace
-    )
-
-    try:
-        req = urllib.request.Request(search_url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=30) as response:
-            data = json.loads(response.read().decode())
-    except Exception as e:
-        print(f"   ⚠️ Wikimedia search failed for '{query}': {e}")
-        return None
-
-    search_results = data.get("query", {}).get("search", [])
-    if not search_results:
-        return None
-
-    # Step 2: Get image info for each result to find a usable URL
-    titles = "|".join(r["title"] for r in search_results[:5])
-    info_url = (
-        "https://commons.wikimedia.org/w/api.php"
-        "?action=query"
-        "&format=json"
-        f"&titles={urllib.parse.quote(titles)}"
-        "&prop=imageinfo"
-        "&iiprop=url|size"
-        "&iiurlwidth=1080"
-    )
-
-    try:
-        req = urllib.request.Request(info_url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=30) as response:
-            file_data = json.loads(response.read().decode())
-    except Exception as e:
-        print(f"   ⚠️ Wikimedia image info failed: {e}")
-        return None
-
-    pages = file_data.get("query", {}).get("pages", {})
-    for page_info in pages.values():
-        imageinfo = page_info.get("imageinfo", [])
-        if imageinfo:
-            url = imageinfo[0].get("thumburl") or imageinfo[0].get("url")
-            if url:
-                return url
-
-    return None
-
-
-def download_from_pollinations(query, output_path, index):
-    """Fallback: generate an image via Pollinations.ai."""
-    pollinations_url = (
-        f"https://image.pollinations.ai/prompt/"
-        f"{urllib.parse.quote(query)}"
-        f"?width=1080&height=1920"
-    )
-    return download_image(pollinations_url, output_path, index)
-
-
-def download_images_from_wikimedia(roteiro):
-    print("\n📸 Downloading 8 images from Wikimedia Commons...")
+def download_all_images(roteiro):
+    print("\nDownloading 8 images (Openverse primary + Wikimedia Commons fallback)...")
 
     queries = roteiro["image_queries"]
-    successful = 0
+    pattern = roteiro.get("output_image_pattern", "scene{N}.jpg")
 
-    # Track already-downloaded URLs and image hashes to prevent duplicates
-    seen_urls = set()
-    seen_hashes = set()
-
-    # Load previously seen hashes from any existing scene images
-    for i in range(1, 9):
-        p = IMAGES_DIR / roteiro["output_image_pattern"].replace("{N}", str(i))
-        if p.exists():
-            import hashlib
-            h = hashlib.md5(p.read_bytes()).hexdigest()
-            seen_hashes.add(h)
-
+    failed = []
     for i, query in enumerate(queries, 1):
-        output_path = IMAGES_DIR / roteiro["output_image_pattern"].replace("{N}", str(i))
+        output_path = IMAGES_DIR / pattern.replace("{N}", str(i))
+        print(f"\n   Scene {i}: '{query}'")
+        if not download_scene(i, query, output_path):
+            failed.append((i, query, output_path))
+        time.sleep(DOWNLOAD_DELAY)
 
-        # Determine candidate images from Wikimedia first
-        url = None
+    # One bounded retry pass for scenes that failed
+    if failed:
+        print(f"\n   Retrying {len(failed)} failed scene(s) once...")
+        time.sleep(5)
+        still_failed = []
+        for i, query, output_path in failed:
+            print(f"\n   Scene {i} (retry): '{query}'")
+            if not download_scene(i, query, output_path):
+                still_failed.append((i, query))
+        failed = still_failed
 
-        # Try Wikimedia Commons first with rate limiting
-        candidates = get_wikimedia_image_url(query)
-        if candidates:
-            # Pick a candidate not yet used in this run
-            for c in candidates:
-                if c not in seen_urls:
-                    url = c
-                    seen_urls.add(url)
-                    break
-
-        if url:
-            if download_image(url, output_path, i):
-                # Record the hash so we won't duplicate it
-                import hashlib
-                h = hashlib.md5(open(url, 'rb').read()).hexdigest() if False else None
-                # Compute hash from downloaded file
-                with open(output_path, "rb") as f:
-                    h = hashlib.md5(f.read()).hexdigest()
-                seen_hashes.add(h)
-                successful += 1
-                time.sleep(DOWNLOAD_DELAY)
-                continue
-        else:
-            print(f"   ⚠️ No Wikimedia result for '{query}'")
-
-        # Fallback to Openverse if Wikimedia fails completely
-        if not url:
-            print(f"   ℹ️ Trying Openverse fallback for '{query}'...")
-            openverse_url = OPENBASE_URL + urllib.parse.quote(query)
-            try:
-                req = urllib.request.Request(openverse_url, headers=WIKIMEDIA_HEADERS)
-                with urllib.request.urlopen(req, timeout=30) as response:
-                    data = json.loads(response.read().decode())
-                if "results" in data and len(data["results"]) > 0:
-                    first_result = data["results"][0]
-                    # Openverse returns url directly at result["url"], not nested under image
-                    image_url = first_result.get("url") or first_result.get("image", {}).get("url")
-                    if image_url and image_url not in seen_urls:
-                        url = image_url
-                        seen_urls.add(url)
-            except Exception as e:
-                print(f"   ❌ Openverse fallback failed: {e}")
-
-        if url:
-            if download_image(url, output_path, i):
-                # Record the hash so we won't duplicate it
-                with open(output_path, "rb") as f:
-                    h = hashlib.md5(f.read()).hexdigest()
-                seen_hashes.add(h)
-                successful += 1
-                time.sleep(DOWNLOAD_DELAY)
-                continue
-
-        print(f"   ❌ Failed to get image {i} for query '{query}'")
-
-    print(f"   ✅ Downloaded {successful}/8 images successfully")
-    return successful >= 4
+    success = 8 - len(failed)
+    print(f"\n   Downloaded {success}/8 images successfully")
+    if failed:
+        for i, query in failed:
+            print(f"   MISSING scene{i}.jpg for query '{query}'")
+    return success == 8
 
 
-def convert_all_to_jpg():
-    print("\n🔄 Converting all images to JPG format...")
-
-    if not IMAGES_DIR.exists():
-        IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-        return True
-
-    # For each slot 1-8, ensure a valid JPG exists
+def validate_final_images():
+    """Final check: 8 RGB JPEGs, width >= 800px, all unique."""
+    print("\nValidating final images...")
+    valid = 0
+    final_hashes = set()
+    duplicates = []
     for slot in range(1, 9):
-        target_path = IMAGES_DIR / f"scene{slot}.jpg"
+        path = IMAGES_DIR / f"scene{slot}.jpg"
+        try:
+            with Image.open(path) as img:
+                is_jpeg = img.format == "JPEG"
+                is_rgb = img.mode == "RGB"
+                wide_enough = img.width >= MIN_WIDTH
+                w, h = img.size
+            if is_jpeg and is_rgb and wide_enough:
+                valid += 1
+                fh = md5(path.read_bytes()).hexdigest()
+                if fh in final_hashes:
+                    duplicates.append(slot)
+                final_hashes.add(fh)
+                print(f"   OK scene{slot}.jpg  {w}x{h}  md5 {fh[:8]}")
+            else:
+                print(f"   FAIL scene{slot}.jpg jpeg={is_jpeg} rgb={is_rgb} width={img.width}")
+        except FileNotFoundError:
+            print(f"   FAIL scene{slot}.jpg missing")
+        except Exception as e:
+            print(f"   FAIL scene{slot}.jpg could not be opened: {e}")
 
-        # Check if target already exists and is a valid JPEG
-        import imghdr
-        if target_path.exists() and imghdr.what(target_path) == "jpeg":
-            continue  # Already OK
+    if duplicates:
+        print(f"   FAIL duplicate images detected in scenes: {duplicates}")
 
-        # Find any image file to convert to this slot
-        found = False
-        image_extensions = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff", ".tif"}
-        for file in IMAGES_DIR.iterdir():
-            if not file.is_file():
-                continue
-            if file.suffix.lower() not in image_extensions:
-                continue
-            # Skip the target itself
-            if file.resolve() == target_path.resolve():
-                continue
-
-            # Try to convert this file to the target slot
-            if convert_to_jpg(file, target_path):
-                try:
-                    file.unlink()
-                except OSError:
-                    pass
-                found = True
-                break
-
-        if not found:
-            print(f"   ❌ Could not find image to convert for scene{slot}.jpg")
-            return False
-
-    print(f"   ✅ All 8 scenes converted to valid JPG")
-    return True
+    print(f"   {valid}/8 valid images")
+    return valid == 8 and not duplicates
 
 
 def run_remotion_bundle():
-    print("\n⚙️ Running npx remotion bundle src/index.ts...")
+    print("\nRunning npx remotion bundle src/index.ts...")
 
-    npx_cmd = "npx.cmd"
-    cmd = [npx_cmd, "remotion", "bundle", "src/index.ts"]
+    cmd = ["npx.cmd", "remotion", "bundle", "src/index.ts"]
     result = subprocess.run(
-        cmd,
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=300,
-        shell=True
+        cmd, cwd=PROJECT_ROOT, capture_output=True, text=True,
+        timeout=300, shell=True
     )
 
     if result.returncode == 0:
-        print("   ✅ Remotion bundle completed successfully")
+        print("   OK Remotion bundle completed successfully")
         return True
-    else:
-        print("   ❌ Remotion bundle failed:")
-        out = result.stdout or ""
-        err = result.stderr or ""
-        print(f"      stdout: {out[-300:] if len(out) > 300 else out}")
-        print(f"      stderr: {err[-300:] if len(err) > 300 else err}")
-        return False
-
-
-def git_operations():
-    print("\n🚀 Running git operations...")
-
-    result = subprocess.run(
-        ["git", "status", "--porcelain"],
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=30
-    )
-
-    if not result.stdout.strip():
-        print("   ℹ️ No changes to commit")
-        return True
-
-    # Git add
-    result_add = subprocess.run(
-        ["git", "add", "."],
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=30
-    )
-    if result_add.returncode != 0:
-        print(f"   ❌ git add failed: {result_add.stderr}")
-        return False
-    print("   ✅ git add completed")
-
-    # Git commit
-    commit_msg = "feat: generate definitive English short - Victor Lustig story"
-    result_commit = subprocess.run(
-        ["git", "commit", "-m", commit_msg],
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=30
-    )
-    if result_commit.returncode != 0:
-        if "nothing to commit" in result_commit.stderr.lower():
-            print("   ℹ️ Nothing new to commit")
-        else:
-            print(f"   ❌ git commit failed: {result_commit.stderr}")
-            return False
-    else:
-        print(f"   ✅ git committed")
-
-    # Git push
-    result_push = subprocess.run(
-        ["git", "push", "origin", "main"],
-        cwd=PROJECT_ROOT,
-        capture_output=True,
-        text=True,
-        timeout=60
-    )
-    if result_push.returncode == 0:
-        print("   ✅ git push completed successfully")
-        return True
-    else:
-        print(f"   ⚠️ git push failed: {result_push.stderr}")
-        return True  # Work is complete even if push fails
+    out = result.stdout or ""
+    err = result.stderr or ""
+    print("   FAIL Remotion bundle failed:")
+    print(f"      stdout: {out[-500:]}")
+    print(f"      stderr: {err[-500:]}")
+    return False
 
 
 def main():
     try:
-        sys.stdout.reconfigure(encoding='utf-8')
-        sys.stderr.reconfigure(encoding='utf-8')
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
     except AttributeError:
         pass
 
@@ -496,103 +502,46 @@ def main():
     print("=" * 60)
 
     roteiro = load_roteiro()
-    print(f"\n📋 Loaded roteiro.json with {roteiro['scene_count']} scenes")
+    print(f"\nLoaded roteiro.json with {roteiro['scene_count']} scenes")
 
     # Step 1: Clear public/images/
     clear_public_images()
 
     # Step 2: Generate English narration
     if not generate_narration(roteiro):
-        print("\n❌ Failed to generate narration. Aborting.")
+        print("\nFAILED: narration generation failed. Aborting.")
         return False
 
-    # Step 3: Get narration duration
+    # Step 3: Measure duration and auto-sync src/Root.tsx
     duration = get_narration_duration()
+    update_root_tsx_duration(duration)
 
     # Step 4: Generate captions.json
     if not generate_captions(roteiro, duration):
-        print("\n⚠️ Warning: captions generation had issues")
+        print("\nWARN captions generation had issues")
 
-    # Step 5: Download 8 images
-    if not download_images_from_wikimedia(roteiro):
-        print("\n⚠️ Warning: Image download had issues, but continuing...")
+    # Step 5: Download + validate 8 images
+    if not download_all_images(roteiro):
+        print("\nWARN some images could not be downloaded - check the list above")
 
-    # Step 6: Convert all images to JPG
-    if not convert_all_to_jpg():
-        print("\n⚠️ Warning: Image conversion had issues")
-
-    # Verify images
-    import imghdr, shutil
-    from pathlib import Path
-
-    # For each slot 1-8, ensure a valid JPG exists
-    all_ok = True
-    for slot in range(1, 9):
-        target_path = IMAGES_DIR / f"scene{slot}.jpg"
-
-        # Check if target exists and is valid JPEG
-        if target_path.exists() and imghdr.what(target_path) == "jpeg":
-            continue  # Already OK
-
-        # Find any image file to fill this slot
-        found = False
-        image_extensions = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tiff", ".tif"}
-        for file in IMAGES_DIR.iterdir():
-            if not file.is_file():
-                continue
-            if file.suffix.lower() not in image_extensions:
-                continue
-            # Skip target itself
-            if file.resolve() == target_path.resolve():
-                continue
-            # Try to copy if already valid JPEG
-            if file.suffix.lower() == ".jpg" and imghdr.what(file) == "jpeg":
-                try:
-                    shutil.copy2(file, target_path)
-                    found = True
-                except OSError:
-                    pass
-            # Try to convert
-            elif convert_to_jpg(file, target_path):
-                try:
-                    file.unlink()
-                except OSError:
-                    pass
-                found = True
-
-        if not found:
-            print(f"   ❌ Could not fill scene{slot}.jpg")
-            all_ok = False
-
-    # Validate all 8 are valid JPGs
-    valid_count = 0
-    for slot in range(1, 9):
-        f = IMAGES_DIR / f"scene{slot}.jpg"
-        if f.exists() and imghdr.what(f) == "jpeg":
-            valid_count += 1
-
-    if valid_count == 8:
-        print("   ✅ All 8 images are valid JPG format")
-        return True
-    else:
-        print(f"   ❌ {8 - valid_count} images are not valid JPGs")
-        return all_ok
+    # Step 6: Final validation (RGB JPEG, width >= 800, no duplicates)
+    images_ok = validate_final_images()
 
     # Step 7: Run remotion bundle
-    if not run_remotion_bundle():
-        print("\n⚠️ Warning: remotion bundle had issues")
+    bundle_ok = run_remotion_bundle()
 
-    # Step 8: Git operations
-    git_success = git_operations()
+    # Step 8: No git operations - the user reviews public/images first
+    print("\nNOT pushing to GitHub - review public/images first, then run:")
+    print("   git add . && git commit -m '...' && git push origin main")
 
     print("\n" + "=" * 60)
-    if git_success:
-        print("     ✅ FACTORY COMPLETED SUCCESSFULLY")
+    if images_ok and bundle_ok:
+        print("     FACTORY COMPLETED SUCCESSFULLY")
     else:
-        print("     ⚠️ FACTORY COMPLETED WITH WARNINGS")
+        print("     FACTORY COMPLETED WITH WARNINGS (see above)")
     print("=" * 60)
 
-    return git_success
+    return images_ok and bundle_ok
 
 
 if __name__ == "__main__":
