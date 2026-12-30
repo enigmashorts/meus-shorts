@@ -5,7 +5,6 @@ import {
   staticFile,
   Audio,
   interpolate,
-  seq,
 } from "remotion";
 import captionsData from "../public/captions.json";
 
@@ -21,7 +20,7 @@ interface WordBoundary {
 const words: WordBoundary[] = captionsData;
 
 // ==========================================
-// SCENE TIMESTAMPS from overview-effect.json
+// SCENE TIMESTAMPS
 // ==========================================
 const SCENES = [
   { id: 1, start: 0.0, end: 4.7, component: "EarthFromSpace" },
@@ -35,583 +34,360 @@ const SCENES = [
 ];
 
 // ==========================================
-// SUBTITLE GROUPING: 2-3 words per block
-// ==========================================
-interface WordGroup {
-  words: WordBoundary[];
-  start: number;
-  end: number;
-}
-
-const wordGroups: WordGroup[] = (() => {
-  const groups: WordGroup[] = [];
-  for (let i = 0; i < words.length; i += 2) {
-    const groupWords = words.slice(i, i + 2);
-    // If the next word is very short or it's the last word, add it to this group
-    if (words[i + 2] && (words[i + 2].word.length <= 3 || i + 3 === words.length)) {
-      groupWords.push(words[i + 2]);
-      i++;
-    }
-    groups.push({
-      words: groupWords,
-      start: groupWords[0].start,
-      end: groupWords[groupWords.length - 1].end,
-    });
-  }
-  return groups;
-})();
-
-// ==========================================
 // STYLE CONSTANTS
 // ==========================================
 const FONT_FAMILY = "Arial Black, Arial, sans-serif";
-const ACTIVE_WORD_COLOR = "#FFD700"; // Bright yellow for active words
-const INACTIVE_WORD_COLOR = "#FFFFFF"; // Bold white
-const OUTLINE_COLOR = "#000000";
-const SHADOW_COLOR = "rgba(0, 0, 0, 0.95)";
-
-function easeOutBack(t: number): number {
-  const c1 = 1.70158;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-}
+const ACTIVE_WORD_COLOR = "#FFD700";
+const CAPTION_OFFSET_MS = -150;
 
 // ==========================================
-// SVG COMPONENTS
+// ENHANCED PROCEDURAL BACKGROUND & STARS
+// ==========================================
+const ParallaxStarField: React.FC<{ frame: number }> = ({ frame }) => {
+  return (
+    <>
+      {[...Array(90)].map((_, i) => {
+        const speed = 0.2 + (i % 5) * 0.15;
+        const x = ((i * 137) + frame * speed * 0.3) % 1080;
+        const y = (i * 271) % 1920;
+        const size = Math.max(0.8, (i * 3) % 2.5);
+        const opacity = 0.2 + Math.sin(frame * 0.05 + i) * 0.3;
+        return (
+          <circle
+            key={i}
+            cx={x}
+            cy={y}
+            r={size}
+            fill={i % 3 === 0 ? "#60a5fa" : i % 7 === 0 ? "#fde047" : "#ffffff"}
+            opacity={Math.max(0.1, opacity)}
+          />
+        );
+      })}
+    </>
+  );
+};
+
+const BackgroundGradient: React.FC<{ frame: number }> = ({ frame }) => (
+  <div
+    style={{
+      position: "absolute",
+      inset: 0,
+      background: "radial-gradient(circle at 50% 45%, #1e293b 0%, #0f172a 50%, #020617 100%)",
+    }}
+  >
+    <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}>
+      <ParallaxStarField frame={frame} />
+      {/* Vignette overlay */}
+      <rect width="1080" height="1920" fill="url(#vignetteGrad)" />
+      <defs>
+        <radialGradient id="vignetteGrad" cx="50%" cy="50%" r="70%">
+          <stop offset="40%" stopColor="#000000" stopOpacity="0" />
+          <stop offset="100%" stopColor="#020617" stopOpacity="0.85" />
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+);
+
+// ==========================================
+// SCENE COMPONENTS WITH ENHANCED PROCEDURAL ART
 // ==========================================
 
-// EarthFromSpace - Rotating blue marble Earth against starry deep space with atmospheric glow
-const EarthFromSpace: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = frame / fps / SCENES[0].end; // 0 to 1 over scene duration
-  const rotation = progress * 360; // Full rotation over scene
+const EarthFromSpace: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const scale = interpolate(sceneProgress, [0, 1], [1, 1.08], { extrapolateRight: "clamp" });
+  const rot = frame * 0.15;
 
   return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#030712" }}>
-      {/* Starfield */}
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, transform: `scale(${scale})` }}>
         <defs>
-          <radialGradient id="earthGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1e3a5f" stopOpacity="0.6" />
-            <stop offset="70%" stopColor="#0c1d2e" stopOpacity="0" />
+          <radialGradient id="earthGrad" cx="40%" cy="40%" r="60%">
+            <stop offset="0%" stopColor="#38bdf8" />
+            <stop offset="40%" stopColor="#0284c7" />
+            <stop offset="80%" stopColor="#0369a1" />
+            <stop offset="100%" stopColor="#0c4a6e" />
           </radialGradient>
           <radialGradient id="atmosphereGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#4a9eff" stopOpacity="0.4" />
-            <stop offset="60%" stopColor="#1e5aa0" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#0c1d2e" stopOpacity="0" />
+            <stop offset="70%" stopColor="#38bdf8" stopOpacity="0" />
+            <stop offset="92%" stopColor="#38bdf8" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#7dd3fc" stopOpacity="0.8" />
           </radialGradient>
+          <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="18" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
         </defs>
-        {/* Stars */}
-        {[...Array(200)].map((_, i) => (
-          <circle
-            key={i}
-            cx={(i * 73) % 1080}
-            cy={(i * 127) % 1920}
-            r={Math.max(0.5, (i * 3) % 2.5)}
-            fill="white"
-            opacity={(i * 17) % 100 / 100}
-            style={{
-              animation: `twinkle ${2 + (i % 4)}s ease-in-out infinite`,
-              animationDelay: `${(i * 13) % 5}s`,
-            }}
-          />
-        ))}
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            @keyframes twinkle {
-              0%, 100% { opacity: 0.3; }
-              50% { opacity: 1; }
-            }
-          `
-        }} />
-        {/* Atmospheric glow */}
-        <circle cx="540" cy="960" r="520" fill="url(#atmosphereGlow)" />
-        {/* Earth */}
-        <g style={{ transform: `rotate(${rotation}deg)`, transformOrigin: "540px 960px" }}>
-          {/* Earth base */}
-          <circle cx="540" cy="960" r="450" fill="#0d2d4a" />
-          {/* Oceans */}
-          <ellipse cx="540" cy="960" rx="420" ry="400" fill="#0c3d6b" />
-          {/* Continents - simplified */}
-          <path d="M300,800 Q350,750 420,780 Q480,740 520,790 Q580,730 620,785 Q680,740 720,800 Q750,850 700,920 Q650,980 600,950 Q550,1000 500,970 Q450,1020 400,980 Q350,1030 300,960 Q250,900 280,840 Z" fill="#1a5c2e" opacity="0.9" />
-          <path d="M580,850 Q620,820 670,840 Q700,800 720,830 Q740,860 710,900 Q680,940 640,910 Q600,960 580,920 Z" fill="#1a5c2e" opacity="0.8" />
-          <path d="M400,1100 Q450,1080 500,1100 Q540,1060 560,1110 Q580,1140 550,1180 Q500,1200 460,1170 Q420,1210 390,1150 Z" fill="#1a5c2e" opacity="0.7" />
-          {/* Clouds */}
-          <ellipse cx="400" cy="750" rx="120" ry="40" fill="white" opacity="0.3" filter="blur(8px)" />
-          <ellipse cx="650" cy="1050" rx="150" ry="50" fill="white" opacity="0.25" filter="blur(10px)" />
-          <ellipse cx="300" cy="1100" rx="100" ry="35" fill="white" opacity="0.2" filter="blur(6px)" />
+
+        {/* Multi-layered planet glow */}
+        <circle cx="540" cy="960" r="465" fill="none" stroke="#38bdf8" strokeWidth="8" opacity="0.3" filter="url(#glowFilter)" />
+        <circle cx="540" cy="960" r="455" fill="none" stroke="#7dd3fc" strokeWidth="3" opacity="0.6" />
+
+        {/* Orbital rings */}
+        <g transform={`rotate(${rot * 0.5}, 540, 960)`}>
+          <ellipse cx="540" cy="960" rx="580" ry="190" fill="none" stroke="#38bdf8" strokeWidth="2.5" opacity="0.4" strokeDasharray="12 8" />
+          <ellipse cx="540" cy="960" rx="640" ry="210" fill="none" stroke="#fde047" strokeWidth="1.5" opacity="0.25" />
         </g>
-        {/* Rim light */}
-        <circle cx="540" cy="960" r="455" fill="none" stroke="#4a9eff" strokeWidth="3" opacity="0.5" filter="blur(4px)" />
+
+        {/* Base Planet */}
+        <circle cx="540" cy="960" r="450" fill="url(#earthGrad)" filter="url(#glowFilter)" />
+
+        {/* Subtle procedural continents */}
+        <g transform={`rotate(${rot}, 540, 960)}`} opacity="0.85">
+          <path d="M380,800 Q480,720 580,780 Q680,700 760,820 Q730,960 600,1020 Q480,1050 390,920 Z" fill="#15803d" opacity="0.75" />
+          <path d="M450,1100 Q550,1050 650,1120 Q620,1280 480,1250 Z" fill="#166534" opacity="0.7" />
+          <path d="M680,750 Q750,700 800,800 Q780,900 700,850 Z" fill="#15803d" opacity="0.7" />
+        </g>
+
+        {/* Atmosphere Overlay */}
+        <circle cx="540" cy="960" r="450" fill="url(#atmosphereGlow)" />
       </svg>
     </div>
   );
 };
 
-// FragileBlueMarble - Close-up of Earth showing continents and swirling clouds
-const FragileBlueMarble: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[1].start) / (SCENES[1].end - SCENES[1].start);
-  const cloudOffset = progress * 50;
+const FragileBlueMarble: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const yShift = interpolate(sceneProgress, [0, 1], [-30, 30], { extrapolateRight: "clamp" });
+  const rot = frame * 0.2;
 
   return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#020617" }}>
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, transform: `translateY(${yShift}px)` }}>
         <defs>
-          <radialGradient id="marbleGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1e4d7a" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#020617" stopOpacity="0" />
+          <radialGradient id="marbleGrad" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stopColor="#60a5fa" />
+            <stop offset="50%" stopColor="#2563eb" />
+            <stop offset="90%" stopColor="#1d4ed8" />
+            <stop offset="100%" stopColor="#1e3a8a" />
+          </radialGradient>
+          <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="60%" stopColor="#f59e0b" stopOpacity="0" />
+            <stop offset="100%" stopColor="#fbbf24" stopOpacity="0.35" />
           </radialGradient>
         </defs>
-        {/* Close-up Earth */}
-        <circle cx="540" cy="960" r="500" fill="url(#marbleGlow)" />
-        <circle cx="540" cy="960" r="480" fill="#08305a" />
-        {/* Detailed continents */}
-        <g style={{ transform: `translate(0, ${Math.sin(progress * Math.PI * 2) * 5}px)` }}>
-          {/* Americas */}
-          <path d="M200,600 Q280,550 350,580 Q400,540 440,600 Q480,550 520,620 Q560,560 580,650 Q620,600 650,700 Q700,750 650,850 Q600,920 550,900 Q500,960 450,920 Q400,980 360,940 Q300,960 260,880 Q220,820 200,750 Q180,680 200,600 Z" fill="#1a6b2e" />
-          <path d="M200,600 Q280,550 350,580 Q400,540 440,600 Q480,550 520,620 Q560,560 580,650 Q620,600 650,700 Q700,750 650,850 Q600,920 550,900 Q500,960 450,920 Q400,980 360,940 Q300,960 260,880 Q220,820 200,750 Q180,680 200,600 Z" fill="#2d8a3e" opacity="0.4" />
-          {/* Clouds with parallax */}
-          <ellipse cx={400 + cloudOffset * 0.3} cy="650" rx="140" ry="45" fill="white" opacity="0.35" filter="blur(12px)" />
-          <ellipse cx={680 - cloudOffset * 0.2} cy="880" rx="160" ry="55" fill="white" opacity="0.3" filter="blur(15px)" />
-          <ellipse cx={300 + cloudOffset * 0.1} cy="1050" rx="110" ry="40" fill="white" opacity="0.25" filter="blur(10px)" />
+
+        {/* Orbital rings */}
+        <ellipse cx="540" cy="960" rx="560" ry="180" fill="none" stroke="#60a5fa" strokeWidth="2" opacity="0.35" transform="rotate(-15, 540, 960)" />
+
+        <circle cx="540" cy="960" r="480" fill="url(#marbleGrad)" />
+        <g transform={`rotate(${rot}, 540, 960)}`} opacity="0.8">
+          <path d="M250,700 Q400,650 520,710 Q650,680 750,780 Q720,950 550,1020 Q380,1050 280,900 Z" fill="#15803d" opacity="0.65" />
+          <ellipse cx="420" cy="720" rx="160" ry="50" fill="#ffffff" opacity="0.25" />
+          <ellipse cx="650" cy="1100" rx="120" ry="40" fill="#ffffff" opacity="0.2" />
         </g>
-        {/* Thin atmospheric rim */}
-        <circle cx="540" cy="960" r="485" fill="none" stroke="#4a9eff" strokeWidth="2" opacity="0.7" filter="blur(2px)" />
+        <circle cx="540" cy="960" r="480" fill="url(#amberGlow)" />
+        <circle cx="540" cy="960" r="480" stroke="#93c5fd" strokeWidth="3" fill="none" opacity="0.4" />
       </svg>
     </div>
   );
 };
 
-// AstronautSpacewalk - Stylized astronaut silhouette looking at Earth curvature
-const AstronautSpacewalk: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[2].start) / (SCENES[2].end - SCENES[2].start);
-  const floatY = Math.sin(progress * Math.PI * 2) * 15;
-  const headTurn = progress * 20 - 10; // -10 to 10 degrees
+const AstronautSpacewalk: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const float = Math.sin(sceneProgress * Math.PI * 2) * 25;
+  const rot = Math.sin(sceneProgress * Math.PI) * 4;
 
   return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#030712" }}>
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
       <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <radialGradient id="earthBG" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#0c2d4a" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#030712" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="visorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1e3a5f" stopOpacity="0.8" />
-            <stop offset="50%" stopColor="#0c2d4a" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#1e3a5f" stopOpacity="0.8" />
-          </linearGradient>
-        </defs>
-        {/* Earth curvature in background */}
-        <ellipse cx="540" cy="1600" rx="800" ry="400" fill="url(#earthBG)" />
-        <ellipse cx="540" cy="1580" rx="750" ry="380" fill="#08305a" />
-        <path d="M100,1580 Q300,1400 540,1380 Q780,1400 980,1580" fill="none" stroke="#4a9eff" strokeWidth="3" opacity="0.4" />
-        {/* Stars */}
-        {[...Array(100)].map((_, i) => (
-          <circle
-            key={i}
-            cx={(i * 97) % 1080}
-            cy={(i * 43) % 800}
-            r={Math.max(0.5, (i * 5) % 2)}
-            fill="white"
-            opacity={(i * 11) % 100 / 150 + 0.3}
-          />
-        ))}
-        {/* Astronaut silhouette - positioned on right side looking at Earth */}
-        <g transform={`translate(750, ${800 + floatY}) rotate(${headTurn * 0.3})`}>
-          {/* Backpack/EMU */}
-          <rect x="-35" y="80" width="70" height="120" rx="10" fill="#1a1a2e" stroke="#333" strokeWidth="2" />
-          <rect x="-25" y="90" width="50" height="40" rx="5" fill="#2a2a4a" />
+        {/* Distant Earth curvature */}
+        <path d="M-200,2100 Q540,1400 1280,2100 Z" fill="#0369a1" opacity="0.4" />
+        <path d="M-200,2100 Q540,1400 1280,2100 Z" fill="none" stroke="#38bdf8" strokeWidth="4" opacity="0.6" />
+
+        {/* Astronaut and HUD elements */}
+        <g transform={`translate(720, ${750 + float}) rotate(${rot})`}>
+          {/* Backpack & tether */}
+          <rect x="-45" y="70" width="90" height="130" rx="15" fill="#334155" stroke="#64748b" strokeWidth="2" />
+          <rect x="-25" y="100" width="50" height="70" rx="8" fill="#1e293b" />
+
+          {/* Suit body */}
+          <path d="M-40,60 L40,60 L55,190 L-55,190 Z" fill="#f8fafc" stroke="#cbd5e1" strokeWidth="2" />
+
           {/* Helmet */}
-          <ellipse cx="0" cy="30" rx="55" ry="60" fill="#0f1a2a" stroke="#2a3a4a" strokeWidth="3" />
-          {/* Visor */}
-          <ellipse cx="0" cy="25" rx="40" ry="45" fill="url(#visorGradient)" />
-          <ellipse cx="-10" cy="10" rx="12" ry="18" fill="white" opacity="0.2" />
-          {/* Helmet details */}
-          <rect x="-50" y="-35" width="100" height="12" rx="6" fill="#1a1a2e" />
-          <circle cx="0" cy="-29" r="8" fill="#3a3a5a" />
-          {/* Body */}
-          <path d="M-45,200 Q-45,140 -20,110 Q0,100 20,110 Q45,140 45,200" fill="#1a1a2e" stroke="#333" strokeWidth="2" />
-          {/* Arms */}
-          <path d="M-45,130 Q-80,150 -90,180 Q-85,200 -45,200" fill="none" stroke="#1a1a2e" strokeWidth="35" strokeLinecap="round" />
-          <path d="M45,130 Q80,150 90,180 Q85,200 45,200" fill="none" stroke="#1a1a2e" strokeWidth="35" strokeLinecap="round" />
-          {/* Gloves */}
-          <circle cx="-90" cy="180" r="20" fill="#1a1a2e" stroke="#333" strokeWidth="2" />
-          <circle cx="90" cy="180" r="20" fill="#1a1a2e" stroke="#333" strokeWidth="2" />
-          {/* Legs */}
-          <path d="M-20,200 Q-20,280 -10,320 Q0,340 10,320 Q20,280 20,200" fill="#1a1a2e" stroke="#333" strokeWidth="2" />
-          <path d="M-30,200 Q-30,280 -15,320 Q-5,340 10,320 Q25,280 25,200" fill="none" stroke="#1a1a2e" strokeWidth="25" strokeLinecap="round" />
-          <path d="M30,200 Q30,280 15,320 Q5,340 -10,320 Q-25,280 -25,200" fill="none" stroke="#1a1a2e" strokeWidth="25" strokeLinecap="round" />
-          {/* Boots */}
-          <ellipse cx="-15" cy="320" rx="22" ry="15" fill="#0a0a1a" stroke="#222" strokeWidth="2" />
-          <ellipse cx="15" cy="320" rx="22" ry="15" fill="#0a0a1a" stroke="#222" strokeWidth="2" />
-          {/* Tether */}
-          <path d="M0,80 Q100,150 200,200" fill="none" stroke="#444" strokeWidth="3" strokeDasharray="10,5" opacity="0.5" />
+          <ellipse cx="0" cy="10" rx="55" ry="60" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="2" />
+          <ellipse cx="0" cy="10" rx="42" ry="46" fill="#0f172a" />
+          {/* Gold visor reflection */}
+          <ellipse cx="-8" cy="5" rx="32" ry="36" fill="url(#visorGrad)" opacity="0.9" />
+          <ellipse cx="10" cy="-5" rx="12" ry="18" fill="#ffffff" opacity="0.4" filter="blur(4px)" />
         </g>
-        {/* Reflection in visor - Earth */}
-        <g transform="translate(750, 830) scale(0.3)">
-          <circle cx="0" cy="0" r="40" fill="#0c2d4a" />
-          <ellipse cx="-5" cy="-5" rx="25" ry="20" fill="#1a5c2e" opacity="0.6" />
-        </g>
-      </svg>
-    </div>
-  );
-};
 
-// OrbitalView - Wide orbital shot of Earth lit by sunrise
-const OrbitalView: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[3].start) / (SCENES[3].end - SCENES[3].start);
-  const sunAngle = progress * Math.PI * 0.5; // 0 to 90 degrees
-
-  return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#020617" }}>
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
         <defs>
-          <radialGradient id="sunGradient" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffd700" stopOpacity="1" />
-            <stop offset="30%" stopColor="#ff8c00" stopOpacity="0.8" />
-            <stop offset="70%" stopColor="#ff4500" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#8b0000" stopOpacity="0" />
-          </radialGradient>
-          <linearGradient id="terminatorGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#1a3a5c" stopOpacity="1" />
-            <stop offset="50%" stopColor="#4a9eff" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#1a3a5c" stopOpacity="1" />
+          <linearGradient id="visorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f59e0b" />
+            <stop offset="50%" stopColor="#d97706" />
+            <stop offset="100%" stopColor="#78350f" />
           </linearGradient>
         </defs>
-        {/* Deep space */}
-        <rect width="1080" height="1920" fill="#020617" />
-        {/* Stars */}
-        {[...Array(150)].map((_, i) => (
-          <circle
-            key={i}
-            cx={(i * 103) % 1080}
-            cy={(i * 71) % 1920}
-            r={Math.max(0.5, (i * 7) % 2.5)}
-            fill="white"
-            opacity={(i * 19) % 100 / 120 + 0.2}
-          />
-        ))}
-        {/* Sun rising */}
-        <circle cx={540 + Math.cos(sunAngle) * 600} cy={960 + Math.sin(sunAngle) * 600} r="80" fill="url(#sunGradient)" filter="blur(20px)" />
-        <circle cx={540 + Math.cos(sunAngle) * 600} cy={960 + Math.sin(sunAngle) * 600} r="40" fill="#fff8dc" filter="blur(10px)" />
-        {/* Earth from orbit */}
-        <g transform="translate(540, 960)">
-          {/* Night side */}
-          <circle cx="0" cy="0" r="480" fill="#061a30" />
-          {/* Day side */}
-          <circle cx="0" cy="0" r="480" fill="#0c3d6b" />
-          {/* Continents - day side */}
-          <g clipPath="url(#dayClip)">
-            <path d="M-300,-200 Q-200,-250 -100,-220 Q0,-260 100,-210 Q200,-250 280,-180 Q350,-100 300,-50 Q250,0 200,50 Q150,100 100,50 Q50,150 0,100 Q-50,180 -150,150 Q-250,120 -300,0 Z" fill="#1a6b2e" />
-            <path d="M100,-200 Q180,-230 250,-180 Q300,-100 280,-20 Q250,50 200,80 Q150,120 100,80 Z" fill="#1a6b2e" />
-          </g>
-          {/* Night lights */}
-          <g clipPath="url(#nightClip)" opacity="0.6">
-            <circle cx="-200" cy="-100" r="8" fill="#ffeb3b" filter="blur(2px)" />
-            <circle cx="-150" cy="-80" r="5" fill="#ffeb3b" filter="blur(1px)" />
-            <circle cx="-100" cy="-50" r="4" fill="#ffeb3b" filter="blur(1px)" />
-            <circle cx="180" cy="50" r="6" fill="#ffeb3b" filter="blur(2px)" />
-            <circle cx="220" cy="80" r="4" fill="#ffeb3b" filter="blur(1px)" />
-          </g>
-          <defs>
-            <clipPath id="dayClip">
-              <circle cx="0" cy="0" r="480" />
-            </clipPath>
-            <clipPath id="nightClip">
-              <circle cx="0" cy="0" r="480" />
-            </clipPath>
-          </defs>
-          {/* Terminator line */}
-          <line x1="0" y1="-480" x2="0" y2="480" stroke="url(#terminatorGradient)" strokeWidth="8" opacity="0.5" />
-          {/* Atmospheric rim - day */}
-          <path d="M-480,0 A480,480 0 0 1 480,0" fill="none" stroke="#4a9eff" strokeWidth="3" opacity="0.7" filter="blur(3px)" />
-          {/* Atmospheric rim - night */}
-          <path d="M480,0 A480,480 0 0 1 -480,0" fill="none" stroke="#1e3a5f" strokeWidth="2" opacity="0.4" filter="blur(2px)" />
-        </g>
       </svg>
     </div>
   );
 };
 
-// GroundToSpacePerspective - Looking up at night sky with constellations
-const GroundToSpacePerspective: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[4].start) / (SCENES[4].end - SCENES[4].start);
+const OrbitalView: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const sunPos = interpolate(sceneProgress, [0, 1], [-100, 300], { extrapolateRight: "clamp" });
 
   return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#030712" }}>
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
       <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
         <defs>
-          <radialGradient id="skyGradient" cx="50%" cy="0%" r="100%">
-            <stop offset="0%" stopColor="#0a1a3a" stopOpacity="1" />
-            <stop offset="50%" stopColor="#051020" stopOpacity="1" />
-            <stop offset="100%" stopColor="#020617" stopOpacity="1" />
-          </radialGradient>
-          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="white" stopOpacity="1" />
-            <stop offset="100%" stopColor="white" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <rect width="1080" height="1920" fill="url(#skyGradient)" />
-        {/* Constellation lines */}
-        <g stroke="#4a9eff" strokeWidth="1" opacity="0.3" strokeDasharray="5,5">
-          <path d="M200,300 L350,200 L450,280 L400,400 L250,350 Z" />
-          <path d="M600,150 L700,100 L800,180 L750,250" />
-          <path d="M400,600 L500,550 L580,650 L480,700" />
-          <path d="M800,400 L900,350 L950,450 L880,500" />
-        </g>
-        {/* Stars with twinkle */}
-        {[...Array(300)].map((_, i) => {
-          const x = (i * 127) % 1080;
-          const y = (i * 197) % 1920;
-          const size = Math.max(0.8, (i * 11) % 3.5);
-          const delay = (i * 17) % 100 / 100;
-          const duration = 2 + (i % 4);
-          return (
-            <circle
-              key={i}
-              cx={x}
-              cy={y}
-              r={size}
-              fill="white"
-              style={{
-                animation: `twinkle ${duration}s ease-in-out infinite`,
-                animationDelay: `${delay}s`,
-                transformOrigin: `${x}px ${y}px`,
-              }}
-            />
-        )})}
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            @keyframes twinkle {
-              0%, 100% { opacity: 0.2; transform: scale(1); }
-              50% { opacity: 1; transform: scale(1.3); }
-            }
-          `
-        }} />
-        {/* Milky way band */}
-        <ellipse cx="540" cy="960" rx="800" ry="150" fill="none" stroke="#3a6b9e" strokeWidth="200" opacity="0.08" filter="blur(80px)" />
-        {/* Silhouette of ground/trees at bottom */}
-        <path d="M0,1700 Q200,1600 400,1650 Q600,1580 800,1650 Q1000,1720 1080,1680 L1080,1920 L0,1920 Z" fill="#01040a" />
-      </svg>
-    </div>
-  );
-};
-
-// DailyWonder - Vibrant sunrise gradient
-const DailyWonder: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[5].start) / (SCENES[5].end - SCENES[5].start);
-  const hueShift = progress * 60; // 0 to 60 degrees
-
-  return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center" }}>
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <linearGradient id="sunriseGradient" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#1a1a3a" />
-            <stop offset="30%" stopColor="#3a2a5a" />
-            <stop offset="50%" stopColor="#5a3a7a" />
-            <stop offset="65%" stopColor="#8b4a9a" />
-            <stop offset="75%" stopColor="#c05a8a" />
-            <stop offset="85%" stopColor="#f07a6a" />
-            <stop offset="95%" stopColor="#ffaa5a" />
-            <stop offset="100%" stopColor="#ffd700" />
-          </linearGradient>
           <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffeb3b" stopOpacity="1" />
-            <stop offset="40%" stopColor="#ff9800" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#e65100" stopOpacity="0" />
+            <stop offset="0%" stopColor="#fef08a" stopOpacity="1" />
+            <stop offset="30%" stopColor="#fbbf24" stopOpacity="0.8" />
+            <stop offset="70%" stopColor="#f59e0b" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#d97706" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <rect width="1080" height="1920" fill="url(#sunriseGradient)" />
-        {/* Sun */}
-        <circle cx="540" cy={1200 - progress * 400} r="120" fill="url(#sunGlow)" filter="blur(30px)" />
-        <circle cx="540" cy={1200 - progress * 400} r="50" fill="#fff8dc" filter="blur(15px)" />
-        {/* Light rays */}
-        <g stroke="#ffeb3b" strokeWidth="2" opacity="0.3">
-          {[...Array(12)].map((_, i) => (
-            <line
-              key={i}
-              x1={540}
-              y1={1200 - progress * 400}
-              x2={540 + Math.cos(i * Math.PI / 6) * 800}
-              y2={1200 - progress * 400 + Math.sin(i * Math.PI / 6) * 800}
-              style={{ animation: `rayFade ${2 + i * 0.3}s ease-in-out infinite`, animationDelay: `${i * 0.2}s` }}
-            />
-          ))}
+
+        {/* Sun flare */}
+        <circle cx={240 + sunPos} cy="450" r="180" fill="url(#sunGlow)" filter="blur(15px)" />
+        <circle cx={240 + sunPos} cy="450" r="60" fill="#ffffff" />
+
+        {/* Planetary Horizon */}
+        <circle cx="540" cy="1300" r="600" fill="#0284c7" />
+        <path d="M-100,850 Q540,750 1180,850" stroke="#38bdf8" strokeWidth="6" fill="none" opacity="0.8" />
+        <path d="M-100,850 Q540,750 1180,850 L1180,1920 L-100,1920 Z" fill="#0f172a" opacity="0.9" />
+
+        {/* Orbital Grid Lines */}
+        <g stroke="#38bdf8" strokeWidth="1" opacity="0.25">
+          <line x1="540" y1="200" x2="540" y2="1200" strokeDasharray="10 10" />
+          <ellipse cx="540" cy="850" rx="350" ry="120" fill="none" />
+          <ellipse cx="540" cy="850" rx="500" ry="180" fill="none" />
         </g>
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            @keyframes rayFade {
-              0%, 100% { opacity: 0.1; }
-              50% { opacity: 0.4; }
-            }
-          `
-        }} />
-        {/* Clouds catching light */}
-        <ellipse cx="300" cy="900" rx="250" ry="80" fill="#ffeb3b" opacity="0.15" filter="blur(30px)" />
-        <ellipse cx="800" cy="1000" rx="300" ry="100" fill="#ff9800" opacity="0.12" filter="blur(40px)" />
-        <ellipse cx="540" cy="1400" rx="400" ry="120" fill="#c05a8a" opacity="0.1" filter="blur(50px)" />
       </svg>
     </div>
   );
 };
 
-// ConnectedHumanity - Glowing interconnected network over globe silhouette
-const ConnectedHumanity: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[6].start) / (SCENES[6].end - SCENES[6].start);
-  const pulsePhase = progress * Math.PI * 4;
+const GroundToSpacePerspective: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const scale = interpolate(sceneProgress, [0, 1], [1, 1.15], { extrapolateRight: "clamp" });
 
   return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#030712" }}>
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, transform: `scale(${scale})` }}>
         <defs>
-          <radialGradient id="networkGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#00d4ff" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="#0099cc" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#004466" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#00ffff" stopOpacity="1" />
-            <stop offset="70%" stopColor="#0088ff" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#004488" stopOpacity="0" />
-          </radialGradient>
+          <linearGradient id="atmoTransition" x1="0%" y1="100%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="#020617" />
+            <stop offset="40%" stopColor="#0f172a" />
+            <stop offset="75%" stopColor="#1e3a8a" />
+            <stop offset="100%" stopColor="#38bdf8" />
+          </linearGradient>
         </defs>
-        {/* Globe silhouette */}
-        <circle cx="540" cy="960" r="400" fill="#0a1a2a" stroke="#1a3a5a" strokeWidth="2" opacity="0.5" />
-        {/* Continents hint */}
-        <path d="M250,800 Q320,750 380,780 Q430,740 480,790 Q530,730 580,790 Q630,740 680,800 Q720,860 680,930 Q640,1000 580,980 Q530,1050 480,1020 Q430,1100 380,1050 Q320,1080 250,1000 Q200,920 220,860 Z" fill="#0a2a1a" opacity="0.4" />
-        {/* Network nodes */}
-        {[
-          { x: 300, y: 800 }, { x: 450, y: 720 }, { x: 600, y: 780 }, { x: 700, y: 880 },
-          { x: 550, y: 980 }, { x: 400, y: 1020 }, { x: 280, y: 920 }, { x: 380, y: 880 },
-          { x: 520, y: 920 }, { x: 480, y: 820 }, { x: 620, y: 950 }, { x: 350, y: 950 },
-        ].map((node, i) => (
-          <g key={i}>
-            {/* Pulsing node */}
-            <circle
-              cx={node.x}
-              cy={node.y}
-              r={4 + Math.sin(pulsePhase + i) * 2}
-              fill="url(#nodeGlow)"
-              filter="blur(4px)"
-            />
-            <circle cx={node.x} cy={node.y} r={3} fill="#00ffff" />
-          </g>
-        ))}
-        {/* Connections */}
-        <g stroke="#00d4ff" strokeWidth="1.5" opacity="0.4" filter="blur(1px)">
-          <line x1={300} y1={800} x2={450} y2={720} />
-          <line x1={450} y1={720} x2={600} y2={780} />
-          <line x1={600} y1={780} x2={700} y2={880} />
-          <line x1={700} y1={880} x2={550} y2={980} />
-          <line x1={550} y1={980} x2={400} y2={1020} />
-          <line x1={400} y1={1020} x2={280} y2={920} />
-          <line x1={280} y1={920} x2={300} y2={800} />
-          <line x1={380} y1={880} x2={520} y2={920} />
-          <line x1={520} y1={920} x2={480} y2={820} />
-          <line x1={480} y1={820} x2={450} y2={720} />
-          <line x1={620} y1={950} x2={550} y2={980} />
-          <line x1={350} y1={950} x2={400} y2={1020} />
-        </g>
-        {/* Expanding ripple */}
-        <circle
-          cx="540"
-          cy="960"
-          r={200 + progress * 300}
-          fill="none"
-          stroke="#00d4ff"
-          strokeWidth={2}
-          opacity={1 - progress}
-          filter="blur(2px)"
-        />
-        <circle
-          cx="540"
-          cy="960"
-          r={100 + progress * 500}
-          fill="none"
-          stroke="#0099cc"
-          strokeWidth={1.5}
-          opacity={0.8 - progress}
-          filter="blur(1px)"
-        />
-      </svg>
-    </div>
-  );
-};
 
-// OverviewEffectFinal - Majestic glowing Earth centered in full view
-const OverviewEffectFinal: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
-  const progress = (frame / fps - SCENES[7].start) / (SCENES[7].end - SCENES[7].start);
-  const finalPulse = Math.sin(progress * Math.PI * 2) * 0.05 + 1;
+        <rect width="1080" height="1920" fill="url(#atmoTransition)" opacity="0.75" />
 
-  return (
-    <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", background: "#020617" }}>
-      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, transform: `scale(${finalPulse})`, transformOrigin: "540px 960px" }}>
-        <defs>
-          <radialGradient id="finalEarthGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#1e5aa0" stopOpacity="0.8" />
-            <stop offset="40%" stopColor="#0c2d4a" stopOpacity="0.4" />
-            <stop offset="80%" stopColor="#030712" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#020617" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="finalAtmosphere" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#4a9eff" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="#1e5aa0" stopOpacity="0.3" />
-            <stop offset="100%" stopColor="#0c1d2e" stopOpacity="0" />
-          </radialGradient>
-          <radialGradient id="coronaGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#ffd700" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="#ff8c00" stopOpacity="0.1" />
-            <stop offset="100%" stopColor="#8b0000" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        {/* Cosmic background */}
-        <rect width="1080" height="1920" fill="#020617" />
-        {/* Distant stars */}
-        {[...Array(200)].map((_, i) => (
-          <circle
-            key={i}
-            cx={(i * 109) % 1080}
-            cy={(i * 163) % 1920}
-            r={Math.max(0.5, (i * 5) % 2)}
-            fill="white"
-            opacity={(i * 23) % 100 / 150 + 0.2}
-          />
-        ))}
-        {/* Milky way */}
-        <ellipse cx="540" cy="960" rx="1000" ry="200" fill="none" stroke="#2a5a8e" strokeWidth="300" opacity="0.05" filter="blur(100px)" />
-        {/* Corona glow */}
-        <circle cx="540" cy="960" r="600" fill="url(#coronaGlow)" filter="blur(60px)" />
-        {/* Atmospheric glow */}
-        <circle cx="540" cy="960" r="520" fill="url(#finalAtmosphere)" filter="blur(20px)" />
-        {/* Earth glow */}
-        <circle cx="540" cy="960" r="480" fill="url(#finalEarthGlow)" />
-        {/* Earth surface */}
-        <circle cx="540" cy="960" r="450" fill="#08305a" />
-        {/* Continents - detailed */}
-        <path d="M150,800 Q220,750 300,780 Q370,730 420,785 Q480,720 530,780 Q590,725 630,785 Q680,730 720,800 Q760,850 710,920 Q660,990 600,960 Q550,1020 500,990 Q450,1050 390,1000 Q330,1060 260,1000 Q200,940 170,870 Q140,800 150,800 Z" fill="#1a6b2e" />
-        <path d="M560,850 Q610,820 670,840 Q700,790 720,820 Q740,860 710,900 Q680,940 640,910 Q600,970 580,930 Z" fill="#1a6b2e" />
-        <path d="M380,1100 Q430,1080 480,1100 Q520,1060 540,1110 Q560,1140 530,1180 Q480,1200 440,1170 Q400,1210 370,1150 Z" fill="#1a6b2e" />
-        {/* Clouds */}
-        <ellipse cx="380" cy="720" rx="130" ry="45" fill="white" opacity="0.35" filter="blur(10px)" />
-        <ellipse cx="680" cy="980" rx="160" ry="55" fill="white" opacity="0.3" filter="blur(12px)" />
-        <ellipse cx="280" cy="1080" rx="110" ry="40" fill="white" opacity="0.25" filter="blur(8px)" />
-        <ellipse cx="540" cy="600" rx="100" ry="35" fill="white" opacity="0.2" filter="blur(6px)" />
-        {/* Bright atmospheric rim */}
-        <circle cx="540" cy="960" r="455" fill="none" stroke="#4a9eff" strokeWidth="4" opacity="0.8" filter="blur(4px)" />
-        {/* Outer glow ring */}
-        <circle cx="540" cy="960" r="500" fill="none" stroke="#ffd700" strokeWidth="2" opacity={0.3 + Math.sin(progress * Math.PI * 4) * 0.2} filter="blur(3px)" />
-        {/* Particles */}
+        {/* Horizon silhouette */}
+        <path d="M0,1650 Q270,1620 540,1640 Q810,1610 1080,1630 L1080,1920 L0,1920 Z" fill="#020617" />
+
+        {/* City/Ground lights */}
         {[...Array(30)].map((_, i) => (
           <circle
             key={i}
-            cx={540 + Math.cos(i * Math.PI * 2 / 30) * (480 + progress * 50)}
-            cy={960 + Math.sin(i * Math.PI * 2 / 30) * (480 + progress * 50)}
-            r={2}
-            fill="#ffd700"
-            opacity={0.5 + Math.sin(progress * Math.PI * 6 + i) * 0.3}
+            cx={50 + (i * 34)}
+            cy={1680 + (i * 3) % 15}
+            r={1.5}
+            fill="#fbbf24"
+            opacity={0.6 + (i % 3) * 0.2}
           />
         ))}
+
+        {/* Beam into space */}
+        <polygon points="500,1640 580,1640 640,200 440,200" fill="#38bdf8" opacity="0.15" />
+      </svg>
+    </div>
+  );
+};
+
+const DailyWonder: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const sunY = interpolate(sceneProgress, [0, 1], [1100, 750], { extrapolateRight: "clamp" });
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: "linear-gradient(to bottom, #0f172a 0%, #1e1b4b 40%, #c2410c 80%, #f59e0b 100%)",
+        }}
+      />
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <radialGradient id="sunsetGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#fef08a" />
+            <stop offset="50%" stopColor="#f97316" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#ea580c" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="540" cy={sunY} r="180" fill="url(#sunsetGlow)" filter="blur(25px)" />
+        <circle cx="540" cy={sunY} r="90" fill="#fef08a" />
+
+        {/* Atmospheric rings */}
+        <ellipse cx="540" cy={sunY} rx="300" ry="90" fill="none" stroke="#fed7aa" strokeWidth="2" opacity="0.5" />
+        <ellipse cx="540" cy={sunY} rx="420" ry="130" fill="none" stroke="#f97316" strokeWidth="1.5" opacity="0.3" />
+      </svg>
+    </div>
+  );
+};
+
+const ConnectedHumanity: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const ripple1 = interpolate(sceneProgress, [0, 1], [100, 700], { extrapolateRight: "clamp" });
+  const ripple2 = interpolate((sceneProgress + 0.5) % 1, [0, 1], [100, 700], { extrapolateRight: "clamp" });
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+        <circle cx="540" cy="960" r="420" fill="#0f172a" stroke="#38bdf8" strokeWidth="2" opacity="0.8" />
+
+        {/* Ripples / Connections */}
+        <circle cx="540" cy="960" r={ripple1} fill="none" stroke="#38bdf8" strokeWidth="3" opacity={Math.max(0, 1 - sceneProgress)} />
+        <circle cx="540" cy="960" r={ripple2} fill="none" stroke="#60a5fa" strokeWidth="2" opacity={Math.max(0, 1 - ((sceneProgress + 0.5) % 1))} />
+
+        {/* Connection Nodes */}
+        {[...Array(12)].map((_, i) => {
+          const angle = (i / 12) * Math.PI * 2 + frame * 0.005;
+          const cx = 540 + Math.cos(angle) * 320;
+          const cy = 960 + Math.sin(angle) * 320;
+          return (
+            <g key={i}>
+              <line x1="540" y1="960" x2={cx} y2={cy} stroke="#38bdf8" strokeWidth="1.5" opacity="0.4" />
+              <circle cx={cx} cy={cy} r="6" fill="#fde047" />
+              <circle cx={cx} cy={cy} r="12" fill="none" stroke="#38bdf8" strokeWidth="1.5" opacity="0.6" />
+            </g>
+          );
+        })}
+        <circle cx="540" cy="960" r="16" fill="#38bdf8" />
+      </svg>
+    </div>
+  );
+};
+
+const OverviewEffectFinal: React.FC<{ frame: number; fps: number; sceneProgress: number }> = ({ frame, sceneProgress }) => {
+  const pulse = Math.sin(sceneProgress * Math.PI * 2) * 0.03 + 1;
+  const rot = frame * 0.1;
+
+  return (
+    <div style={{ position: "absolute", inset: 0 }}>
+      <BackgroundGradient frame={frame} />
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0, transform: `scale(${pulse})` }}>
+        <defs>
+          <radialGradient id="finalGlow" cx="50%" cy="50%" r="60%">
+            <stop offset="0%" stopColor="#38bdf8" />
+            <stop offset="60%" stopColor="#1d4ed8" />
+            <stop offset="100%" stopColor="#0f172a" />
+          </radialGradient>
+        </defs>
+
+        <circle cx="540" cy="960" r="480" fill="url(#finalGlow)" />
+        <circle cx="540" cy="960" r="480" fill="none" stroke="#fde047" strokeWidth="6" opacity="0.85" />
+        <circle cx="540" cy="960" r="510" fill="none" stroke="#38bdf8" strokeWidth="2" opacity="0.4" strokeDasharray="8 6" />
+
+        <g transform={`rotate(${rot}, 540, 960)}`} opacity="0.85">
+          <path d="M360,820 Q480,740 600,800 Q720,730 780,860 Q750,1000 580,1060 Q440,1080 350,940 Z" fill="#15803d" opacity="0.8" />
+        </g>
       </svg>
     </div>
   );
@@ -622,157 +398,118 @@ const OverviewEffectFinal: React.FC<{ frame: number; fps: number }> = ({ frame, 
 // ==========================================
 export const AnimatedEnigmaShort: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-
-  // Current time in milliseconds for subtitle sync
+  const { fps } = useVideoConfig();
   const currentTimeMs = frame * (1000 / fps);
   const currentTime = frame / fps;
 
-  // Find active scene - clamp to last scene at exact end
-  let activeSceneIndex = 0;
-  const lastSceneIndex = SCENES.length - 1;
-  const lastEndSec = SCENES[lastSceneIndex].end;
+  let activeSceneIndex = SCENES.findIndex((s) => currentTime >= s.start && currentTime < s.end);
+  if (activeSceneIndex === -1) activeSceneIndex = SCENES.length - 1;
+  const activeScene = SCENES[activeSceneIndex];
+  const sceneProgress = (currentTime - activeScene.start) / (activeScene.end - activeScene.start);
 
-  if (currentTime >= lastEndSec) {
-    // At or past the very end — stay on last scene
-    activeSceneIndex = lastSceneIndex;
-  } else {
-    for (let i = 0; i < SCENES.length; i++) {
-      const scene = SCENES[i];
-      if (currentTime >= scene.start && currentTime < scene.end) {
-        activeSceneIndex = i;
-        break;
-      }
+  // Crossfade calculation (3 frames crossfade between scenes after scene 1)
+  const CROSSFADE_FRAMES = 3;
+  let nextSceneIndex = -1;
+  let crossfadeOpacity = 1;
+
+  if (activeSceneIndex > 0 && activeSceneIndex < SCENES.length - 1) {
+    const sceneStartFrame = activeScene.start * fps;
+    const framesSinceStart = frame - sceneStartFrame;
+    if (framesSinceStart < CROSSFADE_FRAMES) {
+      nextSceneIndex = activeSceneIndex - 1;
+      crossfadeOpacity = framesSinceStart / CROSSFADE_FRAMES;
     }
   }
 
-  const activeScene = SCENES[activeSceneIndex];
-
-  // Find active word group and word for subtitles
-  const activeGroup = wordGroups.find(
-    (g) => currentTimeMs >= g.start && currentTimeMs < g.end
-  );
   const activeWord = words.find(
-    (w) => currentTimeMs >= w.start && currentTimeMs < w.end
+    (w) => currentTimeMs + CAPTION_OFFSET_MS >= w.start && currentTimeMs + CAPTION_OFFSET_MS < w.end
   );
 
-  // Scene progress for internal animations
-  const sceneProgress = (currentTime - activeScene.start) / (activeScene.end - activeScene.start);
+  const renderSceneByIndex = (index: number, opacity: number) => {
+    const scene = SCENES[index];
+    const sProgress = (currentTime - scene.start) / (scene.end - scene.start);
+    const props = { frame, fps, sceneProgress: Math.max(0, Math.min(1, sProgress)) };
 
-  const captionContainerStyle = {
-    position: "absolute",
-    bottom: "20%",
-    left: "0",
-    right: "0",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    padding: "0 12%",
-    pointerEvents: "none",
-    zIndex: 10,
-  };
-
-  // Render the appropriate SVG component for the active scene
-  const renderScene = () => {
-    const sceneProps = { frame, fps };
-
-    switch (activeScene.component) {
-      case "EarthFromSpace":
-        return <EarthFromSpace {...sceneProps} />;
-      case "FragileBlueMarble":
-        return <FragileBlueMarble {...sceneProps} />;
-      case "AstronautSpacewalk":
-        return <AstronautSpacewalk {...sceneProps} />;
-      case "OrbitalView":
-        return <OrbitalView {...sceneProps} />;
-      case "GroundToSpacePerspective":
-        return <GroundToSpacePerspective {...sceneProps} />;
-      case "DailyWonder":
-        return <DailyWonder {...sceneProps} />;
-      case "ConnectedHumanity":
-        return <ConnectedHumanity {...sceneProps} />;
-      case "OverviewEffectFinal":
-        return <OverviewEffectFinal {...sceneProps} />;
-      default:
-        return <EarthFromSpace {...sceneProps} />;
+    let content = <EarthFromSpace {...props} />;
+    switch (scene.component) {
+      case "EarthFromSpace": content = <EarthFromSpace {...props} />; break;
+      case "FragileBlueMarble": content = <FragileBlueMarble {...props} />; break;
+      case "AstronautSpacewalk": content = <AstronautSpacewalk {...props} />; break;
+      case "OrbitalView": content = <OrbitalView {...props} />; break;
+      case "GroundToSpacePerspective": content = <GroundToSpacePerspective {...props} />; break;
+      case "DailyWonder": content = <DailyWonder {...props} />; break;
+      case "ConnectedHumanity": content = <ConnectedHumanity {...props} />; break;
+      case "OverviewEffectFinal": content = <OverviewEffectFinal {...props} />; break;
     }
+
+    return (
+      <div style={{ position: "absolute", inset: 0, opacity, transition: "none" }}>
+        {content}
+      </div>
+    );
   };
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#020617" }}>
-      {/* Scene */}
-      {renderScene()}
+    <AbsoluteFill>
+      {/* Background / Scene layer with smooth crossfade */}
+      {nextSceneIndex !== -1 ? (
+        <>
+          {renderSceneByIndex(nextSceneIndex, 1 - crossfadeOpacity)}
+          {renderSceneByIndex(activeSceneIndex, crossfadeOpacity)}
+        </>
+      ) : (
+        renderSceneByIndex(activeSceneIndex, 1)
+      )}
 
-      {/* Subtitles - SEPARATE container outside scene so scene transitions NEVER affect caption visibility */}
-      <div style={captionContainerStyle}>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: "12px",
-            textAlign: "center",
-            fontFamily: FONT_FAMILY,
-            fontSize: "58px",
-            fontWeight: 900,
-            lineHeight: "1.15",
-            textTransform: "uppercase",
-            background: "rgba(0, 0, 0, 0.55)",
-            borderRadius: "14px",
-            padding: "10px 20px",
-            textShadow: `
-              -2px -2px 0px ${OUTLINE_COLOR},
-               2px -2px 0px ${OUTLINE_COLOR},
-              -2px  2px 0px ${OUTLINE_COLOR},
-               2px  2px 0px ${OUTLINE_COLOR},
-               0px  4px 12px ${SHADOW_COLOR}
-            `,
-          }}
-        >
-          {activeGroup?.words.map((w, i) => {
-            const isActive =
-              activeWord?.word === w.word && activeWord?.start === w.start;
-
-            // Pop-in animation for active word
-            let scale = 1;
-            if (isActive) {
-              const progress = Math.min((currentTimeMs - (w.start - 150)) / 150, 1);
-              scale = easeOutBack(progress);
-            }
-
-            return (
-              <span
-                key={`${w.word}-${i}`}
-                style={{
-                  color: isActive ? ACTIVE_WORD_COLOR : INACTIVE_WORD_COLOR,
-                  display: "inline-block",
-                  transform: `scale(${scale})`,
-                  fontSize: "64px",
-                  margin: "0 10px",
-                  textShadow: `0px 4px 12px rgba(0,0,0,0.95)`,
-                  filter: isActive
-                    ? "drop-shadow(0 0 15px rgba(255, 215, 0, 0.6))"
-                    : "none",
-                }}
-              >
-                {w.word}
-              </span>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Subtle vignette */}
+      {/* High-legibility captions in safe area (bottom 10%) */}
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          background: "linear-gradient(to bottom, transparent 70%, rgba(0,0,0,0.6) 100%)",
-          pointerEvents: "none",
+          bottom: "12%",
+          left: "6%",
+          right: "6%",
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: "12px",
+          fontSize: "68px",
+          fontWeight: 900,
+          fontFamily: FONT_FAMILY,
+          textTransform: "uppercase",
+          textAlign: "center",
+          color: "#FFFFFF",
+          textShadow: `
+            -3px -3px 0 #000,
+             3px -3px 0 #000,
+            -3px  3px 0 #000,
+             3px  3px 0 #000,
+             0 6px 12px rgba(0, 0, 0, 0.95),
+             0 0 25px rgba(0,0,0,0.8)
+          `,
+          zIndex: 10,
         }}
-      />
+      >
+        {activeWord && (
+          <span
+            style={{
+              color: ACTIVE_WORD_COLOR,
+              transform: "scale(1.12)",
+              display: "inline-block",
+              textShadow: `
+                -3px -3px 0 #000,
+                 3px -3px 0 #000,
+                -3px  3px 0 #000,
+                 3px  3px 0 #000,
+                 0 0 30px rgba(255, 215, 0, 0.7),
+                 0 6px 12px rgba(0, 0, 0, 0.95)
+              `,
+            }}
+          >
+            {activeWord.word}
+          </span>
+        )}
+      </div>
 
-      {/* Narration Audio */}
       <Audio src={staticFile("narration.mp3")} />
     </AbsoluteFill>
   );

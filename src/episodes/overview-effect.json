@@ -1,0 +1,99 @@
+{
+  "title": "The Overview Effect",
+  "topic": "The Overview Effect - Cognitive shift experienced by astronauts seeing Earth from space",
+  "language": "en-US",
+  "voice": "en-US-ChristopherNeural",
+  "audio_file": "narration.mp3",
+  "duration": 37.656,
+  "captions_file": "captions.json",
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0.0,
+      "end": 7.241,
+      "narration": "Ever heard of the Overview Effect? It's a cognitive shift reported by astronauts when they see Earth from space.",
+      "visual": {
+        "type": "svg_component",
+        "name": "EarthFromSpace",
+        "description": "Rotating blue marble Earth against a starry deep space background with atmospheric glow."
+      }
+    },
+    {
+      "id": 2,
+      "start": 7.241,
+      "end": 12.311,
+      "narration": "Watching our home planet as a fragile blue marble suspended in the vast silent dark,",
+      "visual": {
+        "type": "svg_component",
+        "name": "FragileBlueMarble",
+        "description": "Close-up of Earth showing continents and swirling clouds, glowing with a thin blue atmospheric rim."
+      }
+    },
+    {
+      "id": 3,
+      "start": 12.311,
+      "end": 19.191,
+      "narration": "they often feel an overwhelming sense of connection, unity, and a sudden perspective on the triviality of human borders.",
+      "visual": {
+        "type": "svg_component",
+        "name": "AstronautSpacewalk",
+        "description": "Stylized astronaut silhouette looking out at the curvature of the Earth and the horizon of space."
+      }
+    },
+    {
+      "id": 4,
+      "start": 19.191,
+      "end": 24.26,
+      "narration": "It is a profound realization that we are all on this tiny ship together.",
+      "visual": {
+        "type": "svg_component",
+        "name": "OrbitalView",
+        "description": "Wide orbital shot of Earth lit by sunrise, showing the bright atmospheric terminator line."
+      }
+    },
+    {
+      "id": 5,
+      "start": 24.26,
+      "end": 30.052,
+      "narration": "While most of us won't travel to orbit, we can cultivate this shift right here.",
+      "visual": {
+        "type": "svg_component",
+        "name": "GroundToSpacePerspective",
+        "description": "Abstract visual representing looking up at the night sky with glowing constellations and starlight."
+      }
+    },
+    {
+      "id": 6,
+      "start": 30.052,
+      "end": 33.312,
+      "narration": "By seeking wonder and perspective in our daily lives,",
+      "visual": {
+        "type": "svg_component",
+        "name": "DailyWonder",
+        "description": "Vibrant sunrise gradient representing daily renewal and perspective."
+      }
+    },
+    {
+      "id": 7,
+      "start": 33.312,
+      "end": 36.208,
+      "narration": "we can carry that same sense of awe for our beautiful shared existence.",
+      "visual": {
+        "type": "svg_component",
+        "name": "ConnectedHumanity",
+        "description": "Glowing interconnected network lines overlaying a subtle silhouette of the globe."
+      }
+    },
+    {
+      "id": 8,
+      "start": 36.208,
+      "end": 37.656,
+      "narration": "we can carry that same sense of awe for our beautiful shared existence.",
+      "visual": {
+        "type": "svg_component",
+        "name": "OverviewEffectFinal",
+        "description": "Majestic glowing Earth centered in full view against the infinite cosmos."
+      }
+    }
+  ]
+}

@@ -1,367 +1,527 @@
 [
   {
-    "word": "He",
-    "start": 100.0,
-    "end": 289.1
+    "word": "Ever",
+    "start": 0,
+    "end": 363
   },
   {
-    "word": "is",
-    "start": 289.1,
-    "end": 478.1
-  },
-  {
-    "word": "the",
-    "start": 478.1,
-    "end": 761.7
-  },
-  {
-    "word": "only",
-    "start": 761.7,
-    "end": 1139.8
-  },
-  {
-    "word": "man",
-    "start": 1139.8,
-    "end": 1423.4
-  },
-  {
-    "word": "to",
-    "start": 1423.4,
-    "end": 1612.5
-  },
-  {
-    "word": "officially",
-    "start": 1612.5,
-    "end": 2557.8
-  },
-  {
-    "word": "survive",
-    "start": 2557.8,
-    "end": 3219.5
-  },
-  {
-    "word": "two",
-    "start": 3219.5,
-    "end": 3503.1
-  },
-  {
-    "word": "atomic",
-    "start": 3503.1,
-    "end": 4070.3
-  },
-  {
-    "word": "blasts",
-    "start": 4070.3,
-    "end": 4637.5
-  },
-  {
-    "word": "Tsutomu",
-    "start": 4587.5,
-    "end": 5187.7
-  },
-  {
-    "word": "Yamaguchi",
-    "start": 5187.7,
-    "end": 5959.4
-  },
-  {
-    "word": "was",
-    "start": 5959.4,
-    "end": 6216.7
-  },
-  {
-    "word": "in",
-    "start": 6216.7,
-    "end": 6388.2
-  },
-  {
-    "word": "Hiroshima",
-    "start": 6388.2,
-    "end": 7159.9
-  },
-  {
-    "word": "for",
-    "start": 7159.9,
-    "end": 7417.1
-  },
-  {
-    "word": "work",
-    "start": 7417.1,
-    "end": 7760.1
-  },
-  {
-    "word": "when",
-    "start": 7760.1,
-    "end": 8103.1
-  },
-  {
-    "word": "the",
-    "start": 8103.1,
-    "end": 8360.3
-  },
-  {
-    "word": "first",
-    "start": 8360.3,
-    "end": 8789.0
-  },
-  {
-    "word": "bomb",
-    "start": 8789.0,
-    "end": 9132.0
-  },
-  {
-    "word": "fell",
-    "start": 9132.0,
-    "end": 9475.0
-  },
-  {
-    "word": "He",
-    "start": 9475.0,
-    "end": 9667.5
-  },
-  {
-    "word": "was",
-    "start": 9667.5,
-    "end": 9956.2
-  },
-  {
-    "word": "badly",
-    "start": 9956.2,
-    "end": 10437.5
-  },
-  {
-    "word": "burned",
-    "start": 10437.5,
-    "end": 11015.0
-  },
-  {
-    "word": "but",
-    "start": 11015.0,
-    "end": 11303.8
-  },
-  {
-    "word": "made",
-    "start": 11303.8,
-    "end": 11688.8
-  },
-  {
-    "word": "it",
-    "start": 11688.8,
-    "end": 11881.2
-  },
-  {
-    "word": "home",
-    "start": 11881.2,
-    "end": 12266.2
-  },
-  {
-    "word": "to",
-    "start": 12266.2,
-    "end": 12458.8
-  },
-  {
-    "word": "his",
-    "start": 12458.8,
-    "end": 12747.5
-  },
-  {
-    "word": "family",
-    "start": 12747.5,
-    "end": 13325.0
-  },
-  {
-    "word": "in",
-    "start": 13325.0,
-    "end": 13517.5
-  },
-  {
-    "word": "Nagasaki",
-    "start": 13517.5,
-    "end": 14287.5
-  },
-  {
-    "word": "He",
-    "start": 14287.5,
-    "end": 14433.0
-  },
-  {
-    "word": "was",
-    "start": 14433.0,
-    "end": 14651.2
-  },
-  {
-    "word": "describing",
-    "start": 14651.2,
-    "end": 15378.6
-  },
-  {
-    "word": "the",
-    "start": 15378.6,
-    "end": 15596.8
-  },
-  {
-    "word": "first",
-    "start": 15596.8,
-    "end": 15960.5
-  },
-  {
-    "word": "blast",
-    "start": 15960.5,
-    "end": 16324.2
-  },
-  {
-    "word": "to",
-    "start": 16324.2,
-    "end": 16469.7
-  },
-  {
-    "word": "his",
-    "start": 16469.7,
-    "end": 16688.0
-  },
-  {
-    "word": "boss",
-    "start": 16688.0,
-    "end": 16978.9
-  },
-  {
-    "word": "when",
-    "start": 16978.9,
-    "end": 17269.9
-  },
-  {
-    "word": "the",
-    "start": 17269.9,
-    "end": 17488.1
-  },
-  {
-    "word": "second",
-    "start": 17488.1,
-    "end": 17924.5
-  },
-  {
-    "word": "bomb",
-    "start": 17924.5,
-    "end": 18215.5
-  },
-  {
-    "word": "exploded",
-    "start": 18215.5,
-    "end": 18797.4
-  },
-  {
-    "word": "right",
-    "start": 18797.4,
-    "end": 19161.1
-  },
-  {
-    "word": "outside",
-    "start": 19161.1,
-    "end": 19670.3
-  },
-  {
-    "word": "the",
-    "start": 19670.3,
-    "end": 19888.6
-  },
-  {
-    "word": "window",
-    "start": 19888.6,
-    "end": 20325.0
-  },
-  {
-    "word": "Incredibly",
-    "start": 20325.0,
-    "end": 21318.1
-  },
-  {
-    "word": "Yamaguchi",
-    "start": 21318.1,
-    "end": 22211.8
-  },
-  {
-    "word": "survived",
-    "start": 22211.8,
-    "end": 23006.2
-  },
-  {
-    "word": "again",
-    "start": 23006.2,
-    "end": 23502.8
-  },
-  {
-    "word": "and",
-    "start": 23502.8,
-    "end": 23800.7
-  },
-  {
-    "word": "lived",
-    "start": 23800.7,
-    "end": 24297.2
-  },
-  {
-    "word": "to",
-    "start": 24297.2,
-    "end": 24495.8
-  },
-  {
-    "word": "be",
-    "start": 24495.8,
-    "end": 24694.4
-  },
-  {
-    "word": "93",
-    "start": 24694.4,
-    "end": 24893.1
-  },
-  {
-    "word": "years",
-    "start": 24893.1,
-    "end": 25389.6
-  },
-  {
-    "word": "old",
-    "start": 25389.6,
-    "end": 25687.5
-  },
-  {
-    "word": "A",
-    "start": 25687.5,
-    "end": 25780.8
-  },
-  {
-    "word": "story",
-    "start": 25780.8,
-    "end": 26247.1
+    "word": "heard",
+    "start": 363,
+    "end": 724
   },
   {
     "word": "of",
-    "start": 26247.1,
-    "end": 26433.7
+    "start": 724,
+    "end": 1087
   },
   {
-    "word": "resilience",
-    "start": 26433.7,
-    "end": 27366.3
+    "word": "the",
+    "start": 1087,
+    "end": 1448
+  },
+  {
+    "word": "Overview",
+    "start": 1448,
+    "end": 1811
+  },
+  {
+    "word": "Effect",
+    "start": 1811,
+    "end": 2172
+  },
+  {
+    "word": "It",
+    "start": 2172,
+    "end": 2535
+  },
+  {
+    "word": "s",
+    "start": 2535,
+    "end": 2896
+  },
+  {
+    "word": "a",
+    "start": 2896,
+    "end": 3259
+  },
+  {
+    "word": "cognitive",
+    "start": 3259,
+    "end": 3621
+  },
+  {
+    "word": "shift",
+    "start": 3621,
+    "end": 3983
+  },
+  {
+    "word": "reported",
+    "start": 3983,
+    "end": 4345
+  },
+  {
+    "word": "by",
+    "start": 4345,
+    "end": 4707
+  },
+  {
+    "word": "astronauts",
+    "start": 4707,
+    "end": 5069
+  },
+  {
+    "word": "when",
+    "start": 5069,
+    "end": 5431
+  },
+  {
+    "word": "they",
+    "start": 5431,
+    "end": 5793
+  },
+  {
+    "word": "see",
+    "start": 5793,
+    "end": 6156
+  },
+  {
+    "word": "Earth",
+    "start": 6156,
+    "end": 6517
+  },
+  {
+    "word": "from",
+    "start": 6517,
+    "end": 6880
+  },
+  {
+    "word": "space",
+    "start": 6880,
+    "end": 7241
+  },
+  {
+    "word": "Watching",
+    "start": 7241,
+    "end": 7604
+  },
+  {
+    "word": "our",
+    "start": 7604,
+    "end": 7965
+  },
+  {
+    "word": "home",
+    "start": 7965,
+    "end": 8328
+  },
+  {
+    "word": "planet",
+    "start": 8328,
+    "end": 8689
+  },
+  {
+    "word": "a",
+    "start": 8689,
+    "end": 9052
+  },
+  {
+    "word": "fragile",
+    "start": 9052,
+    "end": 9414
+  },
+  {
+    "word": "blue",
+    "start": 9414,
+    "end": 9776
+  },
+  {
+    "word": "marble",
+    "start": 9776,
+    "end": 10139
+  },
+  {
+    "word": "suspended",
+    "start": 10139,
+    "end": 10500
+  },
+  {
+    "word": "in",
+    "start": 10500,
+    "end": 10863
+  },
+  {
+    "word": "the",
+    "start": 10863,
+    "end": 11224
+  },
+  {
+    "word": "vast",
+    "start": 11224,
+    "end": 11587
+  },
+  {
+    "word": "silent",
+    "start": 11587,
+    "end": 11948
+  },
+  {
+    "word": "dark",
+    "start": 11948,
+    "end": 12311
+  },
+  {
+    "word": "they",
+    "start": 12311,
+    "end": 12673
+  },
+  {
+    "word": "often",
+    "start": 12673,
+    "end": 13035
+  },
+  {
+    "word": "feel",
+    "start": 13035,
+    "end": 13397
+  },
+  {
+    "word": "an",
+    "start": 13397,
+    "end": 13759
+  },
+  {
+    "word": "overwhelming",
+    "start": 13759,
+    "end": 14121
+  },
+  {
+    "word": "sense",
+    "start": 14121,
+    "end": 14483
+  },
+  {
+    "word": "of",
+    "start": 14483,
+    "end": 14845
+  },
+  {
+    "word": "connection",
+    "start": 14845,
+    "end": 15208
+  },
+  {
+    "word": "unity",
+    "start": 15208,
+    "end": 15569
+  },
+  {
+    "word": "and",
+    "start": 15569,
+    "end": 15932
+  },
+  {
+    "word": "a",
+    "start": 15932,
+    "end": 16293
+  },
+  {
+    "word": "sudden",
+    "start": 16293,
+    "end": 16656
+  },
+  {
+    "word": "perspective",
+    "start": 16656,
+    "end": 17017
+  },
+  {
+    "word": "on",
+    "start": 17017,
+    "end": 17380
+  },
+  {
+    "word": "the",
+    "start": 17380,
+    "end": 17741
+  },
+  {
+    "word": "triviality",
+    "start": 17741,
+    "end": 18104
+  },
+  {
+    "word": "of",
+    "start": 18104,
+    "end": 18466
+  },
+  {
+    "word": "human",
+    "start": 18466,
+    "end": 18828
+  },
+  {
+    "word": "borders",
+    "start": 18828,
+    "end": 19191
+  },
+  {
+    "word": "It",
+    "start": 19191,
+    "end": 19552
+  },
+  {
+    "word": "is",
+    "start": 19552,
+    "end": 19915
+  },
+  {
+    "word": "a",
+    "start": 19915,
+    "end": 20276
+  },
+  {
+    "word": "profound",
+    "start": 20276,
+    "end": 20639
+  },
+  {
+    "word": "realization",
+    "start": 20639,
+    "end": 21000
   },
   {
     "word": "that",
-    "start": 27366.3,
-    "end": 27739.4
+    "start": 21000,
+    "end": 21363
   },
   {
-    "word": "defies",
-    "start": 27739.4,
-    "end": 28299.0
+    "word": "we",
+    "start": 21363,
+    "end": 21725
   },
   {
-    "word": "death",
-    "start": 28299.0,
-    "end": 28765.4
+    "word": "are",
+    "start": 21725,
+    "end": 22087
   },
   {
-    "word": "itself",
-    "start": 28765.4,
-    "end": 29325.0
+    "word": "all",
+    "start": 22087,
+    "end": 22449
+  },
+  {
+    "word": "on",
+    "start": 22449,
+    "end": 22811
+  },
+  {
+    "word": "this",
+    "start": 22811,
+    "end": 23173
+  },
+  {
+    "word": "tiny",
+    "start": 23173,
+    "end": 23535
+  },
+  {
+    "word": "ship",
+    "start": 23535,
+    "end": 23897
+  },
+  {
+    "word": "together",
+    "start": 23897,
+    "end": 24260
+  },
+  {
+    "word": "While",
+    "start": 24260,
+    "end": 24621
+  },
+  {
+    "word": "most",
+    "start": 24621,
+    "end": 24984
+  },
+  {
+    "word": "of",
+    "start": 24984,
+    "end": 25345
+  },
+  {
+    "word": "us",
+    "start": 25345,
+    "end": 25708
+  },
+  {
+    "word": "won",
+    "start": 25708,
+    "end": 26069
+  },
+  {
+    "word": "t",
+    "start": 26069,
+    "end": 26432
+  },
+  {
+    "word": "travel",
+    "start": 26432,
+    "end": 26793
+  },
+  {
+    "word": "to",
+    "start": 26793,
+    "end": 27156
+  },
+  {
+    "word": "orbit",
+    "start": 27156,
+    "end": 27518
+  },
+  {
+    "word": "we",
+    "start": 27518,
+    "end": 27880
+  },
+  {
+    "word": "can",
+    "start": 27880,
+    "end": 28242
+  },
+  {
+    "word": "cultivate",
+    "start": 28242,
+    "end": 28604
+  },
+  {
+    "word": "this",
+    "start": 28604,
+    "end": 28967
+  },
+  {
+    "word": "shift",
+    "start": 28967,
+    "end": 29328
+  },
+  {
+    "word": "right",
+    "start": 29328,
+    "end": 29691
+  },
+  {
+    "word": "here",
+    "start": 29691,
+    "end": 30052
+  },
+  {
+    "word": "By",
+    "start": 30052,
+    "end": 30415
+  },
+  {
+    "word": "seeking",
+    "start": 30415,
+    "end": 30777
+  },
+  {
+    "word": "wonder",
+    "start": 30777,
+    "end": 31139
+  },
+  {
+    "word": "and",
+    "start": 31139,
+    "end": 31501
+  },
+  {
+    "word": "perspective",
+    "start": 31501,
+    "end": 31863
+  },
+  {
+    "word": "in",
+    "start": 31863,
+    "end": 32225
+  },
+  {
+    "word": "our",
+    "start": 32225,
+    "end": 32587
+  },
+  {
+    "word": "daily",
+    "start": 32587,
+    "end": 32949
+  },
+  {
+    "word": "lives",
+    "start": 32949,
+    "end": 33312
+  },
+  {
+    "word": "we",
+    "start": 33312,
+    "end": 33673
+  },
+  {
+    "word": "can",
+    "start": 33673,
+    "end": 34036
+  },
+  {
+    "word": "carry",
+    "start": 34036,
+    "end": 34397
+  },
+  {
+    "word": "that",
+    "start": 34397,
+    "end": 34760
+  },
+  {
+    "word": "same",
+    "start": 34760,
+    "end": 35121
+  },
+  {
+    "word": "sense",
+    "start": 35121,
+    "end": 35484
+  },
+  {
+    "word": "of",
+    "start": 35484,
+    "end": 35845
+  },
+  {
+    "word": "awe",
+    "start": 35845,
+    "end": 36208
+  },
+  {
+    "word": "for",
+    "start": 36208,
+    "end": 36570
+  },
+  {
+    "word": "our",
+    "start": 36570,
+    "end": 36932
+  },
+  {
+    "word": "beautiful",
+    "start": 36932,
+    "end": 37294
+  },
+  {
+    "word": "shared",
+    "start": 37294,
+    "end": 37475
+  },
+  {
+    "word": "existence",
+    "start": 37475,
+    "end": 37656
   }
 ]
