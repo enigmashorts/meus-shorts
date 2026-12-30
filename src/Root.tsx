@@ -1,4 +1,5 @@
 import { ModernViralShort } from "./ModernViralShort";
+import { AnimatedEnigmaShort } from "./AnimatedEnigmaShort";
 import { Composition } from "remotion";
 
 export const RemotionRoot: React.FC = () => {
@@ -15,6 +16,15 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="ModernViralShort"
         component={ModernViralShort}
+        durationInFrames={durationInFrames}
+        fps={fps}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      <Composition
+        id="AnimatedEnigmaShort"
+        component={AnimatedEnigmaShort}
         durationInFrames={durationInFrames}
         fps={fps}
         width={1080}
