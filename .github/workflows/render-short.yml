@@ -1,0 +1,54 @@
+﻿name: Render Remotion Short
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: "ID da composição a renderizar"
+        required: true
+        default: "AnimatedEnigmaShort"
+      output_name:
+        description: "Nome do ficheiro MP4 final"
+        required: true
+        default: "overview-effect.mp4"
+  push:
+    branches:
+      - main
+    paths:
+      - "src/**"
+      - "public/**"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Instalar browser do Remotion (Chromium)
+        run: npx remotion browser ensure
+
+      - name: Renderizar MP4
+        run: |
+          mkdir -p out
+          COMP="${{ github.event.inputs.composition || 'AnimatedEnigmaShort' }}"
+          OUT="${{ github.event.inputs.output_name || 'overview-effect.mp4' }}"
+          npx remotion render "$COMP" "out/$OUT" --codec h264
+
+      - name: Guardar vídeo como Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short-${{ github.run_number }}
+          path: out/*.mp4
+          retention-days: 7
