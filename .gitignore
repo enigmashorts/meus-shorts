@@ -21,3 +21,5 @@ _archive/
 out/
 *.mp4
 _assets_overview*
+
+build/

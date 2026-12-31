@@ -53,9 +53,9 @@ WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
 MIN_WIDTH = 800          # required image width in pixels
 MIN_BYTES = 5 * 1024     # ignore files smaller than 5 KB
 MAX_BYTES = 30 * 1024 * 1024  # ignore files larger than 30 MB
-API_DELAY = 8.0          # polite delay between search API calls (with jitter)
+API_DELAY = 12.0          # polite delay between search API calls (with jitter)
 DOWNLOAD_DELAY = 3.0     # polite delay between image downloads
-RATE_LIMIT_WAIT = 15     # single bounded wait when rate-limited (NO 60s loops)
+RATE_LIMIT_WAIT = 20     # single bounded wait when rate-limited (NO 60s loops)
 
 ALLOWED_EXTS = {".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".tiff", ".tif"}
 
@@ -70,7 +70,13 @@ def load_roteiro():
 
 
 def clear_public_images():
-    print("\nCleaning public/images/ folder...")
+    print("\nCleaning public/ folder (narration, captions, and images)...")
+    if AUDIO_PATH.exists():
+        AUDIO_PATH.unlink()
+        print("   Removed: narration.mp3")
+    if CAPTIONS_PATH.exists():
+        CAPTIONS_PATH.unlink()
+        print("   Removed: captions.json")
     if IMAGES_DIR.exists():
         for file in IMAGES_DIR.glob("*"):
             if file.is_file():
@@ -82,7 +88,7 @@ def clear_public_images():
                 print(f"   Removed dir: {file.name}")
     else:
         IMAGES_DIR.mkdir(parents=True, exist_ok=True)
-    print("   OK public/images/ cleared")
+    print("   OK public/ folder cleaned")
     seen_urls.clear()
     seen_hashes.clear()
 
@@ -164,10 +170,16 @@ def update_root_tsx_duration(duration):
     with open(ROOT_TS_PATH, "r", encoding="utf-8") as f:
         content = f.read()
 
-    # Match the whole line so repeated runs never accumulate comments
-    pattern = r"const narrationTotalDuration = [\d.]+[^\n]*"
-    replacement = f"const narrationTotalDuration = {duration:.3f};  // Auto-synced from narration.mp3"
+    # Match lines starting with const narrationTotalDuration or similar variations
+    pattern = r"(const narrationTotalDuration\s*=\s*)[\d.]+(;.*)"
+    replacement = rf"\g<1>{duration:.3f}\g<2>"
     new_content = re.sub(pattern, replacement, content, count=1)
+
+    if new_content == content:
+        # Fallback pattern if comment differs
+        pattern2 = r"const narrationTotalDuration\s*=\s*[\d.]+"
+        replacement2 = f"const narrationTotalDuration = {duration:.3f}"
+        new_content = re.sub(pattern2, replacement2, content, count=1)
 
     if new_content != content:
         with open(ROOT_TS_PATH, "w", encoding="utf-8") as f:
@@ -268,8 +280,10 @@ def openverse_candidates(query):
     print(f"      Openverse search: '{query}'")
     time.sleep(API_DELAY)
 
-    params = {"q": query}
+    params = {"q": query, "page_size": 20}
     params.update(OPENVERSE_PARAMS)
+    # Remove category=photograph if Openverse is too restrictive or rate-limiting
+    # Let's keep parameters flexible
     url = OPENVERSE_URL + "?" + urllib.parse.urlencode(params)
     data, err = fetch_json(url, {"User-Agent": USER_AGENT})
 
@@ -279,13 +293,12 @@ def openverse_candidates(query):
             u = r.get("url")
             if not u:
                 continue
-            # Client-side size check using the dimensions Openverse reports
             w = r.get("width") or 0
             if w and w < MIN_WIDTH:
                 continue
             candidates.append(u)
 
-    # De-duplicate while preserving order
+    # If Openverse returns nothing or rate limits, return empty list so Wikimedia fallback kicks in
     candidates = list(dict.fromkeys(candidates))
     print(f"      Openverse: {len(candidates)} candidate URLs (>= {MIN_WIDTH}px)")
     return candidates
@@ -311,7 +324,7 @@ def wikimedia_candidates(query):
         print(f"      WARN Commons busy ({code}); one retry in {RATE_LIMIT_WAIT}s...")
         time.sleep(RATE_LIMIT_WAIT)
         data, err = fetch_json(url, headers)
-    if not data:
+    if not data or "query" not in data:
         return []
 
     titles = [
@@ -325,11 +338,11 @@ def wikimedia_candidates(query):
     info_params = {
         "action": "query", "format": "json",
         "titles": "|".join(titles[:8]),
-        "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": 1080,
+        "prop": "imageinfo", "iiprop": "url|size|mime", "iiurlwidth": 1280,
     }
     url = WIKIMEDIA_API + "?" + urllib.parse.urlencode(info_params)
     data, err = fetch_json(url, headers)
-    if not data:
+    if not data or "query" not in data:
         return []
 
     candidates = []
@@ -341,10 +354,11 @@ def wikimedia_candidates(query):
         mime = ii.get("mime", "")
         if mime and not mime.startswith("image/"):
             continue
-        # Original must be at least MIN_WIDTH (thumb is 1080px when possible)
+        # Check original dimensions
         width = ii.get("width") or 0
         if width and width < MIN_WIDTH:
             continue
+        # Use thumburl if available (1280px wide), or original url
         u = ii.get("thumburl") or ii.get("url")
         if u:
             candidates.append(u)
