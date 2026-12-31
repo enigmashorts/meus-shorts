@@ -4,14 +4,14 @@
   "scene_count": 8,
   "text": "Ever heard of the Overview Effect? It's a cognitive shift reported by astronauts when they see Earth from space. Watching our home planet, a fragile blue marble suspended in the vast, silent dark, they often feel an overwhelming sense of connection, unity, and a sudden perspective on the triviality of human borders. It is a profound realization that we are all on this tiny ship together. While most of us won't travel to orbit, we can cultivate this shift right here. By seeking wonder and perspective in our daily lives, we can carry that same sense of awe for our beautiful, shared existence.",
   "image_queries": [
-    "Earth from space view",
-    "astronaut looking through ISS window",
-    "Blue Marble photograph Earth",
-    "space vast black background",
-    "global map interconnected",
-    "sunset horizon from space",
-    "group of diverse people holding hands",
-    "Earth seen from far away"
+    "Earth from space overview effect",
+    "astronaut spacewalk ISS",
+    "Earth blue marble Apollo 17",
+    "International Space Station orbit Earth",
+    "Earth night lights city lights from space",
+    "Earth sunrise from space orbit",
+    "astronaut helmet reflection Earth",
+    "Earth atmosphere limb from space"
   ],
   "output_audio": "public/narration.mp3",
   "output_captions": "public/captions.json",
